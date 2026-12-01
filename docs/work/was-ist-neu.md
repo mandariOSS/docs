@@ -9,9 +9,57 @@ Hier stehen die Neuerungen in mandari Work, neueste zuerst. Eine Änderung ersch
 
 Fragen oder Rückmeldungen schicken Sie uns über den Bereich **Support** in Work.
 
+## Dezember 2026 { #2026-12 }
+
+Mit Version 0.14.0. Der Editor für Dokumente ist neu: echte Seiten wie im PDF, Schriften, weitere Formate und die KI als Vorschlag am Rand.
+
+**Dokumente kennzeichnen Sie als Entwurf, mit Wasserzeichen auf jeder Seite.** Im Editor unter „Datei“ › „Als Entwurf kennzeichnen“ steht „Entwurf“ schräg und hellgrau über jeder Seite, im Editor, beim Drucken, im PDF und in Word und OpenDocument. Der Text bleibt darüber gut lesbar. Ein zweiter Klick hebt die Kennzeichnung wieder auf.
+
+**Aus einem Dokument machen Sie eine Vorlage, samt Briefpapier.** Unter „Datei“ › „Als Vorlage speichern“ wird der Text eines Dokuments zur Vorlage Ihrer Organisation. Stammt es aus einem PDF, etwa einem gemeinsamen Antrag mit den Logos mehrerer Fraktionen, wird dessen Briefpapier mit übernommen. Was die Verwaltung ergänzt hat, etwa die Antragsnummer, bleibt dabei weg.
+
+**Dokumente laden Sie jetzt auch als OpenDocument, Markdown und Text herunter.** Im Editor finden Sie unter „Datei“ alle Formate zum Herunterladen: PDF, Word, OpenDocument (.odt), Markdown und Text. Word und OpenDocument übernehmen Schriften, Fett und Kursiv, Listen, Tabellen, Bilder und Links. „Drucken“ (Strg+P) druckt genau die Seiten, die Sie im Editor sehen.
+
+**Die KI macht Vorschläge am Rand, statt Ihren Text zu ändern.** Markieren Sie eine Stelle und wählen Sie im Auswahlfeld „KI“, etwa „Kürzen“ oder „Rechtschreibung korrigieren“. Das Ergebnis erscheint als „Änderungsvorschlag der KI“ am Rand; Sie oder Ihre Fraktion nehmen ihn an oder lehnen ihn ab. Auch Antworten im KI-Assistenten legen Sie mit „Als Vorschlag“ an den Rand. Direkt einsetzen geht weiter über „Direkt übernehmen“.
+
+**Dokumente stehen im Editor auf echten Seiten, genau wie im PDF.** Die Seitenansicht im Editor zeigt Ihr Dokument jetzt Seite für Seite mit Briefpapier, Kopf, Fußzeile und Seitenzahlen. Ist der PDF-Dienst eingerichtet, entsteht das PDF aus genau diesen Seiten, ohne Verschiebungen. Über das Menü „Ansicht“ wechseln Sie jederzeit zum Fließtext; den Zoom stellen Sie in der Werkzeugleiste ein.
+
+**Schriftart und Schriftgröße wählen Sie direkt in der Werkzeugleiste.** In der Werkzeugleiste des Editors stehen jetzt Schriftart und -größe zur Auswahl, mit Vorschau im Menü. Zur Wahl stehen elf freie Schriften, darunter Gegenstücke zu Arial, Times New Roman, Calibri und Cambria mit gleichen Zeichenbreiten. Die Grundschrift eines Dokuments legen Sie beim Briefpapier fest. Passt die Leiste nicht in die Breite, finden Sie die übrigen Werkzeuge unter „Weitere Werkzeuge“.
+
+**Vorlagen stehen schon vor der Sitzung an den Tagesordnungspunkten.** Manche Ratsinformationssysteme verknüpfen Tagesordnungspunkte und Vorlagen erst nach der Sitzung. Damit Sie sich trotzdem vorbereiten können, ordnet Work die Vorlage in diesem Fall über ihren Titel und das Gremium zu, wenn das eindeutig ist. Sobald das Ratsinformationssystem die Zuordnung selbst liefert, gilt diese. Punkte ohne eindeutige Vorlage bleiben ohne Verknüpfung; die Vorlage finden Sie dann über die Suche.
+
+**Versehentlich gestartete Sitzungen lassen sich zurücksetzen.** Wurde eine Fraktionssitzung zu früh gestartet oder gleich wieder beendet, finden Sie im Menü „Weitere Aktionen“ oben rechts den Punkt „Start zurücknehmen“. Die Sitzung steht dann wieder vor dem Beginn, mit der geplanten Uhrzeit, und kann später neu gestartet werden. Notizen und Einträge bleiben erhalten. Das geht, solange die Anwesenheit nicht bestätigt und das Protokoll weder genehmigt noch verschickt ist.
+
+**Im Protokoll lässt sich Text durchstreichen.** In der Werkzeugleiste über den Notizen zu einem TOP gibt es neben Fett, Kursiv und Unterstrichen jetzt Durchgestrichen, etwa für gestrichene Punkte. Die Tastenkombination ist Strg+Umschalt+S. Durchgestrichener Text erscheint so auch im Protokoll als PDF.
+
+**TOP-Beschreibungen bleiben kurz, lange Texte hängen am TOP.** Die Beschreibung eines Tagesordnungspunkts ordnet ihn kurz ein und hat höchstens 1.000 Zeichen. Antragstexte und lange Begründungen hängen Sie als Anhang an den TOP: Unter dem Feld führt „Anhang hinzufügen“ direkt dorthin. So bleiben Tagesordnung und Sitzungsansicht übersichtlich. Vorhandene längere Beschreibungen bleiben erhalten.
+
 ## November 2026 { #2026-11 }
 
-Mit Version 0.13.0. In Work selbst finden Sie diese Liste jetzt auch unter **Was ist neu?**: Unten in der Seitenleiste steht die Version, mit der Sie arbeiten, ein Klick darauf öffnet die Neuerungen je Version. Am Handy steht der Eintrag unter **Mehr**. Ein Punkt neben der Version zeigt, dass etwas dazugekommen ist, das Sie noch nicht gelesen haben.
+Mit den Versionen 0.13.0 bis 0.13.4. In Work selbst finden Sie diese Liste jetzt auch unter **Was ist neu?**: Unten in der Seitenleiste steht die Version, mit der Sie arbeiten, ein Klick darauf öffnet die Neuerungen je Version. Am Handy steht der Eintrag unter **Mehr**. Ein Punkt neben der Version zeigt, dass etwas dazugekommen ist, das Sie noch nicht gelesen haben.
+
+**Die Recherche zeigt Personen datensparsam.** Unter Recherche stehen nur noch Personen, die derzeit ein Amt haben, etwa im Rat, in einem Ausschuss oder in einem Aufsichtsrat. E-Mail-Adressen, Telefonnummern und Fotos zeigen wir dort nicht mehr. Die Mitglieder Ihrer eigenen Organisation unter Team sind davon nicht betroffen.
+
+**Der Kalender hat einen eigenen Platz in der Seitenleiste.** Der Kalender steht jetzt direkt unter „Start“ in der Seitenleiste. Sitzungen der Gremien, in denen Ihre Organisation vertreten ist, stehen kräftig darin, Sitzungen weiterer Gremien heller; beide lassen sich getrennt ausblenden. Sitzungen heißen nach ihrem Gremium. Sitzungen einer Reihe stehen immer zu ihrer festen Zeit, auch wenn sie später beendet wurden. „Termin abstimmen“ ist ein eigener Knopf. Mehr unter [Kalender, Termine und Terminumfrage](kalender.md).
+
+**Tagesordnungspunkte zeigen ihre Vorlagen und Unterlagen vollständiger.** In einigen Kommunen fehlten an Tagesordnungspunkten Vorlagen und Dokumente. Work holt sie jetzt zuverlässiger aus dem Ratsinformationssystem. Neu sind Dokumente, die direkt an einem Punkt hängen, etwa Anträge ohne eigene Vorlage: Sie stehen in der Sitzung und in der Sitzungsvorbereitung am Punkt.
+
+**Eigene Termine im Kalender, mit Einladungen und Antworten.** Im Kalender legen Sie eigene Termine an, etwa einen Ortstermin oder ein Pressegespräch: über „Termin anlegen“, über „Neu“ in der Seitenleiste oder mit einem Klick auf einen Tag. Sie laden Mitglieder ein, die zu- oder absagen, hinterlegen Ort, Videolink und Beschreibung und legen fest, wer den Termin sieht. Voraussetzung ist das Recht „Termine im Kalender anlegen“, das eine Rolle in den Einstellungen bekommt. Mehr unter [Kalender, Termine und Terminumfrage](kalender.md).
+
+**Offene Einladungen und Terminumfragen auf der Startseite.** Unter „Für Sie“ auf der Startseite sehen Sie Einladungen zu Terminen, auf die Sie noch nicht geantwortet haben, und Terminumfragen, in denen Ihre Antwort fehlt. Endet die Frist einer Umfrage morgen, erinnert Work Sie einmal daran. Mehr unter [Kalender, Termine und Terminumfrage](kalender.md).
+
+**Termine gemeinsam finden: die Terminumfrage.** Über „Termin abstimmen“ am Kalender schlagen Sie mehrere Zeitpunkte vor und fragen alle Mitglieder, einen Arbeitskreis oder einzelne Personen. Die Gefragten antworten je Vorschlag mit Ja, wenn nötig oder Nein und sehen dabei, was an dem Tag schon in ihrem Kalender steht. Am Ende legen Sie einen Vorschlag fest: Daraus wird ein Termin oder eine interne Sitzung, die Zusagen stehen schon daran. Voraussetzung ist das Recht „Termine im Kalender anlegen“. Mehr unter [Kalender, Termine und Terminumfrage](kalender.md).
+
+**Ihre Termine auch im Kalender auf dem Handy.** Am Kalender führt „Im eigenen Kalender abonnieren“ in Ihr Profil. Dort erzeugen Sie eine persönliche Adresse und tragen sie in Google Kalender, auf dem iPhone, in Outlook oder Thunderbird ein; die Schritte stehen dabei. Ihr Kalender zeigt dann die internen Sitzungen, die Sitzungen Ihrer Gremien und jetzt auch die Termine, mit Titel, Zeit und Ort. Mehr unter [Kalender, Termine und Terminumfrage](kalender.md).
+
+**Der Kalender zeigt auch Fraktionssitzungen, Fristen und Aufgaben.** Im Kalender unter „Sitzungen“ stehen neben den Sitzungen der Gremien jetzt auch die Fraktionssitzungen, die Fristen Ihrer Dokumente und die Aufgaben mit Fälligkeit, je Art in einer eigenen Farbe. Über dem Kalender blenden Sie jede Art aus und wieder ein; Ihr Browser merkt sich die Auswahl. Mehr unter [Kalender, Termine und Terminumfrage](kalender.md).
+
+**„Neu“ in der Seitenleiste, Zahlen an Aufgaben und Dokumenten.** Über den Knopf „Neu“ oben in der Seitenleiste legen Sie von jeder Seite aus ein Dokument oder eine Aufgabe an oder beginnen die Antwort auf eine Anfrage. An „Aufgaben“ steht, wie viele offene Aufgaben Ihnen zugewiesen sind, an „Dokumente“, wie viele auf Ihre Freigabe warten.
+
+**Tastaturkürzel: Übersicht mit dem Fragezeichen.** Mit „?“ öffnen Sie die Übersicht der Tastaturkürzel: „/“ führt in die Suche, „N“ öffnet „Neu“, die Ziffern wechseln in die Bereiche der Seitenleiste. Die Kürzel gelten nicht, während Sie schreiben, und lassen sich in der Übersicht abschalten. Sie finden sie auch im Menü an Ihrem Namen.
+
+**Anfragen beantworten Sie mit einem Entwurf samt Fundstellen.** Unter „Recherche“ gibt es die Seite „Anfrage beantworten“. Sie fügen eine Bürger- oder Presseanfrage ein und erhalten aus den öffentlichen Ratsdaten einen Antwortentwurf mit den Fundstellen als Fußnoten. Offene Punkte stehen getrennt daneben, auffällige Zahlen und Daten sind markiert. Mit „Als Dokument übernehmen“ wird daraus ein Dokument mit Freigabe, Briefkopf und Export. Sie prüfen und versenden selbst. Voraussetzung: Die KI-Funktionen Ihrer Organisation sind eingeschaltet.
+
+**Hochgeladene PDF-Anhänge öffnen im Browser.** PDF-Dateien, die Sie an Dokumente, Aufgaben oder Tagesordnungspunkte interner Sitzungen hängen, öffnen jetzt in einem neuen Tab, wie die Dokumente aus dem Ratsinformationssystem. Andere Dateiarten laden Sie wie bisher herunter.
 
 **Aufgaben für mehrere Personen.** Neben der zugewiesenen Person wählen Sie beim Anlegen und im Panel der Aufgabe **Weitere Zuständige**. Alle Zuständigen sehen die Aufgabe, finden sie unter „Meine Aufgaben“, bearbeiten sie und haken sie ab. Wer sie abhakt, erledigt sie für alle. Kommentare und die Erinnerung an die Fälligkeit gehen an alle Zuständigen.
 
