@@ -129,6 +129,23 @@ Für den Produktivbetrieb liegt im Repository unter `deploy/backup/` ein eigener
 
 restic verschlüsselt vor der Übertragung; das Zielsystem sieht nur verschlüsselte Blöcke. **Das restic-Passwort ist der Schlüssel zu allen Sicherungen** und gehört zusätzlich außerhalb des Servers verwahrt. Einrichtung, Bedienung und Wiederherstellung beschreibt `docs/BACKUP.md` im Repository.
 
+## Zurück auf einen Zeitpunkt (wahlweise)
+
+Die tägliche Sicherung kennt nur den Stand der Nacht. Mit `BACKUP_PITR=1` lässt sich die Datenbank zusätzlich auf jeden Zeitpunkt der letzten sieben Tage zurückstellen, auf die Sekunde, etwa auf die Minute vor einem versehentlichen Löschen (Point-in-Time Recovery). Der Sicherungsdienst empfängt dazu fortlaufend das Write-Ahead-Log der Datenbank und erstellt nachts eine physische Basissicherung. Das Datenbank-Image bleibt unverändert, ein Neustart der Datenbank ist nicht nötig.
+
+| Ablage (`BACKUP_PITR_ZIEL`) | Wohin | Platz auf dem Server |
+|-----|-----|-----|
+| `restic` (Standard) | dieselben Repositorys wie die tägliche Sicherung, WAL alle 15 Minuten | das WAL des ganzen Fensters |
+| `s3` | eigener S3-Bucket über WAL-G, jedes WAL-Segment binnen einer Minute, verschlüsselt mit eigenem Schlüssel | nur ein Puffer von wenigen Segmenten |
+
+Wiederhergestellt wird immer zuerst in eine Wegwerf-Instanz im Sicherungscontainer, die laufende Datenbank bleibt unberührt:
+
+```bash
+docker exec mandari-backup mandari-backup pitr --zeitpunkt "2026-11-10 16:54" --behalten
+```
+
+Der monatliche Wiederherstellungstest stellt zusätzlich auf einen Zeitpunkt zwischen zwei Markierungen zurück und prüft, dass die erste da ist und die zweite fehlt. Eine Mail kommt, wenn der WAL-Empfang oder das WAL-Archiv steht oder die jüngste Basissicherung älter als 26 Stunden ist. Einrichtung, Platzbedarf, Kosten und das Runbook mit den Schritten nach dem Ersetzen der Datenbank (Ereignisjournal, Suchindex, Dateien) stehen in `docs/BACKUP.md` im Repository.
+
 ## Was in jede Sicherung gehört
 
 | Bestandteil | Warum |
