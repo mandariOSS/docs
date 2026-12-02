@@ -10,9 +10,13 @@ lohnt sich, wenn Sie ohnehin einen Cluster betreiben, mehrere Instanzen der Anwe
 brauchen oder Datenbank und Cache als verwaltete Dienste nutzen wollen.
 
 !!! note "Stand der Prüfung"
-    Die CI prüft das Chart bei jeder Änderung statisch: `helm lint`, `helm template` für alle
-    Werte-Dateien, `kubeconform` gegen Kubernetes 1.31 und den Gleichstand der Roh-Manifeste mit
-    dem Chart. Ein automatischer Installationstest auf einem echten Cluster folgt noch.
+    Jede Nacht und bei jeder Änderung an Chart oder Installer installiert die CI mandari mit
+    `./install-k8s.sh --unattended --minimal` in einen frischen k3s-Cluster (k3d, Traefik), aktualisiert
+    die Installation ein zweites Mal und prüft: alle Pods bereit ohne Neustarts, `/health/ready/` über
+    Service und Ingress, Worker, Ingestor, Webserver, Gotenberg, `manage.py doctor` und eine Sicherung.
+    Dazu prüft sie das Chart statisch (`helm lint`, `helm template` für alle Werte-Dateien,
+    `kubeconform`, Gleichstand der Roh-Manifeste und der Dienste aus Docker Compose mit dem Chart).
+    Geprüft ist damit der Betrieb auf einem Knoten.
 
 ## Voraussetzungen
 
@@ -78,6 +82,7 @@ Bedarf: etwa 4 GB Arbeitsspeicher mit Volltextsuche, rund 2 GB ohne.
 | `--storage-class`, `--ingress-class` | Speicherklasse bzw. Ingress-Klasse vorgeben |
 | `--minimal` | ohne Elasticsearch |
 | `--with-website`, `--website-host <host>` | Website mitinstallieren, auf Wunsch unter eigenem Hostnamen |
+| `--values <datei>` | eigene Werte für das Chart, mehrfach möglich; die Schalter oben gehen vor |
 | `--dry-run` | nur die Manifeste zeigen |
 | `--uninstall` | Release entfernen (siehe [Deinstallieren](#deinstallieren)) |
 
@@ -105,7 +110,17 @@ Wie in Docker Compose laufen Ereignisse, Aufträge und alle [Zeitpläne](cron.md
 
 Ist ein eigener Worker abgeschaltet, bedient der Hauptworker dessen Warteschlangen mit. `values-minimal.yaml` arbeitet so mit einem einzigen Worker. Start- und Liveness-Probe fragen `/health` auf Port 9091 ab; hängt eine Rolle länger als fünf Minuten, startet Kubernetes den Pod neu. Mehrere Repliken teilen sich die Arbeit ohne Doppelläufe.
 
-Den Protokoll-Orchestrator für GPU-Rechenknoten (`minutes-orchestrator` in Docker Compose) bringt das Chart nicht mit.
+## Webserver vor der Anwendung
+
+Wie Caddy in Docker Compose sitzt im Pod der Anwendung ein Webserver (Container `proxy`, ab Werk an). Er sperrt
+offensichtliche Scanner-Anfragen (`/.env`, `*.php`, `/wp-*` …) mit 404, bevor sie einen Anwendungsprozess belegen,
+setzt die Sicherheits-Header (`Permissions-Policy`, Ersatz-CSP, HSTS bei TLS) und komprimiert. Das gilt unabhängig
+vom Ingress-Controller; TLS endet weiter am Ingress. Mit `proxy.fileAccel: true` liefert er Dokumente aus der Ablage
+selbst aus.
+
+`proxy.trustedProxies` nennt die Adressen des Ingress-Controllers, deren `X-Forwarded-For` und `X-Forwarded-Proto`
+gelten (Vorgabe: private Netze und `100.64.0.0/10`). Liegt der Ingress außerhalb dieser Netze, erscheinen sonst alle
+Anfragen mit seiner Adresse (Drosselung, Anmeldesperren) und als `http`.
 
 ## Nach der Installation
 
@@ -139,7 +154,11 @@ kubectl -n mandari get secret mandari-secrets -o yaml > mandari-secrets-backup.y
 | `app.extraEnv`, `app.extraEnvFromSecret` | – | weitere [Umgebungsvariablen](konfiguration.md) für Anwendung und Worker |
 | `postgres.enabled` | `true` | Auf `false` bei verwalteter Datenbank, dann `externalDatabase.url` setzen |
 | `redis.enabled` | `true` | Analog mit `externalRedis.url` |
-| `elasticsearch.enabled` | `true` | Aus: Suche läuft über die Datenbank, spart etwa 2 GB Arbeitsspeicher |
+| `elasticsearch.enabled` | `true` | Aus: Suche läuft über die Datenbank, spart etwa 2 GB Arbeitsspeicher; die Bereitschaft hängt dann nicht am Suchindex |
+| `postgres.settings` | wie Docker Compose | Grundeinstellungen der mitgelieferten Datenbank (`shared_buffers`, `work_mem`, `max_connections`, `temp_file_limit` …), ausgelegt auf 1 GB; eine Änderung startet die Datenbank neu und geht Werten aus `ALTER SYSTEM` vor |
+| `proxy.enabled`, `proxy.fileAccel`, `proxy.trustedProxies` | `true`, `false`, private Netze | Webserver vor der Anwendung (siehe oben) |
+| `gotenberg.enabled` | `false` | PDF der Dokumente über Chromium wie das Compose-Profil `pdf` |
+| `backup.enabled`, `backup.time`, `backup.keepDays` | `true`, `02:15` (UTC), `7` | Tägliche Sicherung der Datenbank (siehe [Sichern](#sichern)) |
 | `website.enabled`, `website.host` | `false`, leer | Website mitinstallieren; ohne eigenen Hostnamen nur clusterintern erreichbar |
 | `ingress.className` | leer | Leer = Standard-Ingress-Klasse des Clusters (k3s: `traefik`) |
 | `ingestor.syncInterval` | `15` | Grundtakt des Abgleichs je Quelle werktags 7 bis 19 Uhr in Minuten; sonst stündlich, am Wochenende alle 2 Stunden |
@@ -148,6 +167,7 @@ kubectl -n mandari get secret mandari-secrets -o yaml > mandari-secrets-backup.y
 | `worker.enabled`, `worker.replicas` | `true`, `1` | Worker für Ereignisse, Aufträge und Zeitpläne |
 | `worker.queues`, `worker.concurrency` | `default,mail,index,adapter,text`, `text=3` | Warteschlangen des Hauptworkers und Plätze der ersten Stufe der Texterkennung; ohne `text` plant die Anwendung alles in `ocr` ein |
 | `worker.heavy.enabled`, `worker.live.enabled` | `true`, `true` | eigene Worker für Texterkennung und KI bzw. Live-Übertragungen |
+| `worker.heavy.concurrency` | `ocr=1` | Plätze der Texterkennung aus dem Bild; mehr nur mit mehr Speicher |
 | `worker.affinity` | `{}` | z. B. `podAffinity` zur Anwendung bei `ReadWriteOnce` (siehe [Skalieren](#skalieren)) |
 | `files.textExtractionRunner` | `ingestor` | Wer den Text der Dokumente erkennt; `worker` braucht zusätzlich `TASKS_BACKEND=journal` in `app.extraEnv` |
 | `events.producers`, `events.changesFeed` | `false` | Ereignisse zum RIS-Bestand bzw. Änderungsfeed einschalten (siehe unten) |
@@ -160,7 +180,7 @@ kubectl -n mandari get secret mandari-secrets -o yaml > mandari-secrets-backup.y
 | `secrets.existingSecret` | leer | eigenes Secret statt erzeugter Schlüssel |
 | `logging.format` | `json` | Siehe [Logging und Tracing](logging-tracing.md) |
 | `tracing.otlpEndpoint` | leer | Gesetzt: OpenTelemetry aktiv |
-| `networkPolicy.enabled` | `false` | Schränkt den Zugriff auf Datenbank, Cache und Suchindex ein |
+| `networkPolicy.enabled` | `true` | Datenbank, Cache, Suchindex und Gotenberg nehmen nur Verbindungen aus dieser Installation an (braucht ein Netz-Plugin, das NetworkPolicy durchsetzt) |
 
 Vollständige Liste im Chart unter `deploy/kubernetes/helm/mandari/values.yaml`, Beschreibung in `deploy/kubernetes/README.md`. Vorlagen für kleine und große Installationen liegen als `values-minimal.yaml` und `values-production.yaml` daneben.
 
@@ -177,23 +197,40 @@ helm upgrade mandari deploy/kubernetes/helm/mandari -n mandari \
 
 `--reset-then-reuse-values` (Helm 3.14 oder neuer) übernimmt neue Standardwerte des Charts und behält Ihre eigenen Werte.
 
+!!! warning "Upgrade auf Chart 1.2.0"
+    Die Datenbank startet einmal neu (neue Grundeinstellungen), und der Service der Anwendung zeigt danach auf
+    den Webserver im Pod: bis der neue Pod bereit ist, ist die Anwendung kurz nicht erreichbar. Wer Werte mit
+    `ALTER SYSTEM` gesetzt hat, prüft sie vorher (`SELECT name, setting, source FROM pg_settings WHERE source <>
+    'default'`) und übernimmt sie in `postgres.settings`. `HEALTH_READY_OPTIONAL`, `GOTENBERG_URL` und
+    `FILE_ACCEL_REDIRECT` setzt das Chart jetzt selbst; eigene Einträge in `app.extraEnv` dafür entfernen.
+
 ## Skalieren
 
 Mehr Instanzen der Anwendung bekommen Sie über `app.replicas`, je Pod ein Prozess; `APP_PROCESSES` aus Docker Compose bleibt im Chart ungesetzt. Einen PgBouncer bringt das Chart nicht mit, und `DATABASE_URL` gilt dort für Anwendung, Worker, Ingestor und Migrations-Jobs zugleich. Mehr Repliken der Anwendung brauchen eine Speicherklasse mit `ReadWriteMany` (zum Beispiel NFS, CephFS, Longhorn). Der Ingestor bleibt bei einer Instanz, damit Quellen nicht doppelt abgefragt werden. Die Worker binden `media` und `files` ein wie die Anwendung: Mit `ReadWriteOnce` (Standard) müssen auf einem Cluster mit mehreren Knoten Anwendung, Ingestor und Worker auf demselben Knoten laufen, sonst bleibt ein Pod mit „Multi-Attach“ hängen. Dafür `worker.affinity` und `app.affinity` auf denselben Knoten legen oder `ReadWriteMany` verwenden.
 
 ## Sichern
 
-```bash
-# Datenbank
-kubectl -n mandari exec statefulset/mandari-postgres -- \
-  pg_dump -U mandari mandari | gzip > mandari-$(date +%F).sql.gz
+Das Deployment `mandari-backup` sichert die Datenbank jeden Tag um `backup.time` (UTC) mit `pg_dump` in das Volume
+`mandari-backup` und löscht Sicherungen, die älter als `backup.keepDays` Tage sind. Ist die letzte gelungene
+Sicherung älter als 26 Stunden, meldet sich der Pod nicht bereit (`kubectl -n mandari get pods`). Mit verwalteter
+Datenbank (`values-production.yaml`) ist die Sicherung aus; wer sie dort will, setzt `backup.image` passend zur
+Version des Servers.
 
-# Dateien: die Volumes mandari-media und mandari-files in die Sicherung des
-# Clusters aufnehmen (z. B. Velero) oder aus einem Pod kopieren
-kubectl -n mandari cp mandari-<pod>:/app/media ./media-backup
+```bash
+# Sicherung jetzt und Bestand ansehen
+kubectl -n mandari exec deploy/mandari-backup -- sh /skripte/sichern.sh
+kubectl -n mandari exec deploy/mandari-backup -- ls -lh /backup
+
+# Zurückspielen: Anwendung, Worker und Ingestor anhalten, einspielen, Repliken wiederherstellen
+kubectl -n mandari scale deploy mandari mandari-worker mandari-worker-heavy mandari-worker-live mandari-ingestor --replicas=0
+kubectl -n mandari exec -it deploy/mandari-backup -- sh -c \
+  'pg_restore --clean --if-exists --no-owner -d "$DATABASE_URL" /backup/mandari-<zeitpunkt>.dump'
+helm upgrade mandari deploy/kubernetes/helm/mandari -n mandari --reset-then-reuse-values
 ```
 
-Dazu gehört die Sicherung des Secrets (siehe oben). Siehe auch [Updates und Backups](updates-backups.md).
+Das Volume liegt im Cluster: Es gehört in die Sicherung des Clusters (z. B. Velero) oder wird regelmäßig nach außen
+kopiert. Die Volumes `mandari-media` (Logos, Uploads) und `mandari-files` (Dokumente, lassen sich neu abrufen)
+ebenso. Dazu gehört die Sicherung des Secrets (siehe oben). Siehe auch [Updates und Backups](updates-backups.md).
 
 ## Fehlersuche
 
@@ -207,15 +244,25 @@ Dazu gehört die Sicherung des Secrets (siehe oben). Siehe auch [Updates und Bac
 | Kein Zertifikat | cert-manager oder ClusterIssuer fehlt: `kubectl describe certificate -n mandari` |
 | 502 vom Ingress | Anwendung noch nicht bereit: `kubectl -n mandari get pods` |
 | Elasticsearch startet nicht | Zu wenig Arbeitsspeicher: `elasticsearch.javaOpts` senken oder abschalten |
+| `mandari-backup` nicht bereit | Die letzte Sicherung scheiterte oder ist älter als 26 Stunden: `kubectl -n mandari logs deploy/mandari-backup` |
+| Alle Anfragen mit derselben Adresse im Protokoll | Der Ingress liegt außerhalb von `proxy.trustedProxies`: sein Netz dort eintragen |
 
 Logs der Dienste:
 
 ```bash
-kubectl -n mandari logs -f deploy/mandari
+kubectl -n mandari logs -f deploy/mandari -c mandari
+kubectl -n mandari logs -f deploy/mandari -c proxy
 kubectl -n mandari logs -f deploy/mandari-ingestor
 kubectl -n mandari logs -f deploy/mandari-worker
 kubectl -n mandari logs -f deploy/mandari-worker-heavy
 kubectl -n mandari logs -f deploy/mandari-worker-live
+kubectl -n mandari logs -f deploy/mandari-backup
+```
+
+Alle Integrationen auf einmal prüfen (Mailserver, Objektspeicher, Suchindex, Worker, KI, Geodienste):
+
+```bash
+kubectl -n mandari exec deploy/mandari -c mandari -- python manage.py doctor
 ```
 
 Ohne Ingress erreichen Sie die Installation direkt:
