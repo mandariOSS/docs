@@ -15,7 +15,7 @@ mandari ist Open Source. Der Code liegt in mehreren Repositories der GitHub-Orga
 
 Entwicklung findet im Hauptrepository auf dem Branch `dev` statt, `main` ist der Produktionsstand.
 
-Das Hauptrepository ist auf [openCoDE](https://opencode.de) gespiegelt, der Plattform der öffentlichen Verwaltung für offenen Quellcode: [gitlab.opencode.de/mandari/mandari](https://gitlab.opencode.de/mandari/mandari). Der Spiegel bekommt `main`, die Versionszweige und die Release-Tags bei jedem Release. Issues und Beiträge bitte auf GitHub.
+Das Hauptrepository ist auf [openCode](https://opencode.de) gespiegelt, der Plattform der öffentlichen Verwaltung für offenen Quellcode: [gitlab.opencode.de/mandari/mandari](https://gitlab.opencode.de/mandari/mandari). Der Spiegel bekommt `main`, die Versionszweige und die Release-Tags bei jedem Release. Issues und Beiträge bitte auf GitHub.
 
 ## Technologie-Stack
 
