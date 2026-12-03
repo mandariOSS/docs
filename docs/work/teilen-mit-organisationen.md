@@ -20,6 +20,8 @@ Die andere Organisation finden Sie auf zwei Wegen:
 
 Eine Liste aller Organisationen oder Parteien gibt es nicht, auch nicht in der Suche.
 
+Möchte Ihre Organisation in der Suche nicht erscheinen, nehmen Sie unter **Einstellungen → Organisation → Kommune und Partei** den Haken **In der Suche der Partei auffindbar** heraus (das darf, wer die Organisationseinstellungen bearbeitet). Andere erreichen Sie dann nur noch über Ihren genauen Kurznamen; bestehende Freigaben bleiben.
+
 Dazu wählen Sie:
 
 - **Gilt bis:** ein Datum, nach dem die Freigabe endet. Ohne Datum gilt sie, bis Sie sie entziehen.
@@ -27,7 +29,7 @@ Dazu wählen Sie:
 
 Ein privates Dokument teilen Sie nur, wenn Sie bestätigen, dass es dabei auf „Geteilt“ wechselt. Es ist dann auch für Gäste und Organisationen lesbar, für die Sie einen Ordner darüber freigegeben haben.
 
-Wer in der anderen Organisation Gäste und Freigaben verwaltet (meist Vorsitz und Geschäftsführung), bekommt eine Benachrichtigung mit Titel, Ihrer Organisation und der Stufe, nie mit dem Inhalt.
+Wer in der anderen Organisation Freigaben verwaltet, bekommt eine Benachrichtigung mit Titel, Ihrer Organisation und der Stufe, nie mit dem Inhalt. Freigaben verwaltet, wer „Anträge mit anderen Organisationen teilen“ und „Gastzugänge und Freigaben verwalten“ hat, meist Vorsitz und Geschäftsführung.
 
 ## Was ein geteilter Ordner umfasst { #ordner }
 
@@ -48,8 +50,8 @@ Die andere Organisation sieht nicht: frühere Versionen, Kommentare, wer bei Ihn
 
 ## Entziehen und entfernen { #entziehen }
 
-- **Sie entziehen** eine Freigabe auf der Seite **Mit anderen Organisationen teilen** des Dokuments oder Ordners. Wer Gäste und Freigaben verwaltet, sieht unter **Mit uns geteilt → Von uns geteilt** alle Freigaben Ihrer Organisation und kann sie dort entziehen. Die andere Organisation sieht das Dokument ab dem nächsten Aufruf nicht mehr.
-- **Die andere Organisation entfernt** eine Freigabe, die sie nicht braucht, unter **Mit uns geteilt**. Sie sehen das im Prüfprotokoll.
+- **Sie entziehen** eine Freigabe auf der Seite **Mit anderen Organisationen teilen** des Dokuments oder Ordners. Wer Freigaben verwaltet (siehe oben), sieht unter **Mit uns geteilt → Von uns geteilt** alle Freigaben Ihrer Organisation und kann sie dort entziehen. „Gastzugänge und Freigaben verwalten“ allein reicht dafür nicht: Teilen nach außen gehört zu den Rechten an Dokumenten. Die andere Organisation sieht das Dokument ab dem nächsten Aufruf nicht mehr.
+- **Die andere Organisation entfernt** eine Freigabe, die sie nicht braucht, unter **Mit uns geteilt**; das darf dort, wer Freigaben verwaltet. Sie sehen das im Prüfprotokoll.
 - Stellen Sie ein Dokument auf „Privat“, enden seine Freigaben an andere Organisationen.
 
 ## Prüfprotokoll { #protokoll }
