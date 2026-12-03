@@ -127,7 +127,28 @@ Das sollten Sie wissen:
 
 - Die Adresse erscheint aus Sicherheitsgründen nur einmal, direkt nach dem Erzeugen. Behandeln Sie sie wie ein Passwort. Brauchen Sie sie erneut, erzeugen Sie eine neue; die bisherige wird damit sofort ungültig.
 - Kalenderprogramme rufen abonnierte Kalender in eigenen Abständen ab, Google Kalender oft nur alle paar Stunden. Ein neuer Termin erscheint dort deshalb mit Verzögerung.
-- Das Abonnement ist nur lesend. Ändern lassen sich Sitzungen und Termine in mandari.
+- Das Abonnement ist nur lesend. Ändern lassen sich Sitzungen und Termine in mandari, oder Sie verbinden Ihr Kalenderprogramm wie unten beschrieben.
+
+## In beide Richtungen abgleichen (CalDAV) { #caldav }
+
+Soll ein Termin, den Sie im Handy anlegen, auch in mandari stehen, verbinden Sie Ihr Kalenderprogramm über CalDAV. Den Weg finden Sie im Profil beim Kalender-Abruf unter **Kalenderprogramme verbinden**. Dort stehen der Server und Ihr Benutzername (Ihre E-Mail-Adresse). Für jedes Gerät legen Sie einen eigenen Zugang an; das Passwort dazu erscheint nur dieses eine Mal.
+
+| Programm | So verbinden Sie es |
+|----------|---------------------|
+| iPhone und iPad | „Einstellungen“ → „Kalender“ → „Accounts“ → „Account hinzufügen“ → „Andere“ → „CalDAV-Account hinzufügen“, dann Server, Benutzername und Passwort |
+| Mac | in der App „Kalender“ „Account hinzufügen“ → „Anderer CalDAV-Account“ |
+| Android | mit der App DAVx⁵ („Mit URL und Benutzername anmelden“) |
+| Thunderbird | „Neuer Kalender“ → „Im Netzwerk“, Benutzername und Server eintragen |
+
+Das Kalenderprogramm zeigt danach den Kalender **Termine** mit den Terminen, die Sie in mandari sehen.
+
+- Was Sie dort anlegen, erscheint in mandari, zunächst nur für Sie. Wer den Termin sehen soll, stellen Sie in mandari ein. Anlegen dürfen Sie, wenn Sie in mandari Termine anlegen dürfen.
+- Ändern und löschen wirkt in beide Richtungen, soweit Sie den Termin auch in mandari ändern dürfen.
+- Abgeglichen werden Titel, Zeit und Ort. Die Beschreibung bleibt in mandari und wird nicht überschrieben.
+- Serien und Termine mit Uhrzeit über mehrere Tage nimmt mandari nicht an; ganztägige Termine über mehrere Tage schon.
+- Sitzungen der Gremien und interne Sitzungen kommen weiter über das Abonnement oben.
+
+Einen verlorenen Zugang entfernen Sie unter **Kalenderprogramme verbinden**; das Gerät meldet sich damit sofort nicht mehr an.
 
 ## Rechte { #rechte }
 
