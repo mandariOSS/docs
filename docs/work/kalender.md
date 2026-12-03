@@ -74,6 +74,16 @@ Sie fragen wahlweise
 
 Die Gefragten bekommen eine Benachrichtigung. Sie selbst stimmen immer mit ab.
 
+Unter **Antworten der anderen** legen Sie fest, wann die Gefragten sehen, wie die anderen geantwortet haben: immer, erst nach der eigenen Antwort oder erst nach der Antwortfrist. Sie selbst und alle, die die Umfrage ändern dürfen, sehen die Antworten immer.
+
+### Gäste ohne Konto { #umfrage-gaeste }
+
+Personen ohne Konto, etwa aus einer anderen Fraktion oder der Verwaltung, laden Sie über einen Link ein. In der Umfrage erzeugen Sie dazu unter **Gäste ohne Konto** den Link. Er erscheint nur dieses eine Mal; schicken Sie ihn gleich weiter. Mit **Neuen Link erzeugen** gilt der bisherige nicht mehr, mit **Link widerrufen** enden alle Links für Gäste.
+
+Gäste sehen nur diese Umfrage: Titel, Ort, Beschreibung und die Vorschläge, nie die Namen oder Antworten Ihrer Mitglieder und nichts anderes aus Ihrer Organisation. Sie antworten mit ihrem Namen je Vorschlag mit **Ja**, **Wenn nötig** oder **Nein**. Danach zeigt die Seite einmal ihren eigenen Link, mit dem sie die Antwort bis zur Frist ändern, auch auf einem anderen Gerät. Je nach Einstellung sehen Gäste die Zahl der Zusagen je Vorschlag, aber keine Namen.
+
+Im Raster stehen Gäste mit dem Zusatz „(Gast)“, ihre Antworten zählen bei den Zusagen. Zu einem festgelegten Termin lädt mandari Gäste nicht ein; das übernehmen Sie selbst.
+
 ### Antworten { #umfrage-antworten }
 
 Die Umfrage zeigt die Antworten als Raster: je Vorschlag eine Spalte wie ein Kalenderblatt, je Person eine Zeile. In Ihrer eigenen Zeile oben wählen Sie je Vorschlag **Ja**, **Wenn nötig** oder **Nein** und speichern alles mit einem Knopf. Darunter sehen Sie,
