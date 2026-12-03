@@ -74,6 +74,16 @@ Sie fragen wahlweise
 
 Die Gefragten bekommen eine Benachrichtigung. Sie selbst stimmen immer mit ab.
 
+Unter **Antworten der anderen** legen Sie fest, wann die Gefragten sehen, wie die anderen geantwortet haben: immer, erst nach der eigenen Antwort oder erst nach der Antwortfrist. Sie selbst und alle, die die Umfrage ändern dürfen, sehen die Antworten immer.
+
+### Gäste ohne Konto { #umfrage-gaeste }
+
+Personen ohne Konto, etwa aus einer anderen Fraktion oder der Verwaltung, laden Sie über einen Link ein. In der Umfrage erzeugen Sie dazu unter **Gäste ohne Konto** den Link. Er erscheint nur dieses eine Mal; schicken Sie ihn gleich weiter. Mit **Neuen Link erzeugen** gilt der bisherige nicht mehr, mit **Link widerrufen** enden alle Links für Gäste.
+
+Gäste sehen nur diese Umfrage: Titel, Ort, Beschreibung und die Vorschläge, nie die Namen oder Antworten Ihrer Mitglieder und nichts anderes aus Ihrer Organisation. Sie antworten mit ihrem Namen je Vorschlag mit **Ja**, **Wenn nötig** oder **Nein**. Danach zeigt die Seite einmal ihren eigenen Link, mit dem sie die Antwort bis zur Frist ändern, auch auf einem anderen Gerät. Je nach Einstellung sehen Gäste die Zahl der Zusagen je Vorschlag, aber keine Namen.
+
+Im Raster stehen Gäste mit dem Zusatz „(Gast)“, ihre Antworten zählen bei den Zusagen. Zu einem festgelegten Termin lädt mandari Gäste nicht ein; das übernehmen Sie selbst.
+
 ### Antworten { #umfrage-antworten }
 
 Die Umfrage zeigt die Antworten als Raster: je Vorschlag eine Spalte wie ein Kalenderblatt, je Person eine Zeile. In Ihrer eigenen Zeile oben wählen Sie je Vorschlag **Ja**, **Wenn nötig** oder **Nein** und speichern alles mit einem Knopf. Darunter sehen Sie,
@@ -117,7 +127,28 @@ Das sollten Sie wissen:
 
 - Die Adresse erscheint aus Sicherheitsgründen nur einmal, direkt nach dem Erzeugen. Behandeln Sie sie wie ein Passwort. Brauchen Sie sie erneut, erzeugen Sie eine neue; die bisherige wird damit sofort ungültig.
 - Kalenderprogramme rufen abonnierte Kalender in eigenen Abständen ab, Google Kalender oft nur alle paar Stunden. Ein neuer Termin erscheint dort deshalb mit Verzögerung.
-- Das Abonnement ist nur lesend. Ändern lassen sich Sitzungen und Termine in mandari.
+- Das Abonnement ist nur lesend. Ändern lassen sich Sitzungen und Termine in mandari, oder Sie verbinden Ihr Kalenderprogramm wie unten beschrieben.
+
+## In beide Richtungen abgleichen (CalDAV) { #caldav }
+
+Soll ein Termin, den Sie im Handy anlegen, auch in mandari stehen, verbinden Sie Ihr Kalenderprogramm über CalDAV. Den Weg finden Sie im Profil beim Kalender-Abruf unter **Kalenderprogramme verbinden**. Dort stehen der Server und Ihr Benutzername (Ihre E-Mail-Adresse). Für jedes Gerät legen Sie einen eigenen Zugang an; das Passwort dazu erscheint nur dieses eine Mal.
+
+| Programm | So verbinden Sie es |
+|----------|---------------------|
+| iPhone und iPad | „Einstellungen“ → „Kalender“ → „Accounts“ → „Account hinzufügen“ → „Andere“ → „CalDAV-Account hinzufügen“, dann Server, Benutzername und Passwort |
+| Mac | in der App „Kalender“ „Account hinzufügen“ → „Anderer CalDAV-Account“ |
+| Android | mit der App DAVx⁵ („Mit URL und Benutzername anmelden“) |
+| Thunderbird | „Neuer Kalender“ → „Im Netzwerk“, Benutzername und Server eintragen |
+
+Das Kalenderprogramm zeigt danach den Kalender **Termine** mit den Terminen, die Sie in mandari sehen.
+
+- Was Sie dort anlegen, erscheint in mandari, zunächst nur für Sie. Wer den Termin sehen soll, stellen Sie in mandari ein. Anlegen dürfen Sie, wenn Sie in mandari Termine anlegen dürfen.
+- Ändern und löschen wirkt in beide Richtungen, soweit Sie den Termin auch in mandari ändern dürfen.
+- Abgeglichen werden Titel, Zeit und Ort. Die Beschreibung bleibt in mandari und wird nicht überschrieben.
+- Serien und Termine mit Uhrzeit über mehrere Tage nimmt mandari nicht an; ganztägige Termine über mehrere Tage schon.
+- Sitzungen der Gremien und interne Sitzungen kommen weiter über das Abonnement oben.
+
+Einen verlorenen Zugang entfernen Sie unter **Kalenderprogramme verbinden**; das Gerät meldet sich damit sofort nicht mehr an.
 
 ## Rechte { #rechte }
 
