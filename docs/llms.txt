@@ -39,7 +39,7 @@ Diese Dokumentation beschreibt die drei Bausteine der Plattform: das Bürgerport
 - [Sitzungen vorbereiten](https://docs.mandari.de/work/sitzungen-vorbereiten/): Rats- und Ausschusssitzungen gemeinsam vorbereiten
 - [Kalender, Termine und Terminumfrage](https://docs.mandari.de/work/kalender/): alle Termine an einem Ort, eigene Termine mit Einladungen, Terminumfrage, Abonnieren im eigenen Kalender
 - [Dokumente und Anträge](https://docs.mandari.de/work/dokumente/): Anträge und Anfragen gemeinsam schreiben, abstimmen und freigeben
-- [Mit anderen Organisationen teilen](https://docs.mandari.de/work/teilen-mit-organisationen/): Dokumente und Ordner mit einer anderen Fraktion oder Gliederung zum Lesen teilen, entziehen, Prüfprotokoll und Schlüssel
+- [Mit anderen Organisationen teilen](https://docs.mandari.de/work/teilen-mit-organisationen/): Dokumente und Ordner mit einer anderen Fraktion oder Gliederung teilen (Lesen, Kommentieren, Bearbeiten), Kommentare, entziehen, Prüfprotokoll und Schlüssel
 - [Anträge digital einreichen](https://docs.mandari.de/work/antraege-einreichen/): Anträge direkt beim Ratsinformationssystem der Verwaltung einreichen
 - [Termine auf der eigenen Webseite](https://docs.mandari.de/work/termine-einbinden/): öffentliche Fraktionssitzungen ohne Plugin auf der Fraktions-Webseite anzeigen
 
