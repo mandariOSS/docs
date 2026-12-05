@@ -205,6 +205,15 @@ nav:
       - Löschkonzept: datenschutz/loeschkonzept.md
       - Muster-AVV: datenschutz/avv-muster.md
       - Ingestor und Opt-out: datenschutz/ingestor.md
+  - Schnittstelle:
+      - schnittstelle/index.md
+      - Anmeldung für Anwendungen: schnittstelle/anmeldung.md
+      - Abfragen: schnittstelle/abfragen.md
+      - Befehle: schnittstelle/befehle.md
+      - Änderungsfeed: schnittstelle/aenderungsfeed.md
+      - Fehler: schnittstelle/fehler.md
+      - Grenzen: schnittstelle/grenzen.md
+      - Beispiele: schnittstelle/beispiele.md
   - Entwicklung:
       - entwicklung/index.md
       - An der Dokumentation mitarbeiten: entwicklung/dokumentation.md
