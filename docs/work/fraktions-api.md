@@ -14,7 +14,7 @@ Mit der öffentlichen Fraktions-API zeigen Fraktionen die **öffentlichen** Term
 
 - **Freischaltung je Organisation**: Die API ist standardmäßig aus und wird bewusst eingeschaltet unter **Work › Einstellungen › Reiter „API“** (Recht „Fraktion verwalten“).
 - **Token statt Kurzname**: Der Zugriff läuft über ein zufälliges Token in der Adresse. Organisationen sind dadurch nicht aufzählbar. Das Token lässt sich jederzeit erneuern; die bisherige Adresse gilt dann sofort nicht mehr.
-- **Strikt öffentliche Inhalte**: ausschließlich Sitzungen öffentlicher Sitzungsarten und deren öffentliche, angenommene Tagesordnungspunkte (Nummer, Titel), dazu Datum, Ort und Status. Niemals: nichtöffentliche Punkte (auch nicht als Platzhalter), Entwürfe, Beschreibungen, Video-Links, Protokolle, Beschlüsse, Teilnehmende.
+- **Strikt öffentliche Inhalte**: ausschließlich Sitzungen öffentlicher Sitzungsarten und deren öffentliche, angenommene Tagesordnungspunkte (Nummer, Titel), dazu Datum, Ort und Status. Punkte mit Bezug zu einem nichtöffentlichen TOP des Rates fehlen, auch wenn die Fraktion sie in den öffentlichen Teil verschoben hat. Niemals: nichtöffentliche Punkte (auch nicht als Platzhalter), Entwürfe, Beschreibungen, Video-Links, Protokolle, Beschlüsse, Teilnehmende.
 - **Nur lesen**: `GET`, dazu `OPTIONS` für den CORS-Preflight. Keine Anmeldung.
 - **CORS**: Standardmäßig `Access-Control-Allow-Origin: *`. Optional schränkt die Fraktion die erlaubten Origins auf ihre Webseiten ein; dann wird nur ein gelisteter Origin gespiegelt.
 - **Caching**: `Cache-Control: public, max-age=<einstellbar>`, Standard 300 Sekunden. Bitte nicht häufiger abrufen als nötig.
@@ -50,7 +50,7 @@ Parameter der Sitzungsliste:
 | `limit` | 1 bis 200 | 100 |
 | `offset` | ab 0 | 0 |
 
-Unbekannte oder abgeschaltete Zugänge antworten einheitlich mit **404** als `application/problem+json`. Die API verrät nicht, ob ein Token existiert.
+Unbekannte oder abgeschaltete Zugänge antworten einheitlich mit **404** als `application/problem+json`. Die API verrät nicht, ob ein Token existiert. Eine Sitzungskennung, die keine UUID ist, oder ein zu großes `offset` ergibt **422**. Auch Fehler tragen die CORS-Header, damit Ihre Webseite sie lesen kann.
 
 ## Beispiel
 
@@ -114,7 +114,7 @@ fetch("https://mandari.de/api/mandari/v1/fraktionen/<token>/sitzungen/?zeitraum=
 
 ## Umstieg von der Fraktions-API v1
 
-Die alte Fraktions-API unter `/api/public/v1/` liefert bis zum Wegfall dasselbe wie die neue; beide wählen mit denselben Funktionen aus. Jede alte Antwort trägt die Header `Deprecation`, `Sunset` (30.06.2027) und `Link` mit der neuen Adresse. Für den Umstieg genügt es, Adresse und Feldnamen zu tauschen:
+Die alte Fraktions-API unter `/api/public/v1/` liefert bis zum Wegfall dasselbe wie die neue; beide wählen mit denselben Funktionen aus. Jede alte Antwort, auch 404 und der Preflight, trägt die Header `Deprecation`, `Sunset` (30.06.2027) und `Link` mit derselben Adresse beim Nachfolger. Für den Umstieg genügt es, Adresse und Feldnamen zu tauschen:
 
 | Fraktions-API v1 | Neu |
 |------------------|-----|
