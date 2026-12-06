@@ -1,82 +1,95 @@
 ---
 title: Öffentliche Fraktions-API
-description: Referenz der öffentlichen Fraktions-API v1 von mandari Work. Endpunkte, Konfiguration, Beispiele, Sicherheit und Datenschutz.
+description: Öffentliche Sitzungstermine und Tagesordnungen einer Fraktion ohne Anmeldung abrufen. Endpunkte unter /api/mandari/v1/fraktionen/, Einstellungen, Beispiele, Umstieg von der abgekündigten Fraktions-API v1.
 ---
 
-# Öffentliche Fraktions-API v1
+# Öffentliche Fraktions-API
 
-Read-only-JSON-API, mit der Fraktionen die **öffentlichen** Termine und Tagesordnungen ihrer Fraktionssitzungen automatisch auf der eigenen Webseite anzeigen. Eine fertige Anleitung zum Einbau steht unter [Termine auf der eigenen Webseite](termine-einbinden.md).
+Mit der öffentlichen Fraktions-API zeigen Fraktionen die **öffentlichen** Termine und Tagesordnungen ihrer Fraktionssitzungen automatisch auf der eigenen Webseite. Sie ist der Bereich „Fraktionen (öffentlich)“ der [Schnittstelle von mandari](../schnittstelle/index.md) und steht mit allen anderen Bereichen in `/api/openapi.json`. Eine fertige Anleitung zum Einbau steht unter [Termine auf der eigenen Webseite](termine-einbinden.md).
+
+!!! warning "Neue Adresse seit Version 0.15"
+    Die bisherige Fraktions-API v1 unter `/api/public/v1/` ist abgekündigt und entfällt **frühestens am 30.06.2027**. Bis dahin behält sie Format und Felder. Stellen Sie Ihre Webseite bitte auf die neue Adresse um; das Token bleibt dasselbe, die Feldnamen ändern sich. Wie, steht unter [Umstieg von der Fraktions-API v1](#umstieg-von-der-fraktions-api-v1).
 
 ## Grundprinzipien
 
-- **Opt-in je Organisation**: Die API ist standardmäßig deaktiviert und wird bewusst eingeschaltet unter **Work-Portal → Organisation → Reiter „API“**.
-- **Opakes Token statt Organisations-Slug**: Der Zugriff läuft über ein zufälliges Token in der URL. Organisationen sind dadurch nicht aufzählbar. Das Token kann jederzeit erneuert werden, bisherige URLs werden dann sofort ungültig.
-- **Strikt öffentliche Inhalte**: Ausgeliefert werden ausschließlich öffentliche, angenommene Tagesordnungspunkte (Nummer, Titel) und Sitzungs-Metadaten (Datum, Ort, Status). Niemals enthalten: nicht-öffentliche Punkte (auch nicht als Platzhalter), Protokollinhalte, Beschlüsse, Teilnehmerdaten, Video-Links oder Sitzungsentwürfe.
-- **Read-only**: nur `GET`, dazu `OPTIONS` für CORS-Preflight.
-- **CORS**: Standardmäßig `Access-Control-Allow-Origin: *`. Optional schränkt die Organisation die erlaubten Origins auf konkrete Webseiten ein, dann wird nur ein gelisteter Origin gespiegelt.
-- **Caching**: `Cache-Control: public, max-age=<konfigurierbar>`, Standard 300 Sekunden, Schema 1 Stunde. Bitte clientseitig nicht häufiger als nötig abrufen.
-- **Versionierung**: Alle Pfade liegen stabil unter `/api/public/v1/`. Inkompatible Änderungen erscheinen nur unter einer neuen Version.
+- **Freischaltung je Organisation**: Die API ist standardmäßig aus und wird bewusst eingeschaltet unter **Work › Einstellungen › Reiter „API“** (Recht „Fraktion verwalten“).
+- **Token statt Kurzname**: Der Zugriff läuft über ein zufälliges Token in der Adresse. Organisationen sind dadurch nicht aufzählbar. Das Token lässt sich jederzeit erneuern; die bisherige Adresse gilt dann sofort nicht mehr.
+- **Strikt öffentliche Inhalte**: ausschließlich Sitzungen öffentlicher Sitzungsarten und deren öffentliche, angenommene Tagesordnungspunkte (Nummer, Titel), dazu Datum, Ort und Status. Punkte mit Bezug zu einem nichtöffentlichen TOP des Rates fehlen, auch wenn die Fraktion sie in den öffentlichen Teil verschoben hat. Niemals: nichtöffentliche Punkte (auch nicht als Platzhalter), Entwürfe, Beschreibungen, Video-Links, Protokolle, Beschlüsse, Teilnehmende.
+- **Nur lesen**: `GET`, dazu `OPTIONS` für den CORS-Preflight. Keine Anmeldung.
+- **CORS**: Standardmäßig `Access-Control-Allow-Origin: *`. Optional schränkt die Fraktion die erlaubten Origins auf ihre Webseiten ein; dann wird nur ein gelisteter Origin gespiegelt.
+- **Caching**: `Cache-Control: public, max-age=<einstellbar>`, Standard 300 Sekunden. Bitte nicht häufiger abrufen als nötig.
 
-## Konfiguration im API-Reiter
+## Einstellungen im Reiter „API“
 
 | Einstellung | Standard | Bedeutung |
 |-------------|----------|-----------|
-| Zeitfenster vergangene Sitzungen | 90 Tage | Wie weit zurück Sitzungen ausgeliefert werden |
-| Zeitfenster kommende Sitzungen | 365 Tage | Wie weit voraus |
-| Sitzungsort ausliefern | an | einzeln abschaltbar |
-| Tagesordnung ausliefern | an | einzeln abschaltbar |
-| Erlaubte Origins | alle | Kommagetrennte Liste von Webseiten-Domains |
-| Cache-Dauer | 300 s | Wert des `max-age` |
+| Vergangenheit (Tage) | 90 | wie weit zurück Sitzungen erscheinen |
+| Zukunft (Tage) | 365 | wie weit voraus |
+| Sitzungsort ausliefern | an | ohne: `ort` ist leer |
+| Tagesordnung ausliefern | an | ohne: `tagesordnung` ist `null` |
+| Erlaubte Origins (CORS) | alle | kommagetrennte Liste mit `https://` |
+| Cache (Sekunden) | 300 | Wert von `max-age` |
 
-Der Reiter zeigt außerdem eine Nutzungsstatistik (Abrufe gesamt, letzter Abruf, keine IP-Adressen) und ein fertiges Einbindungs-Snippet zum Kopieren.
+Der Reiter zeigt außerdem Abrufe gesamt und den letzten Abruf (keine IP-Adressen), die Basis-URL und ein fertiges Einbindungs-Snippet zum Kopieren.
 
 ## Endpunkte
 
-Basis: `https://mandari.de/api/public/v1`
+Basis: `https://mandari.de/api/mandari/v1/fraktionen/<token>/`
 
 | Methode | Pfad | Beschreibung |
 |---------|------|--------------|
-| GET | `/openapi.json` | OpenAPI-3.0-Schema, ohne Token abrufbar |
-| GET | `/fraktionen/<token>/` | Zugangs-Info und Endpunkt-Übersicht |
-| GET | `/fraktionen/<token>/sitzungen/` | Terminliste: kommende und vergangene Sitzungen im konfigurierten Zeitfenster |
-| GET | `/fraktionen/<token>/sitzungen/<id>/` | Sitzungsdetail mit öffentlicher Tagesordnung |
+| GET | `…/fraktionen/<token>/` | Zugang: Name der Fraktion, Adresse der Sitzungen, eingestellter Zeitraum |
+| GET | `…/fraktionen/<token>/sitzungen/` | Sitzungen im eingestellten Zeitraum |
+| GET | `…/fraktionen/<token>/sitzungen/<id>/` | eine Sitzung mit öffentlicher Tagesordnung |
 
-Unbekannte, deaktivierte oder inaktive Zugänge liefern einheitlich **404** mit `{"error": "not_found"}`. Die API verrät nicht, ob ein Token existiert.
+Parameter der Sitzungsliste:
+
+| Parameter | Werte | Standard |
+|-----------|-------|----------|
+| `zeitraum` | `alle` (aufsteigend), `kommende` (ab heute, aufsteigend), `vergangene` (vor heute, absteigend), immer innerhalb des eingestellten Zeitraums | `alle` |
+| `limit` | 1 bis 200 | 100 |
+| `offset` | ab 0 | 0 |
+
+Unbekannte oder abgeschaltete Zugänge antworten einheitlich mit **404** als `application/problem+json`. Die API verrät nicht, ob ein Token existiert. Eine Sitzungskennung, die keine UUID ist, ergibt **422**. Auch Fehler tragen die CORS-Header, damit Ihre Webseite sie lesen kann.
 
 ## Beispiel
 
 ```bash
-curl https://mandari.de/api/public/v1/fraktionen/<token>/sitzungen/
+curl 'https://mandari.de/api/mandari/v1/fraktionen/<token>/sitzungen/?zeitraum=kommende'
 ```
 
 ```json
 {
-  "api_version": "1.0",
-  "organization": {"name": "Fraktion Beispiel"},
-  "count": 2,
-  "meetings": [
+  "organisation": {"name": "Fraktion Beispiel"},
+  "data": [
     {
-      "id": "6f0c…",
-      "title": "Fraktionssitzung März",
-      "number": 12,
-      "start": "2026-03-02T18:00:00+01:00",
-      "end": null,
-      "location": "Fraktionsbüro",
-      "is_virtual": false,
+      "id": "6f0c2d1e-8a4b-4c3d-9e2f-1a2b3c4d5e6f",
+      "adresse": "https://mandari.de/api/mandari/v1/fraktionen/<token>/sitzungen/6f0c2d1e-8a4b-4c3d-9e2f-1a2b3c4d5e6f/",
+      "titel": "Fraktionssitzung März",
+      "nummer": 12,
+      "beginn": "2027-03-02T18:00:00+01:00",
+      "ende": null,
+      "ort": "Fraktionsbüro",
+      "online": false,
       "status": "invited",
-      "cancelled": false
+      "abgesagt": false
     }
-  ]
+  ],
+  "meta": {"total": 1, "limit": 100, "offset": 0}
 }
 ```
 
-Das Sitzungsdetail (`…/sitzungen/<id>/`) ergänzt das Feld `agenda`:
+Die einzelne Sitzung (`adresse`) ergänzt `organisation` und `tagesordnung`; Unterpunkte stehen unter ihrem Tagesordnungspunkt:
 
 ```json
 {
-  "agenda": [
-    {"number": "1", "title": "Tagesordnung festlegen und letztes Protokoll genehmigen"},
-    {"number": "2", "title": "Spielplatz Musterstraße"}
+  "tagesordnung": [
+    {
+      "nummer": "1",
+      "titel": "Tagesordnung festlegen und letztes Protokoll genehmigen",
+      "unterpunkte": [{"nummer": "1.1", "titel": "Protokoll der Sitzung vom 02.02."}]
+    },
+    {"nummer": "2", "titel": "Spielplatz Musterstraße", "unterpunkte": []}
   ]
 }
 ```
@@ -86,25 +99,46 @@ Das Sitzungsdetail (`…/sitzungen/<id>/`) ergänzt das Feld `agenda`:
 ```html
 <ul id="sitzungen"></ul>
 <script>
-fetch("https://mandari.de/api/public/v1/fraktionen/<token>/sitzungen/")
+fetch("https://mandari.de/api/mandari/v1/fraktionen/<token>/sitzungen/?zeitraum=kommende")
   .then((r) => r.json())
-  .then((data) => {
-    const list = document.getElementById("sitzungen");
-    for (const m of data.meetings) {
+  .then((antwort) => {
+    const liste = document.getElementById("sitzungen");
+    for (const s of antwort.data) {
       const li = document.createElement("li");
-      li.textContent = `${new Date(m.start).toLocaleString("de-DE")} – ${m.title}`;
-      list.appendChild(li);
+      li.textContent = `${new Date(s.beginn).toLocaleString("de-DE")} – ${s.titel}`;
+      liste.appendChild(li);
     }
   });
 </script>
 ```
 
+## Umstieg von der Fraktions-API v1
+
+Die alte Fraktions-API unter `/api/public/v1/` liefert bis zum Wegfall dieselben Sitzungen und Tagesordnungspunkte wie die neue, nur im alten Format; beide wählen mit denselben Funktionen aus. Jede alte Antwort, auch 404 und der Preflight, trägt die Header `Deprecation`, `Sunset` (30.06.2027) und `Link` mit derselben Adresse beim Nachfolger. Für den Umstieg tauschen Sie Adresse und Feldnamen; bei mehr als 100 Sitzungen im Zeitraum laden Sie weitere Seiten mit `offset` (oder setzen `limit` bis 200):
+
+| Fraktions-API v1 | Neu |
+|------------------|-----|
+| `/api/public/v1/fraktionen/<token>/` | `/api/mandari/v1/fraktionen/<token>/` |
+| `…/sitzungen/` | `…/sitzungen/` (Seiten mit `limit` und `offset`, `?zeitraum=kommende` für die nächsten Termine) |
+| `…/sitzungen/<id>/` | `…/sitzungen/<id>/` |
+| `/api/public/v1/openapi.json` | `/api/openapi.json` |
+| `meetings`, `count` | `data`, `meta.total` |
+| `organization.name` | `organisation.name` |
+| `title`, `number` | `titel`, `nummer` |
+| `start`, `end` | `beginn`, `ende` |
+| `location`, `is_virtual` | `ort`, `online` |
+| `status`, `cancelled` | `status`, `abgesagt` |
+| `agenda` (flache Liste mit `number`, `title`) | `tagesordnung` (je Punkt `nummer`, `titel`, `unterpunkte`) |
+| 404 `{"error": "not_found"}` | 404 `application/problem+json` |
+
+Das fertige Snippet im Reiter „API“ nutzt schon die neue Adresse; wer es eingebunden hat, ersetzt es einfach durch das neue.
+
 ## Sicherheit und Datenschutz
 
-- Das Token gewährt ausschließlich Lesezugriff auf ohnehin öffentliche Inhalte. Trotzdem: die URL wie ein Passwort behandeln und bei Bedarf über „API-Token erneuern“ austauschen.
-- Aktivierung, Änderungen und Token-Erneuerung werden in der Änderungshistorie der Fraktionssitzungen protokolliert.
-- Die Filterung auf öffentliche Inhalte wird serverseitig erzwungen und durch automatische Tests mit Antwort-Scans abgesichert.
+- Das Token gewährt nur Lesezugriff auf ohnehin öffentliche Inhalte. Trotzdem: bei Bedarf über „API-Token erneuern“ austauschen.
+- Einschalten, Änderungen und Erneuern des Tokens stehen in der Änderungshistorie der Fraktionssitzungen.
+- Die Auswahl auf öffentliche Inhalte erzwingt der Server; automatische Tests prüfen sie, auch die Gleichheit von alter und neuer Adresse.
 
 ## Eigene Installation
 
-Bei einer selbst betriebenen Installation ersetzen Sie `mandari.de` durch Ihre Domain. Die Pfade unterhalb von `/api/public/v1/` bleiben gleich.
+Bei einer selbst betriebenen Installation ersetzen Sie `mandari.de` durch Ihre Domain. Die Pfade bleiben gleich.

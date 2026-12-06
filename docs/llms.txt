@@ -22,7 +22,15 @@ Diese Dokumentation beschreibt die drei Bausteine der Plattform: das Bürgerport
 - [OParl-Aggregations-API](https://docs.mandari.de/insight/oparl-api/): OParl-1.1-Schnittstelle mit den Ratsinformationen aller angebundenen Kommunen über einen Endpunkt
 - [OParl-API je Kommune](https://docs.mandari.de/session/oparl-api/): OParl-1.1-Schnittstelle jeder Kommune, die mandari Session nutzt
 - [Session-API v1](https://docs.mandari.de/session/api-v1/): authentifizierte Schnittstelle des Ratsinformationssystems je Kommune mit OpenAPI-Beschreibung
-- [Öffentliche Fraktions-API](https://docs.mandari.de/work/fraktions-api/): öffentliche Termine und Tagesordnungen der Fraktionssitzungen als JSON für die eigene Webseite
+- [Öffentliche Fraktions-API](https://docs.mandari.de/work/fraktions-api/): öffentliche Termine und Tagesordnungen der Fraktionssitzungen als JSON für die eigene Webseite, unter /api/mandari/v1/fraktionen/; die alte Adresse /api/public/v1/ entfällt frühestens am 30.06.2027
+- [Schnittstelle für eigene Anwendungen](https://docs.mandari.de/schnittstelle/): Einstieg /api/, OpenAPI-Beschreibung, Bereiche und Grundsätze
+- [Anmeldung für Anwendungen](https://docs.mandari.de/schnittstelle/anmeldung/): OpenID Connect mit Code-Ablauf und PKCE, Scopes, Tokens, Widerruf
+- [Abfragen](https://docs.mandari.de/schnittstelle/abfragen/): Work, Session, OParl und öffentliche Sitzungen lesen, Seiten und Rechte
+- [Befehle](https://docs.mandari.de/schnittstelle/befehle/): Änderungen als Befehl mit Idempotency-Key und Quittung
+- [Änderungsfeed](https://docs.mandari.de/schnittstelle/aenderungsfeed/): öffentliche Ratsdaten mit Feed und Snapshot nach kommParl abgleichen
+- [Fehler](https://docs.mandari.de/schnittstelle/fehler/): Problem Details nach RFC 9457, WWW-Authenticate, Abkündigungen
+- [Grenzen](https://docs.mandari.de/schnittstelle/grenzen/): Grenzen je Anwendung und Person, Token-Laufzeiten, Prüfprotokoll
+- [Beispiele](https://docs.mandari.de/schnittstelle/beispiele/): Fraktions-App in Python, Aufrufe mit curl, Checkliste
 - [Fehlertypen der Schnittstellen](https://docs.mandari.de/api/probleme/): Fehlerantworten nach RFC 9457 der Session-API v1, des Änderungsfeeds, des Datenkatalogs und der Befehle der Datendrehscheibe
 
 ## Insight (Bürgerportal)
