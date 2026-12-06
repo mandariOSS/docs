@@ -91,8 +91,11 @@ Unter Docker Compose wirken aus dieser Tabelle `TZ` und `ENCRYPTION_MASTER_KEY_P
 | `ADMIN_ALLOWED_NETWORKS` | leer | Django-Admin nur aus diesen Netzen (CIDR, kommagetrennt), leer = keine Beschränkung. Voraussetzung: Der vorgelagerte Proxy ersetzt `X-Forwarded-For` durch die echte Adresse. |
 | `SECURE_HSTS_SECONDS` | `31536000` | Dauer des HSTS-Headers in Sekunden (nur ohne `DEBUG`) |
 | `SECURE_SSL_REDIRECT` | `false` | Umleitung auf HTTPS durch Django; im Standard übernimmt das der Proxy |
+| `SSO_ERLAUBTE_HOSTS` | leer | Hosts im eigenen Netz, die Session-Mandanten als Identitätsdienst für den [Anmeldedienst](../session/anmeldedienst.md) eintragen dürfen (kommagetrennt). Leer = nur öffentliche Adressen über https. |
+| `SSO_HTTP_ERLAUBT` | `false` | `http` zu diesen Hosts, nur für Entwicklung und Tests |
+| `SAML_XMLSEC1` | leer | Pfad zu `xmlsec1` für SAML, wenn es nicht im Suchpfad liegt; im Image enthalten |
 
-Keine dieser Variablen reicht `docker-compose.yml` durch. Im Standard gilt also die Pflicht zum zweiten Faktor; abweichende Werte gehören unter Docker Compose in einer `docker-compose.override.yml` (siehe [Eigene Variablen unter Docker Compose](#eigene-variablen)), im Helm-Chart in `app.extraEnv`. Für die Bedienung siehe [Konto und Sicherheit](../work/konto-und-sicherheit.md).
+Keine dieser Variablen reicht `docker-compose.yml` durch. Im Standard gilt also die Pflicht zum zweiten Faktor; abweichende Werte gehören unter Docker Compose in einer `docker-compose.override.yml` (siehe [Eigene Variablen unter Docker Compose](#eigene-variablen)), im Helm-Chart in `app.extraEnv`. Für die Bedienung siehe [Konto und Sicherheit](../work/konto-und-sicherheit.md), für Single Sign-on in Session [Anmeldedienst](../session/anmeldedienst.md).
 
 ## E-Mail
 

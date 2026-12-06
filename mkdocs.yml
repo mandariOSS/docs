@@ -188,6 +188,7 @@ nav:
       - Beschlusskontrolle: session/beschlusskontrolle.md
       - Fristen-Erinnerungen: session/fristen-erinnerungen.md
       - Einreichungs-Zugänge für Fraktionen: session/einreichungs-zugaenge.md
+      - Anmeldedienst (Single Sign-on): session/anmeldedienst.md
   - Betrieb:
       - betrieb/index.md
       - Betrieb in Kubernetes: betrieb/kubernetes.md

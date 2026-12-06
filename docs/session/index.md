@@ -26,6 +26,7 @@ Jede Kommune ist ein eigener **Mandant** mit eigenen Nutzerinnen und Nutzern, Ro
 | **OParl-Schnittstelle** | Eigene OParl-1.1-API je Kommune für beliebige Konsumenten, siehe [OParl-API je Kommune](oparl-api.md) |
 | **Datenschutz** | Aufbewahrungsfristen, auditierter Löschlauf, Betroffenenauskunft, siehe [Löschkonzept](../datenschutz/loeschkonzept.md) |
 | **Audit-Log** | Revisionssichere Protokollierung aller relevanten Änderungen je Mandant |
+| **Anmeldung** | Konten mit Passwort und zweitem Faktor oder Single Sign-on über den Identitätsdienst der Verwaltung, siehe [Anmeldedienst](anmeldedienst.md) |
 
 ## Öffentlich und nicht-öffentlich
 
@@ -33,7 +34,7 @@ Session trennt konsequent zwischen öffentlichen und nicht-öffentlichen Inhalte
 
 ## Rollen und Berechtigungen
 
-Jeder Mandant hat eigene Rollen mit abgestuften Rechten, etwa für Sitzungsverwaltung, Vorlagen, nicht-öffentliche Inhalte, Nutzerverwaltung, Einstellungen und Sitzungsgelder. Bankdaten sind zusätzlich auf die Sitzungsgeld-Berechtigung beschränkt. Konten entstehen ausschließlich per Einladung.
+Jeder Mandant hat eigene Rollen mit abgestuften Rechten, etwa für Sitzungsverwaltung, Vorlagen, nicht-öffentliche Inhalte, Nutzerverwaltung, Einstellungen und Sitzungsgelder. Bankdaten sind zusätzlich auf die Sitzungsgeld-Berechtigung beschränkt. Konten entstehen per Einladung oder, wenn die Kommune ihren [Anmeldedienst (Single Sign-on)](anmeldedienst.md) eingerichtet hat, beim ersten Login über das Konto der Verwaltung; die Rollen kommen dann aus den Gruppen des Identitätsdienstes.
 
 ## Anleitungen
 
@@ -42,6 +43,7 @@ Jeder Mandant hat eigene Rollen mit abgestuften Rechten, etwa für Sitzungsverwa
 - [Beschlusskontrolle](beschlusskontrolle.md): Beschlussregister und Umsetzungsstand
 - [Fristen-Erinnerungen](fristen-erinnerungen.md): Typen, Vorlaufzeiten, Betrieb
 - [Einreichungs-Zugänge für Fraktionen](einreichungs-zugaenge.md): Tokens für die digitale Antragseinreichung
+- [Anmeldedienst (Single Sign-on)](anmeldedienst.md): Anmeldung mit dem Konto der Verwaltung über OpenID Connect oder SAML 2.0
 
 ## Für Datenschutzbeauftragte
 
