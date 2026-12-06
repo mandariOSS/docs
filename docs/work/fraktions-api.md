@@ -50,7 +50,7 @@ Parameter der Sitzungsliste:
 | `limit` | 1 bis 200 | 100 |
 | `offset` | ab 0 | 0 |
 
-Unbekannte oder abgeschaltete Zugänge antworten einheitlich mit **404** als `application/problem+json`. Die API verrät nicht, ob ein Token existiert. Eine Sitzungskennung, die keine UUID ist, oder ein zu großes `offset` ergibt **422**. Auch Fehler tragen die CORS-Header, damit Ihre Webseite sie lesen kann.
+Unbekannte oder abgeschaltete Zugänge antworten einheitlich mit **404** als `application/problem+json`. Die API verrät nicht, ob ein Token existiert. Eine Sitzungskennung, die keine UUID ist, ergibt **422**. Auch Fehler tragen die CORS-Header, damit Ihre Webseite sie lesen kann.
 
 ## Beispiel
 
