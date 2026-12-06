@@ -1,13 +1,13 @@
 ---
 title: Mit anderen Organisationen teilen
-description: Dokumente und Ordner aus mandari Work mit einer anderen Fraktion oder Gliederung teilen, zum Lesen, Kommentieren oder Bearbeiten, etwa mit einem Koalitionspartner oder dem Kreisverband der eigenen Partei. Wer was sieht und darf, wie man eine Freigabe entzieht und was mit dem Schlüssel passiert.
+description: Dokumente und Ordner aus mandari Work mit einer anderen Fraktion oder Gliederung teilen, zum Lesen, Kommentieren oder Bearbeiten, mit der ganzen Organisation, nur einer Person dort oder einer Koalition. Wer was sieht und darf, wie man eine Freigabe entzieht, wie Koalitionen funktionieren und was mit dem Schlüssel passiert.
 ---
 
 # Mit anderen Organisationen teilen
 
 Arbeiten zwei Fraktionen an einem Antrag, etwa in einer Koalition, oder soll der Kreisverband der eigenen Partei eine Stellungnahme lesen, teilen Sie das Dokument oder einen ganzen Ordner mit der anderen Organisation. Die andere Organisation liest es in ihrem eigenen Arbeitsbereich. Das Dokument bleibt bei Ihnen: Sie verwalten es weiter allein und können die Freigabe jederzeit entziehen.
 
-Sie teilen zum Lesen, zum Kommentieren oder zum Bearbeiten. Einzelne Personen ohne eigene Organisation in mandari laden Sie wie bisher als Gast ein (Teilen-Dialog im Dokument).
+Sie teilen zum Lesen, zum Kommentieren oder zum Bearbeiten: mit der ganzen anderen Organisation, [nur mit einer Person dort](#person) oder mit einer [Koalition](#koalitionen) mehrerer Organisationen. Einzelne Personen ohne eigene Organisation in mandari laden Sie wie bisher als Gast ein (Teilen-Dialog im Dokument).
 
 ## Teilen { #teilen }
 
@@ -22,6 +22,8 @@ Eine Liste aller Organisationen oder Parteien gibt es nicht, auch nicht in der S
 
 Möchte Ihre Organisation in der Suche nicht erscheinen, nehmen Sie unter **Einstellungen → Organisation → Kommune und Partei** den Haken **In der Suche der Partei auffindbar** heraus (das darf, wer die Organisationseinstellungen bearbeitet). Andere erreichen Sie dann nur noch über Ihren genauen Kurznamen; bestehende Freigaben bleiben.
 
+Statt der Organisation wählen Sie unter **Oder an eine Koalition Ihrer Organisation** eine Koalition, der Ihre Organisation angehört (siehe [Koalitionen](#koalitionen)). Soll nur eine Person der anderen Organisation das Dokument sehen, tragen Sie zusätzlich ihre E-Mail-Adresse unter **Nur für eine Person dort** ein (siehe [Nur für eine Person](#person)).
+
 Dazu wählen Sie:
 
 - **Stufe:** Lesen, Kommentieren oder Bearbeiten (siehe [Stufen](#stufen)). Ohne Auswahl teilen Sie zum Lesen.
@@ -30,7 +32,34 @@ Dazu wählen Sie:
 
 Ein privates Dokument teilen Sie nur, wenn Sie bestätigen, dass es dabei auf „Geteilt“ wechselt. Es ist dann auch für Gäste und Organisationen lesbar, für die Sie einen Ordner darüber freigegeben haben.
 
-Wer in der anderen Organisation Freigaben verwaltet, bekommt eine Benachrichtigung mit Titel, Ihrer Organisation und der Stufe, nie mit dem Inhalt. Freigaben verwaltet, wer „Anträge mit anderen Organisationen teilen“ und „Gastzugänge und Freigaben verwalten“ hat, meist Vorsitz und Geschäftsführung.
+Wer in der anderen Organisation Freigaben verwaltet, bekommt eine Benachrichtigung mit Titel, Ihrer Organisation und der Stufe, nie mit dem Inhalt; bei einer Koalition in jeder ihrer Organisationen, bei einer Freigabe an eine Person nur diese Person. Freigaben verwaltet, wer „Anträge mit anderen Organisationen teilen“ und „Gastzugänge und Freigaben verwalten“ hat, meist Vorsitz und Geschäftsführung.
+
+## Nur für eine Person { #person }
+
+Manchmal soll nicht die ganze andere Organisation mitlesen, sondern nur eine Person dort, etwa die Fachsprecherin für Verkehr. Dann nennen Sie die Organisation wie oben und tragen die E-Mail-Adresse der Person ein. mandari findet sie nur über die vollständige Adresse und nur, wenn sie Mitglied dieser Organisation ist (kein Gast); nach Namen lässt sich nicht suchen. Wer sehr oft hintereinander nach Personen sucht, muss eine Stunde warten.
+
+- Nur diese Person sieht das Dokument unter **Mit uns geteilt**, mit dem Vermerk „nur für Sie“. Die übrige Organisation sieht es nicht, auch nicht, wer dort Freigaben verwaltet.
+- Es gelten dieselben Stufen und dieselben Grenzen wie oben: Die Person bekommt nie mehr, als ihre Rolle in ihrer Organisation erlaubt.
+- Die Person kann die Freigabe selbst unter **Mit uns geteilt** entfernen.
+- Verlässt die Person ihre Organisation, endet ihr Zugriff.
+
+Teilen Sie dasselbe Dokument mit der ganzen Organisation und zusätzlich mit einer Person dort, gilt für die Person die höhere Stufe, etwa Lesen für alle und Bearbeiten für die Fachsprecherin.
+
+## Koalitionen { #koalitionen }
+
+Eine Koalition ist eine Gruppe von Organisationen, die gemeinsam Freigaben empfangen, etwa die Fraktionen einer Ratsmehrheit. Teilen Sie mit der Koalition, erreicht das alle Organisationen, die ihr gerade angehören, ohne dass Sie jede einzeln auswählen.
+
+Koalitionen pflegen Sie unter **Dokumente → Mit uns geteilt** über **Koalitionen** (im neuen Erscheinungsbild ein Reiter oben); das darf, wer Freigaben verwaltet.
+
+- **Gründen:** Namen eingeben, etwa „Ampel im Rat“. Ihre Organisation ist das erste Mitglied.
+- **Einladen:** über den Kurznamen der anderen Organisation. Sie gehört erst dazu, wenn sie die Einladung annimmt. Jede Organisation der Koalition kann einladen.
+- **Beitreten oder ablehnen:** Einladungen an Ihre Organisation stehen oben im Reiter.
+- **Umbenennen:** jede Organisation der Koalition.
+- **Austreten:** Ihre Organisation verliert sofort den Zugriff auf alles, was andere mit der Koalition geteilt haben, auch wer es gerade im Editor offen hat. Was Ihre Organisation mit der Koalition geteilt hat, endet ebenfalls.
+
+Eine Koalition hat keine Leitung: Alle Organisationen darin sind gleichberechtigt. Wer mit einer Koalition teilt, vertraut deshalb auch darauf, wen die anderen einladen; eine Freigabe an die Koalition erreicht auch Organisationen, die später beitreten. mandari benachrichtigt bei jeder Einladung und jedem Beitritt alle Organisationen der Koalition, damit Sie rechtzeitig reagieren können, etwa indem Sie eine Freigabe entziehen. Soll ein Dokument nur bestimmte Organisationen erreichen, teilen Sie es mit ihnen einzeln.
+
+Mit einer Koalition teilen kann nur, wessen Organisation ihr angehört. Für die Mitglieder der anderen Organisationen gelten dieselben Stufen und Grenzen wie oben.
 
 ## Stufen { #stufen }
 
@@ -77,13 +106,13 @@ Verschlüsselt Ihre Organisation Kommentare Ende-zu-Ende, gilt das für Kommenta
 ## Entziehen und entfernen { #entziehen }
 
 - **Sie entziehen** eine Freigabe auf der Seite **Mit anderen Organisationen teilen** des Dokuments oder Ordners. Wer Freigaben verwaltet (siehe oben), sieht unter **Mit uns geteilt → Von uns geteilt** alle Freigaben Ihrer Organisation und kann sie dort entziehen. „Gastzugänge und Freigaben verwalten“ allein reicht dafür nicht: Teilen nach außen gehört zu den Rechten an Dokumenten. Die andere Organisation sieht das Dokument ab dem nächsten Aufruf nicht mehr; wer es gerade im Editor offen hat, wird sofort getrennt. Dasselbe gilt, wenn das Ablaufdatum erreicht ist.
-- **Die andere Organisation entfernt** eine Freigabe, die sie nicht braucht, unter **Mit uns geteilt**; das darf dort, wer Freigaben verwaltet. Sie sehen das im Prüfprotokoll.
+- **Die andere Organisation entfernt** eine Freigabe, die sie nicht braucht, unter **Mit uns geteilt**; das darf dort, wer Freigaben verwaltet, bei einer Freigabe nur an eine Person die Person selbst. Sie sehen das im Prüfprotokoll. Eine Freigabe an eine Koalition lässt sich nicht für eine einzelne Organisation entfernen; sie endet für eine Organisation, wenn sie austritt.
 - Stellen Sie ein Dokument auf „Privat“, enden seine Freigaben an andere Organisationen.
 
 ## Prüfprotokoll { #protokoll }
 
-Teilen, Ändern (auch der Stufe), Entziehen, Entfernen und jeder Download durch die andere Organisation stehen im Prüfprotokoll Ihrer Organisation. Die andere Organisation bekommt einen Eintrag in ihrem eigenen Protokoll, mit der Stufe. Kommentare der anderen Organisation und das Erledigen von Kommentaren stehen in beiden Protokollen, bei Ihnen ohne den Text des Kommentars. Änderungen am Text sehen Sie wie bei Ihren eigenen Mitgliedern in den früheren Versionen des Dokuments. Die Einträge nennen keine Titel und keine IP-Adressen der jeweils anderen Seite.
+Teilen, Ändern (auch der Stufe), Entziehen, Entfernen und jeder Download durch die andere Organisation stehen im Prüfprotokoll Ihrer Organisation. Die andere Organisation bekommt einen Eintrag in ihrem eigenen Protokoll, mit der Stufe. Kommentare der anderen Organisation und das Erledigen von Kommentaren stehen in beiden Protokollen, bei Ihnen ohne den Text des Kommentars. Änderungen am Text sehen Sie wie bei Ihren eigenen Mitgliedern in den früheren Versionen des Dokuments. Die Einträge nennen keine Titel und keine IP-Adressen der jeweils anderen Seite, Personen und Koalitionen nur mit ihrer Kennung. Gründen, Einladen, Beitreten, Umbenennen und Austreten stehen im Protokoll aller Organisationen der Koalition, eine Einladung auch bei der eingeladenen Organisation.
 
 ## Verschlüsselung { #verschluesselung }
 
-Ihre Dokumente sind mit dem Schlüssel Ihrer Organisation verschlüsselt, und das bleibt auch nach dem Teilen so. mandari gibt keinen Schlüssel weiter und legt keine Kopie an. Liest jemand aus der anderen Organisation, prüft mandari zuerst die Freigabe und entschlüsselt erst danach. Was die andere Organisation schreibt, Text wie Kommentare, speichert mandari ebenfalls mit dem Schlüssel Ihrer Organisation. Entziehen Sie die Freigabe oder endet Ihr Vertrag, hat die andere Organisation keinen Zugriff mehr.
+Ihre Dokumente sind mit dem Schlüssel Ihrer Organisation verschlüsselt, und das bleibt auch nach dem Teilen so. mandari gibt keinen Schlüssel weiter und legt keine Kopie an. Liest jemand aus der anderen Organisation, prüft mandari zuerst die Freigabe und entschlüsselt erst danach. Was die andere Organisation schreibt, Text wie Kommentare, speichert mandari ebenfalls mit dem Schlüssel Ihrer Organisation. Entziehen Sie die Freigabe oder endet Ihr Vertrag, hat die andere Organisation keinen Zugriff mehr. Freigaben an Personen und Koalitionen funktionieren genauso; der Name einer Koalition ist ebenfalls verschlüsselt.
