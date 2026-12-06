@@ -11,7 +11,7 @@ Sie teilen zum Lesen, zum Kommentieren oder zum Bearbeiten: mit der ganzen ander
 
 ## Teilen { #teilen }
 
-Im Teilen-Dialog eines Dokuments führt **Mit anderen Organisationen teilen** auf eine eigene Seite, im neuen Editor auch das Menü **Datei**. Einen Ordner teilen Sie über **Mit anderen Organisationen teilen** über dem Inhalt des Ordners. Dafür brauchen Sie das Recht „Anträge mit anderen Organisationen teilen“ und das Recht, das Dokument zu teilen bzw. den Ordner zu verwalten.
+Im Teilen-Dialog eines Dokuments führt **Mit anderen Organisationen teilen** auf eine eigene Seite, im neuen Editor auch das Menü **Datei**. Einen Ordner teilen Sie über **Mit anderen Organisationen teilen** über dem Inhalt des Ordners. Dafür brauchen Sie das Recht „Anträge mit anderen Organisationen teilen“ und das Recht, das Dokument zu teilen bzw. den Ordner zu verwalten, für einen Ordner außerdem „Anträge anzeigen“.
 
 Die andere Organisation finden Sie auf zwei Wegen:
 
@@ -33,6 +33,8 @@ Dazu wählen Sie:
 Ein privates Dokument teilen Sie nur, wenn Sie bestätigen, dass es dabei auf „Geteilt“ wechselt. Es ist dann auch für Gäste und Organisationen lesbar, für die Sie einen Ordner darüber freigegeben haben.
 
 Wer in der anderen Organisation Freigaben verwaltet, bekommt eine Benachrichtigung mit Titel, Ihrer Organisation und der Stufe, nie mit dem Inhalt; bei einer Koalition in jeder ihrer Organisationen, bei einer Freigabe an eine Person nur diese Person. Freigaben verwaltet, wer „Anträge mit anderen Organisationen teilen“ und „Gastzugänge und Freigaben verwalten“ hat, meist Vorsitz und Geschäftsführung.
+
+Damit sich mandari nicht für Massenversand nutzen lässt, legt eine Organisation am Tag höchstens 50 neue Freigaben an und lädt höchstens 20 Organisationen in Koalitionen ein. Auch wieder entzogene Freigaben zählen dabei mit.
 
 ## Nur für eine Person { #person }
 
@@ -83,6 +85,8 @@ Ein geteilter Ordner umfasst auch seine Unterordner und alles, was später hinei
 - Ihre eigenen geteilten Dokumente.
 
 Nie dabei sind private Dokumente, Entwürfe anderer Personen, Dokumente im Papierkorb und der Ordner „Nichtöffentliche Vorgänge“. Wer ein Dokument oder einen Ordner in einen geteilten Ordner verschiebt, gibt es damit frei; das darf nur, wer es auch teilen dürfte.
+
+Ein geteilter Ordner gibt höchstens frei, was die Person, die ihn geteilt hat, darin selbst sehen darf, und höchstens mit ihrer eigenen Stufe. Ändern sich ihre Rechte, ändert sich die Freigabe mit. Gehört sie Ihrer Organisation nicht mehr an, bleibt die Freigabe bestehen, aber nur noch zum Lesen.
 
 ## Was die andere Organisation sieht { #empfang }
 
