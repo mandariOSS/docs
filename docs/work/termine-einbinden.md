@@ -21,11 +21,18 @@ Diesen Block an die gewünschte Stelle Ihrer Webseite einfügen und `IHRE_BASIS_
 ```html
 <div id="fraktions-termine">Termine werden geladen…</div>
 <script>
-fetch("IHRE_BASIS_URLsitzungen/?zeitraum=kommende")
-  .then(r => r.json())
-  .then(data => {
-    const el = document.getElementById("fraktions-termine");
-    const kommende = data.data.filter(s => new Date(s.beginn) >= new Date() && !s.abgesagt);
+(async () => {
+  const el = document.getElementById("fraktions-termine");
+  try {
+    const sitzungen = [];
+    for (let offset = 0; ; offset += 200) {
+      const r = await fetch("IHRE_BASIS_URLsitzungen/?zeitraum=kommende&limit=200&offset=" + offset);
+      if (!r.ok) throw new Error(r.status);
+      const seite = await r.json();
+      sitzungen.push(...seite.data);
+      if (!seite.data.length || sitzungen.length >= seite.meta.total) break;
+    }
+    const kommende = sitzungen.filter(s => new Date(s.beginn) >= new Date() && !s.abgesagt);
     if (!kommende.length) { el.textContent = "Aktuell keine öffentlichen Termine."; return; }
     el.textContent = "";
     kommende.forEach(s => {
@@ -35,8 +42,10 @@ fetch("IHRE_BASIS_URLsitzungen/?zeitraum=kommende")
       p.append(zeit, " — " + s.titel + (s.ort ? " (" + s.ort + ")" : ""));
       el.appendChild(p);
     });
-  })
-  .catch(() => { document.getElementById("fraktions-termine").textContent = "Termine derzeit nicht verfügbar."; });
+  } catch (fehler) {
+    el.textContent = "Termine derzeit nicht verfügbar.";
+  }
+})();
 </script>
 ```
 

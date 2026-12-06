@@ -8,7 +8,7 @@ description: Öffentliche Sitzungstermine und Tagesordnungen einer Fraktion ohne
 Mit der öffentlichen Fraktions-API zeigen Fraktionen die **öffentlichen** Termine und Tagesordnungen ihrer Fraktionssitzungen automatisch auf der eigenen Webseite. Sie ist der Bereich „Fraktionen (öffentlich)“ der [Schnittstelle von mandari](../schnittstelle/index.md) und steht mit allen anderen Bereichen in `/api/openapi.json`. Eine fertige Anleitung zum Einbau steht unter [Termine auf der eigenen Webseite](termine-einbinden.md).
 
 !!! warning "Neue Adresse seit Version 0.15"
-    Die bisherige Fraktions-API v1 unter `/api/public/v1/` ist abgekündigt und entfällt **frühestens am 30.06.2027**. Bis dahin antwortet sie unverändert. Stellen Sie Ihre Webseite bitte auf die neue Adresse um; das Token bleibt dasselbe. Wie, steht unter [Umstieg von der Fraktions-API v1](#umstieg-von-der-fraktions-api-v1).
+    Die bisherige Fraktions-API v1 unter `/api/public/v1/` ist abgekündigt und entfällt **frühestens am 30.06.2027**. Bis dahin behält sie Format und Felder. Stellen Sie Ihre Webseite bitte auf die neue Adresse um; das Token bleibt dasselbe, die Feldnamen ändern sich. Wie, steht unter [Umstieg von der Fraktions-API v1](#umstieg-von-der-fraktions-api-v1).
 
 ## Grundprinzipien
 
@@ -114,7 +114,7 @@ fetch("https://mandari.de/api/mandari/v1/fraktionen/<token>/sitzungen/?zeitraum=
 
 ## Umstieg von der Fraktions-API v1
 
-Die alte Fraktions-API unter `/api/public/v1/` liefert bis zum Wegfall dasselbe wie die neue; beide wählen mit denselben Funktionen aus. Jede alte Antwort, auch 404 und der Preflight, trägt die Header `Deprecation`, `Sunset` (30.06.2027) und `Link` mit derselben Adresse beim Nachfolger. Für den Umstieg genügt es, Adresse und Feldnamen zu tauschen:
+Die alte Fraktions-API unter `/api/public/v1/` liefert bis zum Wegfall dieselben Sitzungen und Tagesordnungspunkte wie die neue, nur im alten Format; beide wählen mit denselben Funktionen aus. Jede alte Antwort, auch 404 und der Preflight, trägt die Header `Deprecation`, `Sunset` (30.06.2027) und `Link` mit derselben Adresse beim Nachfolger. Für den Umstieg tauschen Sie Adresse und Feldnamen; bei mehr als 100 Sitzungen im Zeitraum laden Sie weitere Seiten mit `offset` (oder setzen `limit` bis 200):
 
 | Fraktions-API v1 | Neu |
 |------------------|-----|
