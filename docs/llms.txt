@@ -49,6 +49,7 @@ Diese Dokumentation beschreibt die drei Bausteine der Plattform: das Bürgerport
 - [Beschlusskontrolle](https://docs.mandari.de/session/beschlusskontrolle/): Zuständigkeit, Fristen und Umsetzungsstand je Beschluss
 - [Fristen-Erinnerungen](https://docs.mandari.de/session/fristen-erinnerungen/): automatische Erinnerungen an Ladungs- und Vorlagenfristen
 - [Einreichungs-Zugänge für Fraktionen](https://docs.mandari.de/session/einreichungs-zugaenge/): Zugänge, mit denen Fraktionen Anträge digital einreichen
+- [Anmeldedienst (Single Sign-on)](https://docs.mandari.de/session/anmeldedienst/): Anmeldung bei Session mit dem Konto der Verwaltung über OpenID Connect oder SAML 2.0 (Entra ID, Keycloak, ADFS), Rollen aus Gruppen
 - [Landesrecht und Landesprofil Niedersachsen](https://docs.mandari.de/session/landesrecht/): Sitzungsrecht des NKomVG mit den Fassungen ab 07.05.2026 und ab 01.11.2026, Gremientypen, Ortsrecht, Fristen und Vorlagen für neue Mandanten
 
 ## Betrieb
