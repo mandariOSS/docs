@@ -7,6 +7,11 @@ description: Was sich an der mandari-Dokumentation wann geändert hat.
 
 Größere Änderungen an Struktur und Inhalt, neueste zuerst. Einzelne Korrekturen finden Sie in der [Commit-Historie](https://github.com/mandariOSS/docs/commits/main).
 
+## Dezember 2026
+
+- Neu (06.12.2026): Bereich [Schnittstelle](schnittstelle/index.md) für alle, die eigene Anwendungen auf mandari bauen: [Anmeldung für Anwendungen](schnittstelle/anmeldung.md) mit OpenID Connect und PKCE, [Abfragen](schnittstelle/abfragen.md) von Work, Session und OParl, [Befehle](schnittstelle/befehle.md) mit `Idempotency-Key`, [Änderungsfeed](schnittstelle/aenderungsfeed.md), [Fehler](schnittstelle/fehler.md), [Grenzen](schnittstelle/grenzen.md) und [Beispiele](schnittstelle/beispiele.md) mit einer kleinen Fraktions-App in Python ([mandari#1591](https://github.com/mandariOSS/mandari/issues/1591)).
+- Aktualisiert (06.12.2026): Die [Öffentliche Fraktions-API](work/fraktions-api.md) steht ab Version 0.15 unter `/api/mandari/v1/fraktionen/` in der gemeinsamen Schnittstelle. Die bisherige Adresse `/api/public/v1/` ist abgekündigt und entfällt frühestens am 30.06.2027; die Seite nennt, wie man umstellt. [Termine auf der eigenen Webseite](work/termine-einbinden.md) mit dem neuen Snippet ([mandari#1590](https://github.com/mandariOSS/mandari/issues/1590)).
+
 ## November 2026
 
 - Aktualisiert (21.11.2026): Die [OParl-Aggregations-API](insight/oparl-api.md#als-connector-in-claude) beschreibt, wie man den MCP-Server als Connector in Claude und in anderen Assistenten einträgt, und nennt das neue Feld `mandari:mcp` im System-Objekt und `mcp` in der Übersicht ([mandari#1309](https://github.com/mandariOSS/mandari/issues/1309)).
