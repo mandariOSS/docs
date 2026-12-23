@@ -11,7 +11,7 @@ ENV DISABLE_MKDOCS_2_WARNING=true
 RUN mkdocs build --strict
 
 # Stufe 2: unprivilegierter nginx liefert die Seite aus (Port 8080)
-FROM nginxinc/nginx-unprivileged:1.27-alpine-slim
+FROM ghcr.io/nginx/nginx-unprivileged:1.30.9-alpine-slim@sha256:68069c02fe0c6c463c156022a2f082488504adef547c2423e94e01e1d92646fd
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /src/site /usr/share/nginx/html
 EXPOSE 8080
