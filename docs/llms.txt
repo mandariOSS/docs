@@ -31,6 +31,7 @@ Diese Dokumentation beschreibt die drei Bausteine der Plattform: das Bürgerport
 - [Fehler](https://docs.mandari.de/schnittstelle/fehler/): Problem Details nach RFC 9457, WWW-Authenticate, Abkündigungen
 - [Grenzen](https://docs.mandari.de/schnittstelle/grenzen/): Grenzen je Anwendung und Person, Token-Laufzeiten, Prüfprotokoll
 - [Beispiele](https://docs.mandari.de/schnittstelle/beispiele/): Fraktions-App in Python, Aufrufe mit curl, Checkliste
+- [Format des Gesamtexports](https://docs.mandari.de/exportformat/): Paket mit dem ganzen Datenbestand einer Organisation oder Verwaltung (BagIt, JSON mit Schema, CSV, PDF/A, OParl mit kommParl), ab Version 0.16
 - [Fehlertypen der Schnittstellen](https://docs.mandari.de/api/probleme/): Fehlerantworten nach RFC 9457 der Session-API v1, des Änderungsfeeds, des Datenkatalogs und der Befehle der Datendrehscheibe
 
 ## Insight (Bürgerportal)
