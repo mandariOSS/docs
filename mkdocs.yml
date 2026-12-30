@@ -216,6 +216,7 @@ nav:
       - Fehler: schnittstelle/fehler.md
       - Grenzen: schnittstelle/grenzen.md
       - Beispiele: schnittstelle/beispiele.md
+      - Format des Gesamtexports: exportformat.md
   - Entwicklung:
       - entwicklung/index.md
       - An der Dokumentation mitarbeiten: entwicklung/dokumentation.md
