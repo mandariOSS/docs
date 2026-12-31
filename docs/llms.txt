@@ -60,6 +60,13 @@ Diese Dokumentation beschreibt die drei Bausteine der Plattform: das Bürgerport
 - [Fristen-Erinnerungen](https://docs.mandari.de/session/fristen-erinnerungen/): automatische Erinnerungen an Ladungs- und Vorlagenfristen
 - [Einreichungs-Zugänge für Fraktionen](https://docs.mandari.de/session/einreichungs-zugaenge/): Zugänge, mit denen Fraktionen Anträge digital einreichen
 - [Anmeldedienst (Single Sign-on)](https://docs.mandari.de/session/anmeldedienst/): Anmeldung bei Session mit dem Konto der Verwaltung über OpenID Connect oder SAML 2.0 (Entra ID, Keycloak, ADFS), Rollen aus Gruppen
+- [Anträge und Anfragen bearbeiten](https://docs.mandari.de/session/geschaeftsgang/): Federführung, Stellungnahmen der Ämter, Antwortfristen, Zwischenstand und Kennzahlen, ab Version 0.16
+- [Mandatskonten](https://docs.mandari.de/session/mandatskonten/): Konten für Mandatstragende, Einladung und „Meine Entschädigung“, ab Version 0.16
+- [Mandatsrechte](https://docs.mandari.de/session/mandatsrechte/): Leserechte an nichtöffentlichen Unterlagen aus der Besetzung der Gremien, ab Version 0.16
+- [Vertrauliche Unterlagen](https://docs.mandari.de/session/vertraulich/): Vorlagen, Tagesordnungspunkte und Anlagen für einen benannten Kreis, ab Version 0.16
+- [Eigene Word-Vorlagen](https://docs.mandari.de/session/hausvorlagen/): Einladung, Niederschrift und Beschlussauszug im Layout der Verwaltung, ab Version 0.16
+- [Office-Anlagen](https://docs.mandari.de/session/office-anlagen/): Word, Excel und PowerPoint ansehen, drucken und durchsuchen, ab Version 0.16
+- [Sitzungsdienst auf Smartphone und Tablet](https://docs.mandari.de/session/geraete/): unterstützte Bildschirmgrößen und Bedienung mit dem Finger
 - [Landesrecht und Landesprofil Niedersachsen](https://docs.mandari.de/session/landesrecht/): Sitzungsrecht des NKomVG mit den Fassungen ab 07.05.2026 und ab 01.11.2026, Gremientypen, Ortsrecht, Fristen und Vorlagen für neue Mandanten
 
 ## Betrieb

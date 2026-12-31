@@ -190,6 +190,13 @@ nav:
       - Fristen-Erinnerungen: session/fristen-erinnerungen.md
       - Einreichungs-Zugänge für Fraktionen: session/einreichungs-zugaenge.md
       - Anmeldedienst (Single Sign-on): session/anmeldedienst.md
+      - Anträge und Anfragen bearbeiten: session/geschaeftsgang.md
+      - Mandatskonten: session/mandatskonten.md
+      - Mandatsrechte: session/mandatsrechte.md
+      - Vertrauliche Unterlagen: session/vertraulich.md
+      - Eigene Word-Vorlagen: session/hausvorlagen.md
+      - Office-Anlagen: session/office-anlagen.md
+      - Smartphone und Tablet: session/geraete.md
   - Betrieb:
       - betrieb/index.md
       - Betrieb in Kubernetes: betrieb/kubernetes.md

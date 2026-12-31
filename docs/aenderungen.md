@@ -7,6 +7,10 @@ description: Was sich an der mandari-Dokumentation wann geändert hat.
 
 Größere Änderungen an Struktur und Inhalt, neueste zuerst. Einzelne Korrekturen finden Sie in der [Commit-Historie](https://github.com/mandariOSS/docs/commits/main).
 
+## Januar 2027
+
+- Neu (12.01.2027): Sieben Seiten zu [Session](session/index.md) für Version 0.16: [Anträge und Anfragen bearbeiten](session/geschaeftsgang.md), [Mandatskonten](session/mandatskonten.md), [Mandatsrechte](session/mandatsrechte.md), [Vertrauliche Unterlagen](session/vertraulich.md), [Eigene Word-Vorlagen](session/hausvorlagen.md), [Office-Anlagen](session/office-anlagen.md) und [Sitzungsdienst auf Smartphone und Tablet](session/geraete.md). [Self-Hosting](betrieb/index.md#pdf-dienst) beschreibt den optionalen PDF-Dienst.
+
 ## Dezember 2026
 
 - Neu (30.12.2026): [Format des Gesamtexports](exportformat.md) beschreibt das Paket, mit dem Organisationen in Work und Verwaltungen in Session ab Version 0.16 ihren ganzen Datenbestand mitnehmen ([mandari#1795](https://github.com/mandariOSS/mandari/issues/1795)).
