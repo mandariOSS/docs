@@ -32,8 +32,8 @@ Unter **Profil** pflegen Sie Ihre Angaben:
 | Profil | Vorname, Nachname, Telefon, Profilbild (JPG, PNG oder WebP bis 5 MB), [Kalender abonnieren](kalender.md#abonnieren) |
 | Sichtbarkeit | Kurzvorstellung und welche Kontaktwege andere Mitglieder sehen |
 | Meine Gremien | Gremien, die Sie interessieren, für Ihr Dashboard und Ihre Sitzungsliste |
-| Sicherheit | Passwort, Zwei-Faktor-Anmeldung, Sicherheitsschlüssel, aktive Sitzungen |
-| Benachrichtigungen | welche Nachrichten Sie in der Anwendung und per E-Mail bekommen |
+| Sicherheit | [Passwort, Passkeys, Zwei-Faktor-Anmeldung](konto-und-sicherheit.md) und aktive Sitzungen |
+| Benachrichtigungen | [worüber und auf welchem Weg](benachrichtigungen.md) Work Sie informiert: in der Anwendung, per E-Mail oder als Mitteilung auf Ihrem Gerät |
 | Abwesenheit | Zeiträume, in denen Sie nicht erreichbar sind |
 | Anträge | Anträge auf andere Rollen, Gremien oder Berechtigungen an die Verwaltung Ihrer Organisation |
 | Daten | Datenexport und Beenden der Mitgliedschaft |
@@ -56,7 +56,7 @@ Die Seitenleiste ist in drei Bereiche gegliedert:
 
 | Bereich | Einträge |
 |---------|----------|
-| Arbeit | Meine Sitzungen ([Sitzungsvorbereitung](sitzungen-vorbereiten.md)), [Dokumente](dokumente.md), Fraktionssitzungen, Aufgaben, Team |
+| Arbeit | Meine Sitzungen ([Sitzungsvorbereitung](sitzungen-vorbereiten.md)), [Dokumente](dokumente.md), [Fraktionssitzungen](fraktionssitzungen.md), Aufgaben, Team |
 | Ratsinformation | Übersicht, Sitzungen, Vorgänge, [Beschlüsse](beschluesse.md), Gremien, Personen, Dokumente, Karte und Suche mit den öffentlichen Daten Ihrer Kommune |
 | Verwaltung | Einstellungen der Organisation und Support |
 
@@ -79,6 +79,8 @@ Work passt sich an Smartphone, Tablet und Desktop an. Sie öffnen es im Browser 
     3. „Zum Startbildschirm hinzufügen“ bzw. „App installieren“ wählen
 
 Die installierte Web-App speichert keine Inhalte aus Ihrem Arbeitsbereich auf dem Gerät. Ohne Verbindung zeigt sie nur einen Hinweis, dass Sie offline sind.
+
+Mitteilungen auf dem Gerät schalten Sie im Profil ein: [Push-Mitteilungen auf Handy und Rechner](benachrichtigungen.md#push).
 
 ## Hilfe bekommen { #hilfe }
 

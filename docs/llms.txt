@@ -37,6 +37,9 @@ Diese Dokumentation beschreibt die drei Bausteine der Plattform: das Bürgerport
 ## Insight (Bürgerportal)
 
 - [Insight – das Bürgerportal](https://docs.mandari.de/insight/): Ratsinformationen vieler Kommunen suchen, verfolgen und weiterverwenden
+- [Themen und Stadtteile](https://docs.mandari.de/insight/themen-und-stadtteile/): was in einer Kommune zu einem Thema oder in einem Stadtteil ansteht und beschlossen wurde, mit Feed
+- [Anträge und Anfragen](https://docs.mandari.de/insight/antraege-und-anfragen/): Stand eines Antrags und wie schnell die Verwaltung Anfragen beantwortet
+- [Mitreden](https://docs.mandari.de/insight/mitreden/): Sitzungen mit Einwohnerfragestunde, Anregungen und Beschwerden
 - [Beschlüsse verfolgen](https://docs.mandari.de/insight/beschluesse/): sehen, was aus einem Ratsbeschluss geworden ist, und Beschlüsse abonnieren
 - [Ratsfragen](https://docs.mandari.de/insight/ratsfragen/): öffentliche Fragen an Ratsmitglieder stellen und beantworten
 - [Dokumente und Datenstand](https://docs.mandari.de/insight/dokumente/): wie das Bürgerportal Dokumente bereitstellt und was der Datenstand-Hinweis bedeutet
@@ -46,6 +49,7 @@ Diese Dokumentation beschreibt die drei Bausteine der Plattform: das Bürgerport
 - [Work – Arbeitsbereich für Fraktionen](https://docs.mandari.de/work/): Überblick, Rollen und Rechte
 - [Erste Schritte in Work](https://docs.mandari.de/work/erste-schritte/): Anmeldung, Profil, Dashboard und Navigation
 - [Sitzungen vorbereiten](https://docs.mandari.de/work/sitzungen-vorbereiten/): Rats- und Ausschusssitzungen gemeinsam vorbereiten
+- [Vorlagen in der Fraktionssitzung](https://docs.mandari.de/work/fraktionssitzungen/): Vorschläge aus dem Ratsinformationssystem, Position und Rede durch die Gremien, Teilnahme an den Sitzungsdienst melden
 - [Kalender, Termine und Terminumfrage](https://docs.mandari.de/work/kalender/): alle Termine an einem Ort, eigene Termine mit Einladungen, Terminumfrage, Abonnieren im eigenen Kalender
 - [Dokumente und Anträge](https://docs.mandari.de/work/dokumente/): Anträge und Anfragen gemeinsam schreiben, abstimmen und freigeben
 - [Mit anderen Organisationen teilen](https://docs.mandari.de/work/teilen-mit-organisationen/): Dokumente und Ordner mit einer anderen Fraktion oder Gliederung, nur einer Person dort oder einer Koalition teilen (Lesen, Kommentieren, Bearbeiten), Koalitionen pflegen, Kommentare, entziehen, Prüfprotokoll und Schlüssel
@@ -88,6 +92,7 @@ Diese Dokumentation beschreibt die drei Bausteine der Plattform: das Bürgerport
 
 - [Was ist neu in Work](https://docs.mandari.de/work/was-ist-neu/): Neuerungen in Work, neueste zuerst
 - [Häufige Fragen zu Work](https://docs.mandari.de/work/haeufige-fragen/): Antworten von Anmeldung bis Smartphone
+- [Benachrichtigungen einstellen](https://docs.mandari.de/work/benachrichtigungen/): in Work, per E-Mail gebündelt oder als Push-Mitteilung, Ruhezeit und Abbestellen
 - [Konto und Sicherheit](https://docs.mandari.de/work/konto-und-sicherheit/): Passwort, Zwei-Faktor-Anmeldung, Passkeys und Datenexport in Work
 - [Beschlüsse der Kommune](https://docs.mandari.de/work/beschluesse/): Umsetzungsstand der Ratsbeschlüsse in Work verfolgen
 - [Regelmäßige Aufgaben](https://docs.mandari.de/betrieb/cron/): wiederkehrende Aufgaben als Zeitpläne im Worker

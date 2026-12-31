@@ -10,6 +10,8 @@ Größere Änderungen an Struktur und Inhalt, neueste zuerst. Einzelne Korrektur
 ## Januar 2027
 
 - Neu (12.01.2027): Sieben Seiten zu [Session](session/index.md) für Version 0.16: [Anträge und Anfragen bearbeiten](session/geschaeftsgang.md), [Mandatskonten](session/mandatskonten.md), [Mandatsrechte](session/mandatsrechte.md), [Vertrauliche Unterlagen](session/vertraulich.md), [Eigene Word-Vorlagen](session/hausvorlagen.md), [Office-Anlagen](session/office-anlagen.md) und [Sitzungsdienst auf Smartphone und Tablet](session/geraete.md). [Self-Hosting](betrieb/index.md#pdf-dienst) beschreibt den optionalen PDF-Dienst.
+- Neu (12.01.2027): Zwei Seiten zu [Work](work/index.md) für Version 0.16: [Benachrichtigungen einstellen](work/benachrichtigungen.md) mit Push-Mitteilungen auf Handy und Rechner und [Vorlagen in der Fraktionssitzung](work/fraktionssitzungen.md). [Sitzungen vorbereiten](work/sitzungen-vorbereiten.md#beratungsverlauf) beschreibt den Beratungsverlauf, [Konto und Sicherheit](work/konto-und-sicherheit.md#sicherheitsschluessel) die Anmeldung mit Passkey, die Bestätigung vor heiklen Schritten und die E-Mail bei neuem Gerät, [Anträge digital einreichen](work/antraege-einreichen.md#bearbeitung) den Stand bei der Verwaltung, [Datenschutz und Sicherheit](datenschutz/index.md#push) die Pushdienste.
+- Neu (12.01.2027): Drei Seiten zum [Bürgerportal](insight/index.md): [Themen und Stadtteile](insight/themen-und-stadtteile.md), [Anträge und Anfragen](insight/antraege-und-anfragen.md) und [Mitreden](insight/mitreden.md).
 
 ## Dezember 2026
 

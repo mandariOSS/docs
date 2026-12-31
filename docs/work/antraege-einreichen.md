@@ -50,6 +50,16 @@ Statuswechsel bei der Verwaltung laufen automatisch ins Work-Dokument. Autorin u
 
 Die Statusseite in Work zeigt zusätzlich die Beratungsfolge der Vorlagen, die aus dem Antrag entstanden sind.
 
+### Welches Amt zuständig ist und wann die Antwort kommt { #bearbeitung }
+
+Ab Version 0.16 steht am eingereichten Dokument unter **Stand bei der Verwaltung** auch, wie es dort weitergeht:
+
+- welches Amt den Antrag gerade hat
+- bis wann die Verwaltung voraussichtlich antwortet, oder dass ihre Frist abgelaufen ist
+- ob und wann sie geantwortet hat, mit dem Dokument der Antwort
+
+Kommt etwas dazu, bekommen Autorin und Federführung eine Benachrichtigung. Was Sie sehen, bestimmt die Verwaltung: Sie entscheidet, ob Einreichende die beteiligten Ämter sehen ([Anträge und Anfragen bearbeiten](../session/geschaeftsgang.md)).
+
 ## Getrennte Installationen
 
 Betreiben Fraktion und Verwaltung getrennte mandari-Installationen, steht der HTTP-Endpunkt `/api/v1/session/<kommune>/applications/submit/` der [Session-API v1](../session/api-v1.md) mit Bearer-Token zur Verfügung (der frühere Pfad `/session/<kommune>/api/session/applications/submit/` entfällt am 31. Mai 2027). Der Token ist derselbe wie oben. Innerhalb einer Installation läuft die Einreichung direkt, ohne HTTP-Umweg.

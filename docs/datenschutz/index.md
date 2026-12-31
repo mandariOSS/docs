@@ -53,6 +53,19 @@ Wie unser Ingestor mit kommunalen Servern umgeht und wie Kommunen Drosselung ode
 
 **Offener Code.** Der Quellcode ist öffentlich. Sicherheitsmaßnahmen lassen sich prüfen statt glauben.
 
+## Push-Mitteilungen in Work { #push }
+
+Push-Mitteilungen sind aus, bis eine Person sie auf einem Gerät einschaltet (ab Version 0.16, [Anleitung](../work/benachrichtigungen.md#push)). Zustellen kann sie nur der Dienst, den der Hersteller des Browsers vorgibt: Google (Chrome, Edge auf Android), Mozilla (Firefox), Apple (Safari) oder Microsoft (Edge). Diese Unternehmen haben ihren Sitz in den USA.
+
+| Was der Dienst erfährt | Was er nicht erfährt |
+|---|---|
+| Adresse des Geräts bei ihm, Zeitpunkt und Größe der Mitteilung, Dringlichkeit, Adresse der Installation | Inhalt, Art, Organisation und Empfängerin: Ende-zu-Ende für das Gerät verschlüsselt (RFC 8291) |
+
+- **Gespeichert** werden je Gerät dessen Adresse beim Dienst, zwei Schlüssel, der Gerätename, die Wahl zum Sperrbildschirm und zwei Zeitpunkte. Adresse, Schlüssel und Name liegen verschlüsselt in der Datenbank.
+- **Gelöscht** wird der Eintrag beim Ausschalten, beim Abmelden, mit dem Konto und wenn der Dienst das Gerät als abgemeldet meldet. Nach Ablauf der Anmeldung verschickt mandari nichts mehr und löscht den Eintrag spätestens am nächsten Tag.
+
+**Für Betreiber:** Die Datenschutzerklärung Ihrer Installation muss die Dienste nennen, bevor Sie Push anbieten; prüfen Sie auch Ihre Verträge zur Auftragsverarbeitung. Wer Push nicht anbieten will, setzt [`WEB_PUSH=false`](../betrieb/konfiguration.md).
+
 ## Bürgerportal
 
 Das Bürgerportal Insight verarbeitet Daten, die Kommunen selbst veröffentlichen. Personenbezogen sind dabei vor allem Namen und Mandate von Ratsmitgliedern. Wer eine Frage über die Ratsfragen stellt oder einen Beschluss abonniert, gibt eine E-Mail-Adresse an, die nur nach Bestätigung (Double-Opt-in) verwendet wird und jederzeit abgemeldet werden kann. Dokumente werden über den mandari-Proxy ausgeliefert, sodass sich Browser der Besucherinnen nicht mit kommunalen Servern verbinden.

@@ -11,10 +11,13 @@ mandari Insight ist das kostenlose, anmeldefreie Bürgerportal unter [mandari.de
 
 | Bereich | Adresse | Inhalt |
 |---------|---------|--------|
-| Volltextsuche | `/insight/suche/` | Suche über Vorlagen, Sitzungen, Beschlüsse und Dokumenttexte aller Kommunen. Tippfehlertolerant, mit über hundert kommunalpolitischen Synonymen (etwa Radweg und Fahrradweg). |
+| Volltextsuche | `/insight/suche/` | Suche über Vorlagen, Sitzungen, Beschlüsse und Dokumenttexte aller Kommunen. Tippfehlertolerant, mit über hundert kommunalpolitischen Synonymen (etwa Radweg und Fahrradweg). Ab Version 0.16 darfst du auch eine ganze Frage eingeben: Über den Treffern steht, wonach gesucht wurde. |
 | Vorgänge | `/insight/vorgaenge/` | Vorlagen und Drucksachen mit Beratungsfolge, Dateien, Volltext und, wo vorhanden, einer automatisch erstellten Zusammenfassung. |
 | Termine | `/insight/termine/` | Sitzungskalender mit Tagesordnungen, Monatsansicht und Jahresplan. Termine lassen sich als Kalender abonnieren. |
 | Gremien und Personen | `/insight/gremien/`, `/insight/personen/` | Rat, Ausschüsse und Fraktionen mit Mitgliedern, Personen mit ihren Mandaten. |
+| Themen und Stadtteile | je Kommune `themen/` und `stadtteile/` | Was zu einem Thema oder in einem Stadtteil ansteht und beschlossen wurde. Siehe [Themen und Stadtteile](themen-und-stadtteile.md). |
+| Anträge und Anfragen | je Kommune `anfragen/` | Was aus einem Antrag geworden ist und wie schnell die Verwaltung antwortet. Siehe [Anträge und Anfragen](antraege-und-anfragen.md). |
+| Mitreden | je Kommune `mitreden/` | Sitzungen mit Einwohnerfragestunde und der Weg für Anregungen. Siehe [Mitreden](mitreden.md). |
 | Beschlüsse | `/insight/beschluesse/` | Was aus einem Beschluss geworden ist, inklusive Abonnement. Siehe [Beschlüsse verfolgen](beschluesse.md). |
 | Ratsfragen | `/insight/fragen/` | Öffentliche Fragen an Mandatsträgerinnen und Mandatsträger. Siehe [Ratsfragen](ratsfragen.md). |
 
@@ -34,6 +37,7 @@ Alles, was im Portal steht, ist auch maschinenlesbar verfügbar: Die [OParl-Aggr
 ## Informiert bleiben
 
 - **Beschlüsse abonnieren**: Bei jedem freigegebenen Beschluss kannst du dich per E-Mail über Fortschritte bei der Umsetzung informieren lassen ([Beschlüsse verfolgen](beschluesse.md)).
+- **Themen und Stadtteile abonnieren**: Jede dieser Seiten gibt es als Feed ([Themen und Stadtteile](themen-und-stadtteile.md#feed)).
 - **Kalender abonnieren**: Sitzungstermine gibt es als iCal-Feed für deinen Kalender.
 - **Fragen stellen**: Über die Ratsfragen erreichst du Mandatsträgerinnen und Mandatsträger öffentlich und nachvollziehbar ([Ratsfragen](ratsfragen.md)).
 
