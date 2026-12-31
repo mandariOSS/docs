@@ -5,7 +5,7 @@ description: Wie mandari Ratsinformationssysteme abruft (Kennung, Takt, robots.t
 
 # Ingestor und Opt-out
 
-mandari spiegelt öffentliche Ratsinformationen. Dafür rufen zwei Programmteile die OParl-Schnittstellen und, wo es keine gibt, die HTML-Seiten kommunaler Ratsinformationssysteme ab: der Ingestor und die Anwendung selbst (Dokumente, Vorschau, Personenfotos). Kommunale Server sind oft klein, deshalb gelten für alle Abrufe dieselben festen Regeln. Diese Seite fasst sie zusammen und zeigt, wie Sie als Kommune den Abruf [drosseln oder ausschließen](#drosseln-oder-ausschlieen) oder [Inhalte entfernen lassen](#inhalte-entfernen-takedown).
+mandari spiegelt öffentliche Ratsinformationen. Dafür rufen zwei Programmteile die OParl-Schnittstellen und, wo es keine gibt, die HTML-Seiten kommunaler Ratsinformationssysteme ab: der Ingestor und die Anwendung selbst (Dokumente, Vorschau). Kommunale Server sind oft klein, deshalb gelten für alle Abrufe dieselben festen Regeln. Diese Seite fasst sie zusammen und zeigt, wie Sie als Kommune den Abruf [drosseln oder ausschließen](#drosseln-oder-ausschlieen) oder [Inhalte entfernen lassen](#inhalte-entfernen-takedown).
 
 - Kurzfassung für IT-Verantwortliche: [mandari.de/ingestor](https://mandari.de/ingestor/)
 - Technische Referenz mit Fundstellen im Code: [Abrufregeln (ABRUFREGELN.md)](https://github.com/mandariOSS/mandari/blob/dev/docs/ABRUFREGELN.md)
@@ -57,7 +57,7 @@ Unsere Abrufe bei Ratsinformationssystemen melden sich mit dem Produkt-Token `ma
 | Abruf | User-Agent |
 |---|---|
 | Ingestor: Abgleich, Scraper, Texterkennung, Sondierung | `mandari-ingestor/<Version> (+https://mandari.de/ingestor/; support@mandari.de)` |
-| Anwendung: Dokument-Cache, Vorschau, Löschabgleich, Personenfotos, Texterkennung, Quellenanlage | `mandari-ingestor (+https://mandari.de/ingestor/; support@mandari.de)` |
+| Anwendung: Dokument-Cache, Vorschau, Löschabgleich, Texterkennung, Quellenanlage | `mandari-ingestor (+https://mandari.de/ingestor/; support@mandari.de)` |
 | Anwendung: Live-Übertragung und Geodienste ([Andere Abrufe](#andere-abrufe)) | `mandari-ingestor (+https://mandari.de/ingestor/; support@mandari.de)` |
 
 - Die Version ist die Paketversion des Ingestors (derzeit `0.1.0`) und kann sich ändern. Prüfen Sie deshalb auf den Anfang `mandari-ingestor`.
@@ -183,10 +183,7 @@ Dateien (Vorlagen, Anlagen, Niederschriften, fast immer PDF) laden wir unter den
 
 ## Personenfotos
 
-- Montags um 03:00 Uhr, nur für Kommunen, bei denen wir ein Muster für Fotoadressen hinterlegt haben.
-- Höchstens 500 Personen je Kommune und Lauf. Geladen werden Fotos, die noch nie geprüft wurden oder deren letzte Prüfung mehr als 30 Tage zurückliegt. Zwischen zwei Fotos liegen 0,1 Sekunden Pause, dazu gilt der Takt je Server.
-- Ein fehlendes Foto oder ein Fehler wird vermerkt und frühestens nach 30 Tagen wieder angefragt. Ist die robots.txt nicht erreichbar, wird nichts vermerkt; der nächste Lauf versucht es erneut.
-- Ist die Quelle abgeschaltet, der Dateiabruf aus oder wird die Quelle gerade geschont, laden wir keine Fotos und vermerken nichts.
+Fotos von Personen zeigt mandari seit Version 0.13.4 nicht mehr und ruft sie auch nicht mehr nach Plan ab. Betreiber können den Befehl `fetch_person_photos` weiter von Hand starten; dann gelten Takt, robots.txt und Schonung wie bei Dokumenten.
 
 ## Fehler und Schonung
 
@@ -194,7 +191,7 @@ Dateien (Vorlagen, Anlagen, Niederschriften, fast immer PDF) laden wir unter den
 - **Schutzschalter:** Nach 5 Fehlversuchen an einen Server im Lauf einer Quelle stellen wir 60 Sekunden lang keine Anfragen an diesen Server. HTTP 404 zählt dabei nicht.
 - **Gestörte Quelle:** 5 Serverfehler in Folge an einen Server gelten als Störung (5xx-Serie).
 - **Pausen:** Ab dem dritten fehlgeschlagenen Lauf einer Quelle in Folge pausiert der Abgleich 10 Minuten, danach je weiterem Fehlversuch doppelt so lang, höchstens 6 Stunden (10, 20, 40 … 360 Minuten). Bei drei Arten von Befunden pausiert er schon beim ersten Mal: mindestens 60 Minuten, wenn ein Server unseren User-Agent sperrt, 30 Minuten bei einer 5xx-Serie oder nicht erreichbarer robots.txt und 24 Stunden, wenn die robots.txt keine Anfrage zulässt. Ist die Pause aus der Reihe länger, gilt sie.
-- **Anwendung:** Dokument-Cache, Vorschau, Löschabgleich und Personenfotos ruhen für eine Quelle ab drei fehlgeschlagenen Läufen des Abgleichs in Folge, bis ein Lauf sie wieder erreicht. Eine Sperre per robots.txt beachten sie unabhängig davon bei jedem Abruf. Ein getrennt betriebener Worker für die Texterkennung richtet sich nur nach dem Dateiabruf der Quelle und der robots.txt, nicht nach der Schonung und nicht danach, ob die Quelle abgeschaltet ist.
+- **Anwendung:** Dokument-Cache, Vorschau und Löschabgleich ruhen für eine Quelle ab drei fehlgeschlagenen Läufen des Abgleichs in Folge, bis ein Lauf sie wieder erreicht. Eine Sperre per robots.txt beachten sie unabhängig davon bei jedem Abruf. Ein getrennt betriebener Worker für die Texterkennung richtet sich nur nach dem Dateiabruf der Quelle und der robots.txt, nicht nach der Schonung und nicht danach, ob die Quelle abgeschaltet ist.
 - Einen `Retry-After`-Header werten wir nicht aus. Eine Sperre unseres User-Agents umgehen wir nicht; wir versuchen es nur in den genannten Abständen wieder.
 
 ## Andere Abrufe
@@ -218,7 +215,7 @@ Die robots.txt werten diese Abrufe nicht aus, auch nicht bei Geoportalen von Kom
 Wer mandari selbst betreibt, ruft von der Adresse des eigenen Servers ab und übernimmt die Verantwortung gegenüber den Betreibern der eigenen Quellen.
 
 - Setzen Sie `INGESTOR_USER_AGENT` (älterer Name: `SCRAPER_USER_AGENT`) auf eine Kennung mit Ihrer Kontaktadresse, etwa `mandari-ingestor/0.1.0 (+https://ris.example.de/abruf/; it@example.de)`. Die Variable gehört nur in die Umgebung des Ingestors: Abgeglichen wird nur dort, auch auf Anforderung aus dem Admin. Unter Docker Compose genügt seit Version 0.13 ein Eintrag in der `.env` (siehe [Konfiguration](../betrieb/konfiguration.md#ingestor)). Regeln der robots.txt für `mandari-ingestor` gelten weiter, weil mandari dieses Token immer zusätzlich prüft.
-- Die Abrufe der Anwendung (Dokument-Cache, Vorschau, Löschabgleich, Personenfotos, Quellenanlage, Live-Übertragung und Geodienste) melden sich mit der festen Kennung `mandari-ingestor (+https://mandari.de/ingestor/; support@mandari.de)`. Abweichend lässt sie sich nur je Quelle über `sync_config["download_headers"]` setzen (nicht für Quellenanlage, Live-Übertragung und Geodienste).
+- Die Abrufe der Anwendung (Dokument-Cache, Vorschau, Löschabgleich, Quellenanlage, Live-Übertragung und Geodienste) melden sich mit der festen Kennung `mandari-ingestor (+https://mandari.de/ingestor/; support@mandari.de)`. Abweichend lässt sie sich nur je Quelle über `sync_config["download_headers"]` setzen (nicht für Quellenanlage, Live-Übertragung und Geodienste).
 - Den gemeinsamen Takt über alle Prozesse gibt es nur mit Redis, das Ingestor und Anwendung beide erreichen. `INGESTOR_REQUEST_INTERVAL` und `RIS_REQUEST_INTERVAL` (Standard je `1.0`) legen den Abstand je Server fest; `0` schaltet die Drossel ab und ist nur für Tests und Notfälle gedacht. Den Takt der [anderen Abrufe](#andere-abrufe) legt der Code je Dienst fest; eine Umgebungsvariable dafür gibt es nicht.
 - Eine Quelle abzuschalten (`is_active = false`) stoppt nicht alle Abrufe: Vorschau, Löschabgleich und ein getrennt betriebener Worker für die Texterkennung richten sich nicht danach, ob die Quelle aktiv ist. Sollen nach einem Opt-out gar keine Abrufe beim Ratsinformationssystem mehr stattfinden, schalten Sie zusätzlich den Dateiabruf ab (`sync_config["file_downloads"] = false`). Den Abruf der Umringe vom Geoportal (`PlanBoundarySource.is_active`) und eine Live-Übertragung (`BroadcastSource.active`) schalten Sie getrennt ab.
 
