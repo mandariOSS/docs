@@ -11,7 +11,7 @@ Fragen oder Rückmeldungen schicken Sie uns über den Bereich **Support** in Wor
 
 ## Dezember 2026 { #2026-12 }
 
-Mit Version 0.15 teilen Sie Dokumente, Ordner und Termine mit anderen Organisationen, gleichen Termine mit Ihrem Kalenderprogramm ab, verschlüsseln Kommentare Ende-zu-Ende und finden eigene Inhalte zusammen mit den Ratsdaten. Mit Version 0.14 ist der Editor für Dokumente neu: echte Seiten wie im PDF, Schriften, weitere Formate und die KI als Vorschlag am Rand.
+Mit Version 0.15 teilen Sie Dokumente und Ordner mit anderen Organisationen, stimmen Termine auch mit Gästen ab, gleichen eigene Termine mit Ihrem Kalenderprogramm ab, verschlüsseln Kommentare Ende-zu-Ende und finden eigene Inhalte zusammen mit den Ratsdaten. Mit Version 0.14 ist der Editor für Dokumente neu: echte Seiten wie im PDF, Schriften, weitere Formate und die KI als Vorschlag am Rand.
 
 ### Version 0.15 { #v0-15 }
 
@@ -33,13 +33,13 @@ Mit Version 0.15 teilen Sie Dokumente, Ordner und Termine mit anderen Organisati
 
 **Die Sitzungsseite der Recherche führt zur Live-Übertragung.** Wird eine Sitzung live übertragen, finden Sie auf ihrer Seite in der Recherche den Link „Live-Übertragung“, während der Übertragung mit dem Zusatz „läuft jetzt“. Er öffnet die Live-Seite des Bürgerportals in einem neuen Fenster. Das gibt es bisher in ersten Kommunen.
 
-**Teilen mit einzelnen Personen anderer Organisationen und mit Koalitionen.** Beim Teilen mit einer anderen Organisation können Sie jetzt die E-Mail-Adresse einer Person dort angeben; dann sieht nur diese Person das Dokument. Unter „Freigaben anderer Organisationen“ gründen Sie im Reiter „Koalitionen“ eine Koalition mit anderen Organisationen und teilen danach mit allen auf einmal. Wer austritt, verliert den Zugriff sofort.
+**Teilen mit einzelnen Personen anderer Organisationen und mit Koalitionen.** Beim Teilen mit einer anderen Organisation können Sie jetzt die E-Mail-Adresse einer Person dort angeben; dann sieht nur diese Person das Dokument. Unter „Freigaben anderer Organisationen“ gründen Sie im Reiter „Koalitionen“ eine Koalition mit anderen Organisationen und teilen danach mit allen auf einmal. Wer austritt, verliert den Zugriff sofort. Eine Freigabe an die ganze Organisation oder über einen gemeinsamen Ordner gilt daneben weiter, siehe [Mit anderen Organisationen teilen](teilen-mit-organisationen.md#person).
 
 **Andere Organisationen können geteilte Dokumente kommentieren und bearbeiten.** Beim Teilen mit einer anderen Organisation wählen Sie jetzt Lesen, Kommentieren oder Bearbeiten und können die Stufe später ändern. Die andere Organisation öffnet das Dokument dann im Editor, Ihre Kommentare von vor der Freigabe sieht sie nicht. Entziehen Sie die Freigabe, endet auch eine laufende Bearbeitung sofort.
 
 **Sie entscheiden, ob Organisationen Ihrer Partei Sie beim Teilen finden.** Unter Einstellungen, Organisation, finden Sie bei „Kommune und Partei“ den Haken „In der Suche der Partei auffindbar“. Ohne ihn erscheint Ihre Organisation nicht mehr in der Suche anderer Organisationen Ihrer Partei; wer Ihren genauen Kurznamen kennt, kann weiter mit Ihnen teilen.
 
-**Termine gleichen sich mit Ihrem Kalenderprogramm ab, in beide Richtungen.** Unter „Kalenderprogramme verbinden“ legen Sie für Ihr Handy oder Thunderbird einen Zugang an. Danach erscheinen Ihre Termine dort, und was Sie im Kalenderprogramm anlegen oder ändern, steht auch in mandari. Den Weg finden Sie im Profil beim Kalender-Abruf.
+**Termine gleichen sich mit Ihrem Kalenderprogramm ab, in beide Richtungen.** Unter „Kalenderprogramme verbinden“ legen Sie für Ihr Handy oder Thunderbird einen Zugang an. Danach erscheinen Ihre Termine dort, und was Sie im Kalenderprogramm anlegen oder ändern, steht auch in mandari. Den Weg finden Sie im Profil beim Kalender-Abruf. Beschreibungen und Serientermine gleichen sich nicht ab; alle Grenzen nennt [Kalender, Termine und Terminumfrage](kalender.md#caldav).
 
 **Terminumfragen erreichen auch Gäste ohne Konto.** In einer Terminumfrage erzeugen Sie unter „Gäste ohne Konto“ einen Link. Gäste antworten darüber mit ihrem Namen und sehen nur diese Umfrage. Beim Anlegen legen Sie fest, ob die Antworten der anderen sofort, erst nach der eigenen Antwort oder erst nach der Frist sichtbar sind.
 

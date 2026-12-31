@@ -46,11 +46,12 @@ def eintraege(quelle: Path) -> list[dict]:
 
 
 def ausgeben(alle: list[dict], version: str, unveroeffentlicht: bool) -> None:
+    gesucht = nummer(version)  # „0.15“ meint die ganze Reihe, „0.15.8“ nur diese Version
     passend = [
         e
         for e in alle
         if (not e["version"] and unveroeffentlicht)
-        or (e["version"] and nummer(e["version"])[:2] == nummer(version)[:2])
+        or (e["version"] and nummer(e["version"])[: len(gesucht)] == gesucht)
     ]
     print(f"### Version {version} {{ #v{version.replace('.', '-')} }}")
     for eintrag in passend:
