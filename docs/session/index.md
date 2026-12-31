@@ -37,7 +37,7 @@ Session trennt konsequent zwischen öffentlichen und nicht-öffentlichen Inhalte
 
 ## Rollen und Berechtigungen
 
-Jeder Mandant hat eigene Rollen mit abgestuften Rechten, etwa für Sitzungsverwaltung, Vorlagen, nicht-öffentliche Inhalte, Nutzerverwaltung, Einstellungen und Sitzungsgelder. Bankdaten sind zusätzlich auf die Sitzungsgeld-Berechtigung beschränkt. Konten entstehen per Einladung oder, wenn die Kommune ihren [Anmeldedienst (Single Sign-on)](anmeldedienst.md) eingerichtet hat, beim ersten Login über das Konto der Verwaltung; die Rollen kommen dann aus den Gruppen des Identitätsdienstes.
+Jeder Mandant hat eigene [Rollen mit abgestuften Rechten](rollen-und-rechte.md), etwa für Sitzungsverwaltung, Vorlagen, nicht-öffentliche Inhalte, Nutzerverwaltung, Einstellungen und Sitzungsgelder. Bankdaten sind zusätzlich auf die Sitzungsgeld-Berechtigung beschränkt. Konten entstehen per Einladung oder, wenn die Kommune ihren [Anmeldedienst (Single Sign-on)](anmeldedienst.md) eingerichtet hat, beim ersten Login über das Konto der Verwaltung; die Rollen kommen dann aus den Gruppen des Identitätsdienstes.
 
 ## Anleitungen
 
@@ -48,6 +48,7 @@ Jeder Mandant hat eigene Rollen mit abgestuften Rechten, etwa für Sitzungsverwa
 - [Einreichungs-Zugänge für Fraktionen](einreichungs-zugaenge.md): Tokens für die digitale Antragseinreichung
 - [Anmeldedienst (Single Sign-on)](anmeldedienst.md): Anmeldung mit dem Konto der Verwaltung über OpenID Connect oder SAML 2.0
 - [Anträge und Anfragen bearbeiten](geschaeftsgang.md): vom Eingang bis zur Antwort, mit Ämtern, Fristen und Kennzahlen
+- [Rollen und Rechte](rollen-und-rechte.md): Rollen aus einzelnen Rechten, begrenzt auf Amt, Gremium oder Körperschaft
 - [Mandatskonten](mandatskonten.md): Mandatstragende einladen, verknüpfen, „Meine Entschädigung“
 - [Mandatsrechte](mandatsrechte.md): wer kraft Mandats Nichtöffentliches liest, Vertretungsfall, Einsicht ohne Mandat
 - [Vertrauliche Unterlagen](vertraulich.md): Stufe für einen benannten Kreis

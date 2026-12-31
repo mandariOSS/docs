@@ -9,7 +9,7 @@ Größere Änderungen an Struktur und Inhalt, neueste zuerst. Einzelne Korrektur
 
 ## Januar 2027
 
-- Neu (12.01.2027): Sieben Seiten zu [Session](session/index.md) für Version 0.16: [Anträge und Anfragen bearbeiten](session/geschaeftsgang.md), [Mandatskonten](session/mandatskonten.md), [Mandatsrechte](session/mandatsrechte.md), [Vertrauliche Unterlagen](session/vertraulich.md), [Eigene Word-Vorlagen](session/hausvorlagen.md), [Office-Anlagen](session/office-anlagen.md) und [Sitzungsdienst auf Smartphone und Tablet](session/geraete.md). [Self-Hosting](betrieb/index.md#pdf-dienst) beschreibt den optionalen PDF-Dienst.
+- Neu (12.01.2027): Acht Seiten zu [Session](session/index.md) für Version 0.16: [Rollen und Rechte](session/rollen-und-rechte.md), [Anträge und Anfragen bearbeiten](session/geschaeftsgang.md), [Mandatskonten](session/mandatskonten.md), [Mandatsrechte](session/mandatsrechte.md), [Vertrauliche Unterlagen](session/vertraulich.md), [Eigene Word-Vorlagen](session/hausvorlagen.md), [Office-Anlagen](session/office-anlagen.md) und [Sitzungsdienst auf Smartphone und Tablet](session/geraete.md). [Self-Hosting](betrieb/index.md#pdf-dienst) beschreibt den optionalen PDF-Dienst.
 
 ## Dezember 2026
 

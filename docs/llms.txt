@@ -61,6 +61,7 @@ Diese Dokumentation beschreibt die drei Bausteine der Plattform: das Bürgerport
 - [Einreichungs-Zugänge für Fraktionen](https://docs.mandari.de/session/einreichungs-zugaenge/): Zugänge, mit denen Fraktionen Anträge digital einreichen
 - [Anmeldedienst (Single Sign-on)](https://docs.mandari.de/session/anmeldedienst/): Anmeldung bei Session mit dem Konto der Verwaltung über OpenID Connect oder SAML 2.0 (Entra ID, Keycloak, ADFS), Rollen aus Gruppen
 - [Anträge und Anfragen bearbeiten](https://docs.mandari.de/session/geschaeftsgang/): Federführung, Stellungnahmen der Ämter, Antwortfristen, Zwischenstand und Kennzahlen, ab Version 0.16
+- [Rollen und Rechte](https://docs.mandari.de/session/rollen-und-rechte/): Rollen aus Einzelrechten, Rechte mit Geltungsbereich und Zuständigkeit für ein Amt, ab Version 0.16
 - [Mandatskonten](https://docs.mandari.de/session/mandatskonten/): Konten für Mandatstragende, Einladung und „Meine Entschädigung“, ab Version 0.16
 - [Mandatsrechte](https://docs.mandari.de/session/mandatsrechte/): Leserechte an nichtöffentlichen Unterlagen aus der Besetzung der Gremien, ab Version 0.16
 - [Vertrauliche Unterlagen](https://docs.mandari.de/session/vertraulich/): Vorlagen, Tagesordnungspunkte und Anlagen für einen benannten Kreis, ab Version 0.16
