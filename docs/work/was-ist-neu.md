@@ -9,6 +9,48 @@ Hier stehen die Neuerungen in mandari Work, neueste zuerst. Eine Änderung ersch
 
 Fragen oder Rückmeldungen schicken Sie uns über den Bereich **Support** in Work.
 
+## Januar 2027 { #2027-01 }
+
+Mit Version 0.16 kommen Vorlagen von selbst in Ihre Fraktionssitzung und nehmen Position und Rede mit durch alle Gremien. E-Mails kommen gebündelt, Sie melden sich mit einem Passkey an, und die ganze Oberfläche ist klarer gegliedert.
+
+### Version 0.16 { #v0-16 }
+
+**Neue Vorlagen kommen von selbst als Vorschlag in Ihre nächste Sitzung.** Setzt ein Gremium, in dem Ihre Fraktion sitzt, eine Vorlage auf die Tagesordnung, schlägt Work sie für die Fraktionssitzung davor vor. Wer Tagesordnungspunkte genehmigt, findet sie unter „Aus dem Ratsinformationssystem“ und nimmt sie einzeln oder gesammelt auf oder lehnt sie ab. Abschalten lässt sich das in den Einstellungen unter „Fraktionssitzungen“. Mehr: [Vorlagen in der Fraktionssitzung](fraktionssitzungen.md#vorschlaege).
+
+**Die Teilnahme melden Sie direkt an den Sitzungsdienst.** Arbeitet Ihre Verwaltung mit mandari, meldet der Vorstand nach der Sitzung über „Teilnahme melden“, wer da war. Zeiten und Anwesende sind schon eingetragen. Ob die Verwaltung die Meldung anerkennt, steht danach auf der Seite der Sitzung. Titel, Tagesordnung und Gäste werden nicht übertragen. Mehr: [Teilnahme melden](fraktionssitzungen.md#teilnahme-melden).
+
+**Während der Sitzung bearbeiten Sie die Tagesordnung gleich mit.** In der laufenden Sitzung ändern und löschen Sie Tagesordnungspunkte, ergänzen Unterpunkte und nehmen eine erfasste Abstimmung zurück. Die Schriftführung protokolliert auch direkt am Tagesordnungspunkt. Noch nicht gespeicherte Notizen sichert Work, bevor Sie zum nächsten Punkt wechseln.
+
+**Eine Vorlage nimmt Position und Rede mit durch alle Gremien.** Nimmt Ihre Fraktion eine vorgeschlagene Vorlage auf, bekommt ein Mitglied aus dem Gremium die Aufgabe „Position vorschlagen“. Unter „Rede“ legen Sie fest, wer spricht. Kommt die Vorlage vom Ausschuss in den Rat, schlägt die Vorbereitung dort Ihre bisherige Position vor. Hat das Gremium anders entschieden, erfahren es alle, die damit befasst waren. Mehr: [Position und Rede](fraktionssitzungen.md#position-und-rede).
+
+**Der Beratungsverlauf zeigt den ganzen Weg einer Vorlage.** Recherche, Sitzungsvorbereitung und Fraktionssitzung zeigen denselben Verlauf: wer eingebracht hat, neue Fassungen, jede Beratung mit Ergebnis und Berichte der Verwaltung. An jeder Beratung stehen Ihre Position und die Rede. Ein Punkt am Reiter meldet, was seit Ihrem letzten Besuch dazugekommen ist. Mehr: [Der Beratungsverlauf einer Vorlage](sitzungen-vorbereiten.md#beratungsverlauf).
+
+**Die Recherche versteht ganze Fragen.** Fragen Sie „Wann wird der Radweg an der Hammer Straße gebaut?“, sucht Work nach „Radweg Hammer Straße“ und nennt über den Treffern, wonach es gesucht hat. Eingaben, die keine Frage sind, suchen wie bisher.
+
+**Sie sehen, bei welchem Amt Ihr Antrag liegt und wann die Antwort kommt.** Arbeitet Ihre Verwaltung mit mandari, steht am eingereichten Dokument unter „Stand bei der Verwaltung“, welches Amt zuständig ist, was gerade geklärt wird und bis wann es antwortet. Gibt es etwas Neues, bekommen Sie eine Benachrichtigung. Mehr: [Welches Amt zuständig ist](antraege-einreichen.md#bearbeitung).
+
+**Der Editor bietet am Handy und Tablet alle Werkzeuge.** Unter „Weitere Werkzeuge“ finden Sie jetzt auch Hervorheben, Textfarbe, Aufgabenliste, Einrücken und Trennlinie. Neben dem Ablauf sehen Sie, ob Ihr Text gespeichert ist und wie viele gerade mitschreiben.
+
+**Aufgaben aus einer Sitzung melden sich bei der zuständigen Person.** Legen Sie an einem Tagesordnungspunkt oder im Protokoll eine Aufgabe für jemand anderen an, bekommt die Person jetzt eine Benachrichtigung. Der Verlauf nennt, wer die Aufgabe angelegt hat.
+
+**Weniger E-Mails: Benachrichtigungen kommen gebündelt.** Schreiben mehrere Personen kurz hintereinander Kommentare, bekommen Sie die erste E-Mail sofort und den Rest gesammelt. Was Sie in mandari schon gelesen haben, kommt nicht mehr per E-Mail. In Ihrem Profil wählen Sie unter „Benachrichtigungen“, wie oft E-Mails kommen, wann Ruhe ist und worüber Sie Bescheid bekommen. Mehr: [Benachrichtigungen einstellen](benachrichtigungen.md).
+
+**Bei einer Anmeldung auf einem neuen Gerät bekommen Sie eine E-Mail.** Sie nennt Zeitpunkt und Gerät. Waren Sie es nicht, beenden Sie über den Link alle Sitzungen und vergeben ein neues Passwort. Abstellen lässt sich die E-Mail in Ihrem Profil unter „Sicherheit“. Mehr: [Sicherheitshinweise](konto-und-sicherheit.md#hinweise).
+
+**Vor heiklen Schritten fragt mandari noch einmal nach Ihrem Passwort.** Rollen vergeben, Zugänge anlegen oder Daten exportieren: Liegt Ihre Anmeldung länger als 15 Minuten zurück, bestätigen Sie den Schritt mit Passwort oder Code. Ihre Eingaben bleiben dabei erhalten. Wer die Organisation verwaltet, wird außerdem abgemeldet, wenn längere Zeit niemand arbeitet; die Dauer stellen Sie unter „Anmeldesicherheit“ ein. Mehr: [Bestätigung vor heiklen Schritten](konto-und-sicherheit.md#bestaetigung).
+
+**Alle Daten Ihrer Organisation nehmen Sie in einem Paket mit.** Unter Einstellungen, Organisation, finden Sie den „Gesamtexport“: alle Inhalte und Dateien in offenen Formaten, zum Aufbewahren oder für einen Wechsel. Er ist kostenlos, und Sie können ihn so oft anlegen, wie Sie wollen. Das Paket liegt sieben Tage verschlüsselt bereit und wird dann gelöscht. Mehr: [Format des Gesamtexports](../exportformat.md).
+
+**Work ist ruhiger und klarer gegliedert.** Jeder Abschnitt und jede Liste steht in einer eigenen Karte mit deutlicher Überschrift. Kurzmeldungen unten rechts liegen als Stapel übereinander und bleiben stehen, solange Sie lesen. Arbeitete Ihre Organisation noch mit der alten Ansicht, sehen Sie jetzt die neue; Ihre Daten bleiben unverändert.
+
+**Beiträge und Termine Ihrer Website pflegen Sie in Work.** Hat Ihre Website eine passende Schnittstelle, verbindet die Administration sie unter „Website“. Danach schreiben Sie Beiträge, Termine und Medien in Work, veröffentlichen sie sofort oder geplant und nehmen sie wieder zurück. Ein KI-Assistent hilft beim Entwurf; was online geht, bestätigen Sie selbst.
+
+**Ihre Schlüsselsicherung bekommt einen zweiten Schutz.** Nutzt Ihre Organisation die Ende-zu-Ende-Verschlüsselung, schützt eine zweite Verschlüsselung Ihre gesicherten Schlüssel, auch gegen künftige Quantenrechner. Wer neu einrichtet, hat sie von Anfang an. Auf schon eingerichteten Geräten bittet die Seite „Ende-zu-Ende-Verschlüsselung“ einmal um Ihre Wiederherstellungs-Passphrase.
+
+**Sie melden sich ohne Passwort an: mit einem Passkey.** Mit einem Passkey melden Sie sich per Fingerabdruck, Gesicht oder Geräte-PIN an; er funktioniert nur auf der echten mandari-Adresse und schützt so vor gefälschten Anmeldeseiten. Sie richten ihn unter Sicherheit bei „Passkeys und Sicherheitsschlüssel“ ein, jetzt auch ohne Authenticator-App. Der Passkey ersetzt das Passwort: Nutzen Sie eine Authenticator-App, fragt mandari danach weiter nach ihrem Code. Ihr Passwort gilt weiter. Mehr: [Passkeys und Sicherheitsschlüssel](konto-und-sicherheit.md#sicherheitsschluessel).
+
+**Sie bestätigen Ihre E-Mail-Adresse jetzt selbst.** Ist Ihre E-Mail-Adresse noch nicht bestätigt, weist Work Sie nach der Anmeldung darauf hin. Unter Sicherheit schicken Sie sich mit einem Klick eine E-Mail mit dem Bestätigungslink. Erst mit bestätigter Adresse können Sie Passkeys hinzufügen.
+
 ## Dezember 2026 { #2026-12 }
 
 Mit Version 0.15 teilen Sie Dokumente und Ordner mit anderen Organisationen, stimmen Termine auch mit Gästen ab, gleichen eigene Termine mit Ihrem Kalenderprogramm ab, verschlüsseln Kommentare Ende-zu-Ende und finden eigene Inhalte zusammen mit den Ratsdaten. Mit Version 0.14 ist der Editor für Dokumente neu: echte Seiten wie im PDF, Schriften, weitere Formate und die KI als Vorschlag am Rand.
