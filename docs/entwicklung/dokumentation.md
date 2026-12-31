@@ -42,6 +42,13 @@ git clone --depth 1 https://github.com/mandariOSS/mandari.git ../mandari
 python tests/umgebungsvariablen.py --mandari ../mandari
 ```
 
+[Was ist neu in Work](../work/was-ist-neu.md) übernimmt die Neuigkeiten, die Work selbst zeigt. Nach einem Release nennt das Skript, was auf der Seite fehlt; mit `--version` gibt es die Einträge zum Einfügen aus:
+
+```bash
+python tests/was_ist_neu.py --mandari ../mandari
+python tests/was_ist_neu.py --mandari ../mandari --version 0.15
+```
+
 ## Struktur
 
 ```
