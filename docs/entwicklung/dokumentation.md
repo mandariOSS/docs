@@ -42,6 +42,12 @@ git clone --depth 1 https://github.com/mandariOSS/mandari.git ../mandari
 python tests/umgebungsvariablen.py --mandari ../mandari
 ```
 
+Dasselbe gibt es für die Zeitpläne unter [Regelmäßige Aufgaben](../betrieb/cron.md):
+
+```bash
+python tests/zeitplaene.py --mandari ../mandari
+```
+
 [Was ist neu in Work](../work/was-ist-neu.md) übernimmt die Neuigkeiten, die Work selbst zeigt. Nach einem Release nennt das Skript, was auf der Seite fehlt; mit `--version` gibt es die Einträge zum Einfügen aus:
 
 ```bash

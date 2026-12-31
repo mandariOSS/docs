@@ -22,7 +22,6 @@ So arbeiten die Zeitpläne:
 | `befehl:send_session_reminders` | täglich 07:00 | [Fristen-Erinnerungen](../session/fristen-erinnerungen.md) des Sitzungsdienstes |
 | `befehl:send_task_due_reminders` | täglich 07:15 | Erinnerungen an fällige Aufgaben |
 | `befehl:send_question_reminders` | täglich 07:30 | Erinnerungen zu Ratsfragen; ohne Wirkung, solange die Ratsfragen pausiert sind |
-| `befehl:fetch_person_photos` | montags 03:00 | Personenfotos aus den Quellsystemen |
 | `befehl:sync_plan_boundaries` | täglich 04:50 | Umringe von Bebauungsplänen aus den Geodiensten |
 | `befehl:cleanup_orphaned_accounts` | täglich 03:45 | verwaiste Konten nach Frist löschen |
 | `befehl:sitzungen_aufraeumen` | täglich 04:25 | abgelaufene Anmeldesitzungen aus der Datenbank löschen; Django räumt sie nicht selbst auf |
@@ -38,6 +37,17 @@ So arbeiten die Zeitpläne:
 | `befehl:purge_security_audit_log` | täglich 04:40 | Sicherheitsprotokoll nach Frist löschen (`SECURITY_AUDIT_RETENTION_DAYS`), Archivpakete nach `SECURITY_AUDIT_ARCHIVE_RETENTION_DAYS` |
 | `befehl:purge_login_attempts` | täglich 04:35 | Anmeldeversuche der Drosselung nach `LOGIN_ATTEMPT_RETENTION_DAYS` (Standard 30 Tage) löschen |
 | `befehl:session_privacy_purge` | am 1. um 05:00 | Anonymisierungs- und Löschlauf nach den Fristen je Mandant ([Löschkonzept](../datenschutz/loeschkonzept.md)) |
+| `befehl:session_mandatsrechte` | täglich 00:10 | Beginn und Ende von Rechten aus dem Mandat im Prüfprotokoll festhalten; die Rechte selbst gelten auch ohne diesen Lauf. Ab Version 0.16. |
+| `befehl:cleartokens` | täglich 04:15 | abgelaufene Tokens des OpenID-Connect-Anbieters löschen; nur mit `OIDC_PROVIDER_ENABLED=true` |
+| `befehl:oidc_zugriffe_aufraeumen` | täglich 04:17 | Prüfprotokoll der Zugriffe mit Access-Tokens nach Frist löschen |
+| `befehl:tresor_abgleich` | stündlich :17 | Schlüssel gelöschter Personen vernichten, falls der Schlüsseltresor beim Löschen nicht erreichbar war |
+| `befehl:einreichung_aufraeumen` | stündlich :25 | Anlagen löschen, die über die Schnittstelle hochgeladen, aber nie eingereicht wurden |
+| `befehl:ablage_feed_aufraeumen` | täglich 04:45 | Änderungsfeed der Ablage nach zwölf Monaten kürzen |
+| `befehl:finanzverfahren_abgleich` | täglich 06:20 | ausgezahlte Beträge aus dem Finanzverfahren (SAP S/4HANA) zurückmelden; ohne Anbindung ohne Wirkung |
+| `befehl:datenabgleich` | täglich 06:05 | Datenbestand jeder Kommune auf Lücken und Widersprüche prüfen |
+| `befehl:anfragen_abholen` | alle 5 Minuten, ohne Postfach täglich 04:35 | weitergeleitete Bürger- und Presseanfragen aus dem Postfach holen (`WORK_ANFRAGEN_IMAP_HOST`) und alte löschen |
+| `befehl:chat_nutzung_aufraeumen` | täglich 04:35 | Nutzungszähler des KI-Assistenten nach acht Tagen löschen |
+| `befehl:demo_ablauf` | stündlich :05 | abgelaufene Demo-Organisationen sperren, vor der Löschung erinnern und nach `DEMO_LOESCHFRIST_TAGE` löschen |
 | `befehl:build_meeting_packages` | jede Minute | Sitzungsmappen erzeugen, die die Oberfläche angefordert hat, höchstens fünf je Lauf |
 | `befehl:events_purge` | täglich 04:10 | Journal der Ereignistechnik nach Frist aufräumen; nur mit `EVENTS_JOURNAL_PURGE_ENABLED=true` |
 
@@ -50,11 +60,36 @@ So arbeiten die Zeitpläne:
 | `insight_core.schedules.kommunenverzeichnis_abgleichen` | stündlich | gelistete Kommunen ins Kommunenverzeichnis übernehmen |
 | `insight_core.schedules.rueckmeldungen_aufraeumen` | täglich 03:50 | Rückmeldungen zu Seiten nach Frist löschen |
 | `insight_core.schedules.texterkennung_einplanen` | alle 2 Minuten | Aufträge der Texterkennung einreihen, reihum über die Quellen: zuerst die Textebene (Warteschlange `text`), die Erkennung aus dem Bild (`ocr`) nur für Dateien, deren Textebene nicht reicht; nur mit `TEXT_EXTRACTION_RUNNER=worker` |
+| `insight_core.schedules.texte_pruefen` | täglich 02:20 | fehlerhaft erkannte Texte finden und neu erkennen lassen; nur mit `TEXT_EXTRACTION_RUNNER=worker` und `TEXT_NEUERKENNUNG_OFFEN` über 0 |
+| `insight_core.schedules.sitemap_aufteilen` | alle 30 Minuten | Sitemaps vorberechnen |
+| `insight_core.schedules.oeffentliche_zahlen_fortschreiben` | alle 10 Minuten | Zahlen für `/api/stats/` vorberechnen |
+| `insight_core.schedules.themen_zuordnen` | stündlich | Vorgänge den Themenseiten im Bürgerportal zuordnen. Ab Version 0.16. |
+| `insight_core.schedules.stadtteile_zuordnen` | stündlich | Vorgänge den Seiten je Stadtteil zuordnen. Ab Version 0.16. |
+| `insight_core.schedules.fragestunden_zaehlen` | alle 6 Stunden | Gremien mit üblicher Einwohnerfragestunde zählen, für die Seite „Mitreden“. Ab Version 0.16. |
+| `insight_core.schedules.anfragen_zaehlen` | alle 6 Stunden | Zahlen für „Anfragen in Zahlen“ ableiten. Ab Version 0.16. |
+| `insight_core.schedules.vorgang_abos_versenden` | täglich 07:15 | E-Mail bei Neuem zu einem Vorgang; nur mit `INSIGHT_VORGANG_MAILS_ENABLED=true`. Ab Version 0.16. |
+| `insight_core.schedules.snapshots_pflegen` | stündlich | abgelaufene Snapshot-Dateien der [OParl-Aggregations-API](../insight/oparl-api.md) löschen, offene Anforderungen einreihen. Ab Version 0.16. |
+| `insight_core.schedules.portal_domains_pruefen` | alle 5 Minuten | eigene Domains von Kommunenportalen auf DNS, Zertifikat und Erreichbarkeit prüfen. Ab Version 0.16. |
+| `insight_search.schedules.vektorindex_nachholen` | alle 15 Minuten | ausstehende Abschnitte für die [Suche nach Bedeutung](konfiguration.md#vektorsuche) einbetten; ohne Wirkung, solange `VEKTORSUCHE=aus` |
+| `insight_ai.schedules.zusammenfassungen_nacharbeiten` | täglich 20:00 | gescheiterte Anlagen für den Tagesbatch der Zusammenfassungen neu einreihen |
+| `insight_ai.schedules.zusammenfassungen_texterkennung` | stündlich :50 | Anlagen für den Tagesbatch bei der Texterkennung vorziehen |
+| `insight_ai.schedules.zusammenfassungen_einreichen` | täglich 06:30 | Tagesbatch der Zusammenfassungen einreichen, sofern eingerichtet und Budget übrig ist |
+| `insight_ai.schedules.zusammenfassungen_abholen` | alle 10 Minuten | Ergebnisse beendeter Batches übernehmen |
+| `insight_ai.schedules.finanzcheck_nachziehen` | stündlich | Finanzcheck für Vorgänge der Kommunen im Tagesbatch, sofern eingerichtet und Budget übrig ist |
 | `apps.work.schedules.fraktionserinnerungen_senden` | alle 15 Minuten | Erinnerungen an Fraktionssitzungen |
 | `apps.work.schedules.fraktionseinladungen_senden` | alle 15 Minuten | automatische Einladungen, Freigabe-Hinweise, Erinnerungen zum Eintragen von TOPs |
 | `apps.work.schedules.fraktionssitzungen_erzeugen` | alle 60 Minuten (`FACTION_SCHEDULE_INTERVAL_MINUTES`) | Fraktionssitzungen aus Sitzungsreihen anlegen |
 | `apps.work.schedules.ris_verknuepfungen_abgleichen` | alle 15 Minuten (`WORK_RIS_RELINK_INTERVAL_MINUTES`) | Work-Daten nach einer Neuveröffentlichung im RIS umhängen; tut nichts, solange `WORK_RIS_RELINK=aus` |
 | `apps.work.schedules.fraktionsprotokolle_versenden` | alle 15 Minuten | automatischer Protokollversand, wenn die Organisation ihn eingeschaltet hat |
+| `apps.work.schedules.benachrichtigungen_buendeln` | jede Minute | fällige Benachrichtigungen je Person zu einer E-Mail zusammenfassen. Ab Version 0.16. |
+| `apps.work.schedules.push_geraete_aufraeumen` | täglich | Geräte für Push-Mitteilungen löschen, deren Anmeldung beendet ist. Ab Version 0.16. |
+| `apps.work.schedules.terminumfragen_erinnern` | stündlich | vor der Antwortfrist einer Terminumfrage erinnern |
+| `apps.work.schedules.papierkorb_leeren` | stündlich | Dokumente nach der Frist des Papierkorbs endgültig löschen |
+| `apps.work.schedules.mitgliedschaften_auslaufen` | stündlich | vor dem Löschen ausgelaufener Mitgliedschaften erinnern und sie danach löschen |
+| `apps.work.schedules.verwaltung_rueckmeldungen_abrufen` | alle 15 Minuten | Stand von Anträgen abrufen, die bei einer anderen Installation eingereicht wurden |
+| `apps.work.schedules.e2e_fruehere_sicherungen_loeschen` | alle 6 Stunden (`WORK_E2E_CLEANUP_INTERVAL_MINUTES`) | frühere Schlüsselsicherungen der Ende-zu-Ende-Verschlüsselung nach Frist löschen |
+| `apps.work.schedules.suchindex_aufraeumen` | täglich | Suchindex der eigenen Inhalte aufräumen; nur mit `WORK_SUCHE=aktiv` |
+| `hub.export.schedules.gesamtexporte_aufraeumen` | stündlich :35 | Pakete des [Gesamtexports](../exportformat.md) nach ihrer Frist löschen. Ab Version 0.16. |
 | `apps.events.schedules.idempotenzschluessel_aufraeumen` | täglich 03:40 | Idempotenzschlüssel nach `EVENTS_IDEMPOTENCY_RETENTION_DAYS` löschen |
 | `apps.events.schedules.auftraege_aufraeumen` | täglich 03:50 | beendete Aufträge löschen: erledigte nach `EVENTS_TASKS_DONE_RETENTION_DAYS`, tote und fehlgeschlagene nach `EVENTS_TASKS_DEAD_RETENTION_DAYS` Tagen |
 | `apps.common.schedules.postausgang_aufraeumen` | täglich 03:55 | Postausgang des Mail-Dienstes nach Frist leeren |
@@ -83,7 +118,6 @@ Aufrufe, die nur lesen oder berichten, laufen immer: `--dry-run`, `check_source_
 | `check_source_health` | `--report` für einen Bericht ohne Versand |
 | `send_session_reminders` | `--tenant <slug>`, `--dry-run` |
 | `session_privacy_purge` | `--tenant <slug>`, `--dry-run` |
-| `fetch_person_photos` | `--body <slug>`, `--force` |
 | `purge_deleted` | Löscht als gelöscht markierte Objekte endgültig, nur auf Aufforderung einer Kommune: `--body <slug>`, `--older-than N`, `--ids …`, `--yes`. Kein Zeitplan. |
 
 ## Einzelne Zeitpläne abschalten { #einzelne-zeitplaene-abschalten }
