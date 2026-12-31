@@ -11,7 +11,87 @@ Fragen oder Rückmeldungen schicken Sie uns über den Bereich **Support** in Wor
 
 ## Dezember 2026 { #2026-12 }
 
-Mit Version 0.14.0. Der Editor für Dokumente ist neu: echte Seiten wie im PDF, Schriften, weitere Formate und die KI als Vorschlag am Rand.
+Mit Version 0.15 teilen Sie Dokumente und Ordner mit anderen Organisationen, stimmen Termine auch mit Gästen ab, gleichen eigene Termine mit Ihrem Kalenderprogramm ab, verschlüsseln Kommentare Ende-zu-Ende und finden eigene Inhalte zusammen mit den Ratsdaten. Mit Version 0.14 ist der Editor für Dokumente neu: echte Seiten wie im PDF, Schriften, weitere Formate und die KI als Vorschlag am Rand.
+
+### Version 0.15 { #v0-15 }
+
+**Frühere Beratungen einer Vorlage nennen Sitzung und Datum.** In einigen Kommunen fehlten im Verlauf einer Vorlage Sitzung und Datum, sobald die Sitzung vorbei war. Jetzt stehen sie auch bei früheren Beratungen, und der Verlauf führt wieder zur Sitzung.
+
+**Vertagte Vorlagen stehen an jeder Sitzung, die sie behandelt.** Steht eine Vorlage auf mehreren Tagesordnungen, zeigt jeder Punkt jetzt seine Vorlage, und die Vorlage nennt alle Sitzungen. Bisher blieb je nach Kommune nur einer dieser Punkte verknüpft. Hat die Kommune kein Ende der Sitzung angegeben, steht dort nur noch der Beginn statt „bis 23:59 Uhr“.
+
+**Antworten auf Ihre Support-Anfragen kommen per E-Mail.** Arbeitet das Support-Team Ihres Betreibers mit einem eigenen Ticketsystem, etwa in der mandari-Cloud, übernimmt es Ihre Anfrage dorthin. Am Ticket in Work sehen Sie dann seine Nummer beim Support. Die Antwort kommt per E-Mail, und Sie antworten einfach auf diese E-Mail.
+
+**Die Recherche zählt die Treffer nach ihrem Stand.** In der Recherche sehen Sie neben den Treffern, wie viele Vorgänge beschlossen, abgelehnt oder vertagt sind, und können danach filtern.
+
+**Der Filter „Art“ findet auch Anfragen ohne eigene Vorlage.** Manche Kommunen veröffentlichen Anfragen nur als Punkt der Tagesordnung, mit der Anfrage als Anlage. Wählen Sie in der Suche eine Art wie „Große Anfragen“, erscheinen diese Anfragen jetzt unter ihrer Sitzung mit. Die Zahlen beim Zeitraum zählen außerdem jeden Zeitraum, nicht nur den gewählten.
+
+**Sie sehen, wer eine Sitzung oder einen Termin gerade auch geöffnet hat.** Unter dem Titel einer Fraktionssitzung und eines Termins steht „Gerade hier“ mit den Namen der Mitglieder Ihrer Organisation, die die Seite gerade offen haben. Haben andere dort ungespeicherte Eingaben in einem Formular, das Sie auch gerade ausfüllen, sehen Sie darüber „… bearbeitet das gerade auch.“ So vermeiden Sie doppelte Arbeit. Gäste erscheinen dort nicht und sehen auch niemanden; gespeichert wird davon nichts.
+
+**Work zeigt nur noch Knöpfe, die Sie auch nutzen dürfen.** Im neuen Erscheinungsbild fehlen Knöpfe und Links zu Seiten, die Ihre Rolle nicht öffnen darf. Bisher standen sie gesperrt da oder führten auf eine Fehlerseite. Die Sätze unter den Seitentiteln sind kürzer, und Rollen stehen ohne Farbpunkt als Text.
+
+**Das Fenster einer Aufgabe ist übersichtlicher geordnet.** Öffnen Sie auf dem Aufgabenbrett eine Aufgabe, stehen Angaben, Labels, Checkliste, Anhänge und Aktivität in Abschnitten untereinander statt in Kästen. Labels erscheinen wie auf den Karten als farbiger Punkt mit Namen.
+
+**Die Sitzungsseite der Recherche führt zur Live-Übertragung.** Wird eine Sitzung live übertragen, finden Sie auf ihrer Seite in der Recherche den Link „Live-Übertragung“, während der Übertragung mit dem Zusatz „läuft jetzt“. Er öffnet die Live-Seite des Bürgerportals in einem neuen Fenster. Das gibt es bisher in ersten Kommunen.
+
+**Teilen mit einzelnen Personen anderer Organisationen und mit Koalitionen.** Beim Teilen mit einer anderen Organisation können Sie jetzt die E-Mail-Adresse einer Person dort angeben; dann sieht nur diese Person das Dokument. Unter „Freigaben anderer Organisationen“ gründen Sie im Reiter „Koalitionen“ eine Koalition mit anderen Organisationen und teilen danach mit allen auf einmal. Wer austritt, verliert den Zugriff sofort. Eine Freigabe an die ganze Organisation oder über einen gemeinsamen Ordner gilt daneben weiter, siehe [Mit anderen Organisationen teilen](teilen-mit-organisationen.md#person).
+
+**Andere Organisationen können geteilte Dokumente kommentieren und bearbeiten.** Beim Teilen mit einer anderen Organisation wählen Sie jetzt Lesen, Kommentieren oder Bearbeiten und können die Stufe später ändern. Die andere Organisation öffnet das Dokument dann im Editor, Ihre Kommentare von vor der Freigabe sieht sie nicht. Entziehen Sie die Freigabe, endet auch eine laufende Bearbeitung sofort.
+
+**Sie entscheiden, ob Organisationen Ihrer Partei Sie beim Teilen finden.** Unter Einstellungen, Organisation, finden Sie bei „Kommune und Partei“ den Haken „In der Suche der Partei auffindbar“. Ohne ihn erscheint Ihre Organisation nicht mehr in der Suche anderer Organisationen Ihrer Partei; wer Ihren genauen Kurznamen kennt, kann weiter mit Ihnen teilen.
+
+**Termine gleichen sich mit Ihrem Kalenderprogramm ab, in beide Richtungen.** Unter „Kalenderprogramme verbinden“ legen Sie für Ihr Handy oder Thunderbird einen Zugang an. Danach erscheinen Ihre Termine dort, und was Sie im Kalenderprogramm anlegen oder ändern, steht auch in mandari. Den Weg finden Sie im Profil beim Kalender-Abruf. Beschreibungen und Serientermine gleichen sich nicht ab; alle Grenzen nennt [Kalender, Termine und Terminumfrage](kalender.md#caldav).
+
+**Terminumfragen erreichen auch Gäste ohne Konto.** In einer Terminumfrage erzeugen Sie unter „Gäste ohne Konto“ einen Link. Gäste antworten darüber mit ihrem Namen und sehen nur diese Umfrage. Beim Anlegen legen Sie fest, ob die Antworten der anderen sofort, erst nach der eigenen Antwort oder erst nach der Frist sichtbar sind.
+
+**Dokumente und Ordner lassen sich mit anderen Organisationen teilen.** Im Teilen-Dialog finden Sie „Mit anderen Organisationen teilen“. Organisationen Ihrer Partei suchen Sie dort nach Namen, andere wie einen Koalitionspartner erreichen Sie über deren Kurznamen. Die andere Organisation liest unter „Mit uns geteilt“, Sie können die Freigabe jederzeit entziehen.
+
+**Anträge reichen Sie auch bei einer Verwaltung mit eigener Installation ein.** Arbeitet Ihre Verwaltung mit mandari in einer eigenen Installation, tragen Sie unter Einstellungen › Verwaltung neben dem Einreichungs-Token auch deren Adresse ein. Danach reichen Sie aus dem Editor ein wie gewohnt und sehen Eingangsnummer, Drucksachennummer, Beratungstermine und Beschluss am Dokument. Ist die Verbindung gestört, steht das in den Einstellungen.
+
+**Mitglieder bestätigen einander per Emoji-Vergleich.** Auf der Seite „Ende-zu-Ende-Verschlüsselung“ vergleichen Sie mit einem anderen Mitglied sieben Symbole, persönlich oder am Telefon: Beide öffnen die Seite, eine Person startet den Vergleich, die andere nimmt an. Stimmen die Symbole überein, ist das Mitglied bestätigt; der Vergleich der Sicherheitsnummer bleibt möglich.
+
+**Sie sehen, was eine verbundene Anwendung in Ihrem Namen abgerufen hat.** Unter „Verbundene Anwendungen“ in Ihrem Personenmenü und auf Ihrer Profilseite „Sicherheit“ steht bei jeder Anwendung, wann sie zuletzt auf mandari zugegriffen hat. Auf der Seite „Verbundene Anwendungen“ sehen Sie dazu ihre letzten Abrufe. Passt etwas nicht, widerrufen Sie den Zugang dort mit einem Klick.
+
+**Anfragen per Mail weiterleiten und hier beantworten.** Hat Ihre Organisation den Eingang eingeschaltet, leiten Sie eine Bürger- oder Presseanfrage aus Ihrem Mailprogramm an die Adresse unter „Anfrage beantworten“ weiter. Nach einigen Minuten steht sie dort für Sie bereit und lässt sich ins Formular übernehmen; Kontaktdaten sind dann schon ersetzt. Eine KI liest die Anfrage erst, wenn Sie den Entwurf erstellen.
+
+**Die Auswertung zeigt, wozu Anfragen kommen und was offen bleibt.** Unter „Anfrage beantworten“ führt „Auswertung“ zu den Zahlen Ihrer Antwortentwürfe der letzten zwölf Monate: Bürger- und Presseanfragen je Monat, die häufigsten Themen und die Themen, zu denen die Ratsdaten nicht reichten. Gespeichert sind dafür nur Zahlen und einzelne Schlagworte, nie die Anfrage, der Entwurf oder wer ihn erstellt hat.
+
+**Ordner lassen sich als Quelle für KI-Entwürfe freigeben.** Unter „Ordner bearbeiten“ geben Sie einen Ordner mit Wahlprogramm, Pressemitteilungen oder Positionspapieren als Quelle für Entwürfe frei. Antwortentwürfe, Fragen an die Ratsdaten und die Schreibhilfe zitieren dann auch daraus, mit Seite und als eigene Quelle gekennzeichnet. Gelesen werden nur Dokumente, die Ihre ganze Organisation sieht. Den Schalter gibt es, wenn Ihre KI dafür zugelassen ist.
+
+**Antwortentwürfe kennen die öffentlichen Anträge Ihrer Fraktion.** Ist Ihre Fraktion im Ratsinformationssystem hinterlegt, findet die KI bei Antwortentwürfen, Fragen an die Ratsdaten und in der Schreibhilfe auch die Anträge und Anfragen, die Ihre Fraktion zu einem Thema gestellt hat, und nennt sie als Fundstelle. Dafür gehen weiter nur öffentliche Ratsdaten an den KI-Dienst.
+
+**Die Schreibhilfe sucht Fakten aus den Ratsdaten, mit Fundstellen.** Im KI-Bereich des Editors schalten Sie „Aus den Ratsdaten antworten“ ein und stellen Ihre Frage. Die Antwort nennt ihre Fundstellen als Fußnoten und zeigt, wozu die Ratsdaten nichts liefern. Markieren Sie dann die Stelle im Text und wählen Sie „Als Vorschlag“: Die Antwort wird mit ihren Quellen zum Änderungsvorschlag der KI, über den Sie entscheiden. Im bisherigen Editor fügt „Übernehmen“ sie an der Schreibmarke ein. An den KI-Dienst geht nur Ihre Frage, nicht Ihr Dokument.
+
+**Fragen an die Ratsdaten antworten mit Fußnoten und Belegprüfung.** Die Antwort auf eine Frage unter der Suche sieht jetzt aus wie ein Antwortentwurf: Fundstellen als Fußnoten, offene Punkte getrennt und darüber die Zeile „Belegprüfung“, die zeigt, welche Absätze belegt sind und welche Sie prüfen sollten.
+
+**Die Diskussion zur Sitzung lässt sich Ende-zu-Ende verschlüsseln.** Ist die Ende-zu-Ende-Verschlüsselung Ihrer Organisation eingeschaltet, verschlüsselt Ihr Browser auch die Beiträge im Reiter „Diskussion“ eines Tagesordnungspunkts. Sie sind dann für Ihre Organisation sichtbar; für beratende Gremien anderer Sitzungen lassen sie sich nicht freigeben.
+
+**Kommentare an Dokumenten lassen sich Ende-zu-Ende verschlüsseln.** Hat Ihre Organisation die Ende-zu-Ende-Verschlüsselung eingeschaltet, verschlüsselt der Editor auch Kommentare, Antworten und Notizen zu Vorschlägen an Dokumenten in Ihrem Browser. Der Vorschlag selbst bleibt lesbar, er ändert ja den Text. Gäste kommentieren wie bisher; ihre Beiträge sind nicht verschlüsselt.
+
+**Kommentare an Aufgaben lassen sich Ende-zu-Ende verschlüsseln.** Schaltet Ihre Verwaltung die Verschlüsselung ein, lesen Kommentare an Aufgaben nur die Mitglieder auf ihren Geräten, nicht der Server. Richten Sie sie einmal auf der Seite „Ende-zu-Ende-Verschlüsselung“ ein und bewahren Sie die Wiederherstellungs-Passphrase gut auf: Mit ihr lesen Sie frühere Kommentare auch auf einem neuen Gerät. Titel, Beschreibung und wer wann kommentiert hat, bleiben sichtbar.
+
+**Die Suche findet Ihre eigenen Inhalte zusammen mit den Ratsdaten.** Strg K oder „/“ durchsucht Dokumente samt hochgeladener Dateien, Aufgaben, interne Sitzungen mit Protokollen, Notizen, Positionen, Kommentare und Termine, zusammen mit den Ratsdaten und nach Bereichen geordnet. Sie sehen nur, was Sie auch öffnen dürfen. Die Suche versteht Wortformen und Tippfehler, genaue Wortfolgen stehen in Anführungszeichen.
+
+### Version 0.14 { #v0-14 }
+
+**Eigene Anlagen stehen in jedem Gremium, das die Vorlage berät.** Legen Sie in der Sitzungsvorbereitung eine Datei oder einen Link an einem TOP mit Vorlage ab, finden Sie die Anlage jetzt auch in den anderen Gremien, die dieselbe Vorlage beraten: Der Änderungsantrag aus dem Finanzausschuss steht so auch im Rat. Das gilt auch für bereits abgelegte Anlagen. Ein Haken ist dafür nicht mehr nötig, andere Fraktionen sehen Ihre Anlagen weiterhin nicht.
+
+**Die Auswahl „Andere …“ ist im dunklen Modus wieder gut lesbar.** In der Sitzungsvorbereitung zeigt die aufgeklappte Auswahl „Andere …“ ihre Einträge jetzt in den Farben der Seite und markiert den gewählten mit einem Haken. Der Platzhalter „Andere …“ steht nicht mehr als Eintrag in der Liste, und ein langer Eintrag wird im Feld sauber gekürzt.
+
+**Der Weg einer Vorlage steht jetzt als eigener Reiter in der Vorbereitung.** In der Sitzungsvorbereitung finden Sie neben Begründung, Notiz und Diskussion den Reiter „Beratungsverlauf“. Er zeigt, wann die Vorlage eingebracht wurde, in welchen Gremien sie beraten wird oder wurde, mit welchem Ergebnis und mit welcher Position Ihrer Fraktion. Von jeder Beratung kommen Sie direkt in die Vorbereitung der jeweiligen Sitzung.
+
+**Redebeiträge schreiben Sie jetzt als Dokument im vollen Editor.** Im Reiter „Redebeitrag“ legt „Redebeitrag schreiben“ ein Dokument an und öffnet es im Dokumenteditor. Es liegt unter Dokumente › Redebeiträge, geordnet nach Sitzung, und bleibt privat, bis Sie es mit der Organisation teilen. Sie können auch ein vorhandenes Dokument verknüpfen oder wie bisher kurz in der Vorbereitung notieren; dieser Editor scrollt jetzt mit sichtbarem Balken.
+
+**Unterlagen der Sitzungsvorbereitung erscheinen auch in älteren Browsern.** In der Vorbereitung einer Sitzung zeigte Safari vor Version 26.2 die PDF-Unterlagen nicht an. Jetzt erscheinen sie dort wie in anderen Browsern. Kann Ihr Browser die Blattansicht trotzdem nicht darstellen, zeigt er die Unterlage mit seinem eigenen PDF-Betrachter an derselben Stelle. „Im neuen Tab öffnen“ zeigt eigene PDF-Anlagen jetzt an, statt sie herunterzuladen.
+
+**Ein eigener Text zur Position gilt jetzt nur für seinen Tagesordnungspunkt.** In der Sitzungsvorbereitung wählen Sie unter „Andere …“ wieder aus einer Liste: Vertagung, Verweisung, Mit Änderungsantrag, Kenntnisnahme oder „Eigener Text …“. Beim eigenen Text erscheint daneben ein Feld, dessen Text nur zu diesem Tagesordnungspunkt gehört. Bisher konnte der zuletzt getippte Text auf anderen Punkten auftauchen.
+
+**Ihre Position zu einem Tagesordnungspunkt tippen Sie auch frei ein.** In der Sitzungsvorbereitung ist „Andere …“ ein Textfeld: Neben Zustimmung, Ablehnung, Enthaltung und Noch offen tragen Sie eine eigene Position ein, etwa „Zustimmung mit Maßgabe“. Vertagung, Verweisung, Mit Änderungsantrag und Kenntnisnahme schlägt das Feld beim Tippen vor. Ihre Position steht dann auch in der Tagesordnung, der Zusammenfassung und der Fraktionssitzung.
+
+**Das Hauptdokument einer Vorlage steht zuerst, die Anlagen der Reihe nach.** In der Sitzungsvorbereitung, auf den Vorgangsseiten und in der Fraktionssitzung kommt zuerst die Vorlage selbst, etwa der Antrag oder die Beschlussvorlage, danach die Anlagen in ihrer Folge: „Anlage 2“ steht vor „Anlage 10“.
+
+**Unterlagen in der Sitzungsvorbereitung flackern nicht mehr.** Seiten, die knapp nicht auf die Fläche passten, etwa Lagepläne im Querformat, wurden immer wieder neu gezeichnet und blitzten weiß auf. Jetzt steht jede Seite ruhig.
+
+**Der Import aus PDF hält sich genauer an das Original.** Titel- und Kapitelblätter bleiben eigene Seiten, statt dass der Text späterer Seiten auf sie rutscht. Gestaltete PDFs behalten Farben und Hintergründe, und Zeilen brechen wie im Original um, auch wenn mandari eine Schrift durch eine ähnliche ersetzt.
 
 **Dokumente kennzeichnen Sie als Entwurf, mit Wasserzeichen auf jeder Seite.** Im Editor unter „Datei“ › „Als Entwurf kennzeichnen“ steht „Entwurf“ schräg und hellgrau über jeder Seite, im Editor, beim Drucken, im PDF und in Word und OpenDocument. Der Text bleibt darüber gut lesbar. Ein zweiter Klick hebt die Kennzeichnung wieder auf.
 
