@@ -32,6 +32,9 @@ Unter Docker Compose setzt `docker-compose.yml` `ALLOWED_HOSTS`, `SITE_URL` und 
 
 Für Anwendung und Worker reicht ein Eintrag in der `.env`. Eine eigene Compose-Datei brauchen Sie nur, wenn ein Wert nicht in der `.env` stehen soll, wenn nur ein einzelner Dienst ihn bekommen darf oder wenn der Ingestor eine Einstellung braucht, die ihm `docker-compose.yml` nicht nennt.
 
+!!! note "Version 0.11 und 0.12"
+    Dort lesen Anwendung und Worker nur, was `docker-compose.yml` nennt. Alle anderen Variablen dieser Seite, etwa `EMAIL_*` und `PROVISIONING_API_KEY`, gehören in die `docker-compose.override.yml`.
+
 Ändern Sie dafür nicht die versionierte `docker-compose.yml`. `update.sh` holt bei jedem Update den neuen Stand aus Git; mit einer geänderten Datei kann das scheitern, und die Installation läuft dann mit der alten Compose-Datei weiter. Legen Sie stattdessen eine `docker-compose.override.yml` daneben; das Repository ignoriert sie, und Docker Compose liest sie ohne weitere Angabe mit. Die Variable steht dort bei jedem Dienst, der sie braucht, für Anwendung und Worker also bei `mandari`, `worker`, `worker-heavy` und `worker-live`:
 
 ```yaml
@@ -490,7 +493,7 @@ Im Helm-Chart heißt der Schalter `liveStreams.enabled`.
 | `INGESTOR_DATENABGLEICH` | `true` | täglich die Zahl der Objekte jeder Quelle mit dem eigenen Bestand vergleichen und Lücken melden |
 | `INGESTOR_MODULES` | leer | zusätzliche Module mit eigenem Abholweg je Quelle. Ab Version 0.16. |
 
-Unter Docker Compose genügt für alle Variablen dieser Tabelle ein Eintrag in der `.env`. Im Helm-Chart heißen die ersten drei `ingestor.syncInterval`, `ingestor.fullSyncHour` und `ingestor.concurrent`, die übrigen gehören dort in `ingestor.extraEnv`. Abgeglichen wird nur im Ingestor: Die Sync-Aktionen im Admin gehen an den laufenden Ingestor, ohne ihn meldet der Admin einen Fehler. `INGESTOR_USER_AGENT`, `INGESTOR_REQUEST_INTERVAL` und `INGESTOR_HOST_MAX_CONCURRENT` gehören deshalb nur in die Umgebung des Ingestors. Die Abrufe der Anwendung selbst (Dokument-Cache, Vorschau, Löschabgleich, Personenfotos) melden sich mit der festen Kennung `mandari-ingestor (+https://mandari.de/ingestor/; support@mandari.de)`; ihren Abstand je Server stellt `RIS_REQUEST_INTERVAL` ein.
+Unter Docker Compose genügt für alle Variablen dieser Tabelle ein Eintrag in der `.env` (seit Version 0.13). Im Helm-Chart heißen die ersten drei `ingestor.syncInterval`, `ingestor.fullSyncHour` und `ingestor.concurrent`, die übrigen gehören dort in `ingestor.extraEnv`. Abgeglichen wird nur im Ingestor: Die Sync-Aktionen im Admin gehen an den laufenden Ingestor, ohne ihn meldet der Admin einen Fehler. `INGESTOR_USER_AGENT`, `INGESTOR_REQUEST_INTERVAL` und `INGESTOR_HOST_MAX_CONCURRENT` gehören deshalb nur in die Umgebung des Ingestors. Die Abrufe der Anwendung selbst (Dokument-Cache, Vorschau, Löschabgleich, Personenfotos) melden sich mit der festen Kennung `mandari-ingestor (+https://mandari.de/ingestor/; support@mandari.de)`; ihren Abstand je Server stellt `RIS_REQUEST_INTERVAL` ein.
 
 Weitere Feineinstellungen des Ingestors, etwa Parallelität, Wiederholungen und Schutzschalter, stehen mit ihren Standardwerten in `ingestor/src/config.py` im Repository. Ihre Namen sind die Feldnamen in Großbuchstaben.
 

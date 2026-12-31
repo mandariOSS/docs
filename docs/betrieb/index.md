@@ -103,7 +103,7 @@ Mehrere Installationen auf einem Server brauchen unterschiedliche Projektnamen, 
 
 1. **Prüfen:** `https://<domain>/health/ready/` meldet `"status": "ok"`, `docker compose ps` zeigt `worker` und `worker-heavy` als `healthy`.
 2. **Anmelden** unter `https://<domain>/admin/` mit dem Administrationskonto. Beim Installer ist es schon angelegt, sonst mit `createsuperuser` (siehe oben).
-3. **E-Mail einrichten** in den Systemeinstellungen im Admin und eine Testmail senden. Wer den Zugang lieber in der `.env` pflegt, setzt dort die Variablen `EMAIL_*` (siehe [Konfiguration](konfiguration.md#e-mail)); sie gelten, solange in den Systemeinstellungen nichts steht.
+3. **E-Mail einrichten** in den Systemeinstellungen im Admin und eine Testmail senden. Wer den Zugang lieber in der `.env` pflegt, setzt dort die Variablen `EMAIL_*` (siehe [Konfiguration](konfiguration.md#e-mail)); sie gelten, solange in den Systemeinstellungen nichts steht. In Version 0.11 und 0.12 gehören sie dafür in eine [`docker-compose.override.yml`](konfiguration.md#eigene-variablen).
 4. **Quellen anbinden:** Im Admin unter *OParl-Quellen* die gewünschten Kommunen aktivieren oder neu eintragen, siehe [Quellen anbinden](quellen-anbinden.md).
 5. **Sicherung einrichten:** Passphrase für die Konfiguration in der Sicherung anlegen und `./backup.sh --verify` ausführen, siehe [Updates und Backups](updates-backups.md#sicherung-mit-backupsh).
 6. **Betriebsmonitor** unter `/admin/monitoring/` prüfen, siehe [Betriebsmonitor](monitoring.md). Die [regelmäßigen Aufgaben](cron.md) laufen von selbst im Worker.
