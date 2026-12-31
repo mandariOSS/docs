@@ -1,6 +1,6 @@
 ---
 title: Konfiguration
-description: Referenz der Umgebungsvariablen einer mandari-Installation. Pflichtwerte, Anmeldung, E-Mail, Datenbank, Suche, Worker und Ereignisse, Texterkennung, KI, OParl-API, offene Daten, Dokument-Cache und Ablage, Betriebsprüfungen, Bürgerportal, Session, Live-Übertragungen, Ingestor.
+description: Referenz der Umgebungsvariablen einer mandari-Installation. Pflichtwerte, Anmeldung, E-Mail, Datenbank, Suche, Vektorsuche, Worker und Ereignisse, Texterkennung, KI, OParl-API, offene Daten, Dokument-Cache und Ablage, Betriebsprüfungen, Bürgerportal, Session, Live-Übertragungen, Ingestor.
 ---
 
 # Konfiguration
@@ -9,8 +9,8 @@ mandari wird über Umgebungsvariablen konfiguriert, in der Docker-Installation �
 
 Die Seite nennt jede Umgebungsvariable, die die Anwendung (`mandari/mandari/settings.py` und übriger Code) und `docker-compose.yml` lesen, dazu die wichtigen des Ingestors. Ob das noch stimmt, prüft das Skript `tests/umgebungsvariablen.py` im [Repository der Dokumentation](https://github.com/mandariOSS/docs) gegen einen Checkout der Anwendung; mit `--liste` gibt es alle Variablen mit dem Standardwert im Code und der Fundstelle aus.
 
-!!! note "Nicht jede Variable erreicht die Dienste"
-    Unter Docker Compose erreicht einen Dienst nur, was `docker-compose.yml` in seinem Abschnitt `environment` nennt. Die Anwendung und ihre Worker erhalten die Variablen aus `x-app-environment`, der Ingestor die aus seinem eigenen Abschnitt. Fehlt eine Variable dort, wirkt ein Eintrag nur in der `.env` nicht: Tragen Sie sie in einer `docker-compose.override.yml` beim Dienst ein (siehe [Eigene Variablen unter Docker Compose](#eigene-variablen)). Im Helm-Chart gehören solche Variablen in `app.extraEnv` (Anwendung und Worker) bzw. `ingestor.extraEnv`.
+!!! note "Woher die Dienste ihre Werte haben"
+    Anwendung und Worker lesen unter Docker Compose die ganze `.env` (seit Version 0.13). Ein Eintrag dort genügt; danach `docker compose up -d`. Werte, die `docker-compose.yml` selbst setzt, haben Vorrang, das steht bei der jeweiligen Gruppe. Der Ingestor bekommt nur seine eigenen Einstellungen, keine Schlüssel und Zugänge der Anwendung. Im Helm-Chart stehen Variablen ohne eigenen Schalter in `app.extraEnv` (Anwendung und Worker) bzw. `ingestor.extraEnv`.
 
 ## Pflichtwerte
 
@@ -24,14 +24,15 @@ Die Seite nennt jede Umgebungsvariable, die die Anwendung (`mandari/mandari/sett
 | `ALLOWED_HOSTS` | Kommagetrennte Hostnamen, unter denen die Anwendung erreichbar ist |
 | `SITE_URL` | Öffentliche Basis-URL, zum Beispiel `https://mandari.example.org`. Basis für Links in E-Mails und OParl-IDs. |
 | `POSTGRES_PASSWORD`, `REDIS_PASSWORD` | Passwörter für Datenbank und Redis; ohne sie startet `docker-compose.yml` nicht |
+| `SECRET_KEY_FILE`, `ENCRYPTION_MASTER_KEY_FILE`, `POSTGRES_PASSWORD_FILE`, `REDIS_PASSWORD_FILE` | Statt des Werts der Pfad einer Datei, die ihn enthält, etwa bei verschlüsselt abgelegten Geheimnissen (`DEPLOYMENT.md` im Repository, „Geheimnisse verschlüsselt ablegen“). Ab Version 0.16. |
 
 Unter Docker Compose setzt `docker-compose.yml` `ALLOWED_HOSTS`, `SITE_URL` und `CSRF_TRUSTED_ORIGINS` selbst aus `DOMAIN` und `DATABASE_URL` aus den `POSTGRES_*`-Werten, außerdem `DEBUG=false`. Eigene Werte dieser Variablen in der `.env` wirken dort nicht.
 
 ## Eigene Variablen unter Docker Compose { #eigene-variablen }
 
-Unter Docker Compose erhält ein Dienst nur die Variablen, die `docker-compose.yml` ihm nennt; die `.env` dient dort nur zum Einsetzen von Werten in die Compose-Datei. Viele Variablen dieser Seite reicht `docker-compose.yml` nicht durch, das steht bei jeder Gruppe.
+Für Anwendung und Worker reicht ein Eintrag in der `.env`. Eine eigene Compose-Datei brauchen Sie nur, wenn ein Wert nicht in der `.env` stehen soll, wenn nur ein einzelner Dienst ihn bekommen darf oder wenn der Ingestor eine Einstellung braucht, die ihm `docker-compose.yml` nicht nennt.
 
-Ändern Sie dafür nicht die versionierte `docker-compose.yml`. `update.sh` holt bei jedem Update den neuen Stand aus Git; mit einer geänderten Datei kann das scheitern, und die Installation läuft dann mit der alten Compose-Datei weiter. Legen Sie stattdessen eine `docker-compose.override.yml` daneben; das Repository ignoriert sie, und Docker Compose liest sie ohne weitere Angabe mit. Anwendung und Worker teilen sich in `docker-compose.yml` einen gemeinsamen Block (`x-app-environment`), auf den der Dienst `mandari` und die Worker nur verweisen. In der Override-Datei steht eine Variable deshalb bei jedem Dienst, der sie braucht, also für Anwendung und Worker bei `mandari`, `worker`, `worker-heavy` und `worker-live`:
+Ändern Sie dafür nicht die versionierte `docker-compose.yml`. `update.sh` holt bei jedem Update den neuen Stand aus Git; mit einer geänderten Datei kann das scheitern, und die Installation läuft dann mit der alten Compose-Datei weiter. Legen Sie stattdessen eine `docker-compose.override.yml` daneben; das Repository ignoriert sie, und Docker Compose liest sie ohne weitere Angabe mit. Die Variable steht dort bei jedem Dienst, der sie braucht, für Anwendung und Worker also bei `mandari`, `worker`, `worker-heavy` und `worker-live`:
 
 ```yaml
 # docker-compose.override.yml
@@ -76,8 +77,19 @@ Compose ergänzt die Umgebung dieser Dienste um die Einträge; danach `docker co
 | `DEMO_PASSWORD` | leer | Nur mit `DEMO_INSTANCE`: festes Passwort aller Demo-Konten |
 | `OLD_MASTER_KEY` | leer | Nur für `manage.py rotate_encryption`: ein zusätzlicher alter Hauptschlüssel, etwa nach einem Datenbankumzug. Im laufenden Betrieb gilt `ENCRYPTION_MASTER_KEY_PREVIOUS`. |
 | `DJANGO_VITE_DEV_MODE` | leer | Nur in der Entwicklung: Skripte und Styles kommen vom Vite-Dev-Server mit Hot Reload statt aus dem gebauten Manifest, siehe [Entwicklung](../entwicklung/index.md#lokal-entwickeln) |
+| `AUTO_UPDATE` | leer | Automatische Updates in der Nacht: `patch` spielt Patch-Versionen ein, `alle` auch neue Linien. Die Arbeit macht `update.sh --auto` auf dem Server. Ab Version 0.16. |
+| `PROVISIONING_V2_EXPORTS` | `false` | Das Kundenportal darf über die Provisioning-API v2 den [Gesamtexport](../exportformat.md) anstoßen und einen Link abrufen, der 15 Minuten gilt. Der Schlüssel gibt damit alle Daten aller Kunden heraus; aus antworten die Adressen mit 404. Ab Version 0.16. |
+| `NUTZUNGSBEDINGUNGEN_FASSUNG` | leer | Datum (JJJJ-MM-TT), ab dem die Nutzungsbedingungen für das Konto gelten. Leer = keine Zustimmung nötig. Ein späteres Datum fragt alle Konten erneut. Ab Version 0.16. |
+| `NUTZUNGSBEDINGUNGEN_URL`, `DATENSCHUTZ_URL` | `/nutzungsbedingungen/`, `/datenschutz/` der Website | Adressen der Rechtstexte auf den Seiten zur Kontoanlage. Eine eigene Installation nennt hier ihre eigenen. Ab Version 0.16. |
+| `FELDVERSCHLUESSELUNG` | `an` | Inhalte wie Notizen, Protokolle und Beschlüsse mit dem Schlüssel der Organisation bzw. des Mandanten verschlüsselt speichern. `aus` ist nur der Rückweg vor dem Einspielen einer älteren Version, Ablauf in `docs/KRYPTOKONZEPT.md`. |
+| `TRESOR_DATABASE_URL`, `TRESOR_PFLICHT` | leer, `aus` | Eigene Datenbank für die Schlüssel einzelner Personen, mit eigener, kurzer Sicherung. So lebt ein vernichteter Schlüssel nicht in den Sicherungen der Hauptdatenbank weiter. Leer = Schlüssel in der Hauptdatenbank; mit `TRESOR_PFLICHT=an` meldet `manage.py doctor` das als Fehler. |
+| `GOTENBERG_URL`, `GOTENBERG_TIMEOUT`, `GOTENBERG_MEM_LIMIT` | leer, `60`, `1g` | Optionaler PDF-Dienst (Compose-Profil `pdf`): Adresse, zum Beispiel `http://gotenberg:3000`, Zeitgrenze je PDF in Sekunden und Speichergrenze des Containers. Leer = PDFs im eigenen Layout von mandari. |
+| `DEMO_UMFANG` | `voll` | Umfang des Musterbestands, den `setup_demo_environment` anlegt: `voll` oder `klein` |
+| `DEMO_NEUAUFBAU_UTC` | leer | Uhrzeiten (UTC, kommagetrennt), zu denen die Demo-Instanz neu aufgebaut wird; ihr Hinweis nennt sie in Ortszeit |
+| `DEMO_LOESCHFRIST_TAGE` | leer | Demo-Organisationen mit Laufzeit in einer echten Installation: so viele Tage nach dem Ende werden sie gelöscht. Leer oder `0` = sie bleiben gesperrt bestehen. |
+| `DEMO_KONTAKT_EMAIL`, `DEMO_VERLAENGERN_URL` | leer | Adresse und Link im Hinweis „Demozeit abgelaufen“ und in den Erinnerungen. Leer = Absender der Plattform, kein Link. |
 
-Unter Docker Compose wirken aus dieser Tabelle `TZ` und `ENCRYPTION_MASTER_KEY_PREVIOUS`, die `docker-compose.yml` an die Dienste weiterreicht, sowie `IMAGE_TAG` und `COMPOSE_PROJECT_NAME`, die die Compose-Datei selbst liest; `DEBUG` steht dort fest auf `false`. `OLD_MASTER_KEY` gehört nicht in die `.env`, sondern nur in den einzelnen Aufruf, etwa `docker compose exec -e OLD_MASTER_KEY mandari python manage.py rotate_encryption` mit dem Wert in der Umgebung der aufrufenden Shell. Die übrigen tragen Sie unter Docker Compose in einer `docker-compose.override.yml` (siehe [Eigene Variablen unter Docker Compose](#eigene-variablen)) ein, im Helm-Chart in `app.extraEnv`; ein Eintrag nur in der `.env` wirkt nicht.
+`DEBUG` steht unter Docker Compose fest auf `false`; `IMAGE_TAG` und `COMPOSE_PROJECT_NAME` liest die Compose-Datei selbst. `OLD_MASTER_KEY` gehört nicht in die `.env`, sondern nur in den einzelnen Aufruf, etwa `docker compose exec -e OLD_MASTER_KEY mandari python manage.py rotate_encryption` mit dem Wert in der Umgebung der aufrufenden Shell.
 
 ## Anmeldung und Zugriffsschutz
 
@@ -94,8 +106,18 @@ Unter Docker Compose wirken aus dieser Tabelle `TZ` und `ENCRYPTION_MASTER_KEY_P
 | `SSO_ERLAUBTE_HOSTS` | leer | Hosts im eigenen Netz, die Session-Mandanten als Identitätsdienst für den [Anmeldedienst](../session/anmeldedienst.md) eintragen dürfen (kommagetrennt). Leer = nur öffentliche Adressen über https. |
 | `SSO_HTTP_ERLAUBT` | `false` | `http` zu diesen Hosts, nur für Entwicklung und Tests |
 | `SAML_XMLSEC1` | leer | Pfad zu `xmlsec1` für SAML, wenn es nicht im Suchpfad liegt; im Image enthalten |
+| `HEIKLE_SCHRITTE_BESTAETIGEN` | `true` (mit `DEBUG`: `false`) | Vor heiklen Schritten, etwa Rollen vergeben oder Zugänge anlegen, erneut Passwort oder Code verlangen. Ab Version 0.16. |
+| `LEERLAUF_ABMELDEN` | `true` (mit `DEBUG`: `false`) | Personen mit Verwaltungsrollen ohne Eingabe abmelden: in Work und Session nach der Einstellung der Organisation bzw. des Mandanten. Ab Version 0.16. |
+| `PLATTFORM_LEERLAUF_MINUTEN` | `120` | dieselbe Frist für die Plattform-Administration. Ab Version 0.16. |
+| `LOGIN_LINK_ENABLED` | `false` | Anmeldelink per E-Mail statt des Passworts; der zweite Faktor bleibt nötig. Die Anmeldung mit Passkey hängt nicht an diesem Schalter. Ab Version 0.16. |
+| `TWO_FACTOR_AES256` | `false` | Geheimnisse des zweiten Faktors mit AES-256-GCM schreiben, gelesen werden beide Formate. Erst einschalten, wenn 0.16 stabil läuft: Version 0.15 kann das neue Format nicht lesen. Danach `manage.py rotate_encryption --master-only`. Ab Version 0.16. |
+| `CSP_ERZWINGEN` | `true` | Content Security Policy erzwingen. `false` ist der Rückweg für den Notfall: Verstöße werden dann nur gemeldet, und `manage.py doctor` warnt. |
+| `OIDC_PROVIDER_ENABLED` | `false` | mandari als OpenID-Connect-Anbieter für [eigene Anwendungen](../schnittstelle/anmeldung.md). Braucht einen Signaturschlüssel in `OIDC_RSA_PRIVATE_KEY_FILE`. |
+| `OIDC_ACCESS_TOKEN_SECONDS`, `OIDC_REFRESH_TOKEN_DAYS` | `900`, `30` | Lebensdauer des Access-Tokens; ein ungenutztes Refresh-Token verfällt so viele Tage danach |
+| `OIDC_TOKEN_RATE_LIMIT` | `30` | Anfragen je Minute und Adresse am Token-Endpunkt; `0` = aus |
+| `OIDC_TOKEN_USE_RETENTION_DAYS` | `90` | Aufbewahrung des Prüfprotokolls je Token in Tagen |
 
-Keine dieser Variablen reicht `docker-compose.yml` durch. Im Standard gilt also die Pflicht zum zweiten Faktor; abweichende Werte gehören unter Docker Compose in einer `docker-compose.override.yml` (siehe [Eigene Variablen unter Docker Compose](#eigene-variablen)), im Helm-Chart in `app.extraEnv`. Für die Bedienung siehe [Konto und Sicherheit](../work/konto-und-sicherheit.md), für Single Sign-on in Session [Anmeldedienst](../session/anmeldedienst.md).
+Für die Bedienung siehe [Konto und Sicherheit](../work/konto-und-sicherheit.md), für Single Sign-on in Session [Anmeldedienst](../session/anmeldedienst.md), für eigene Anwendungen [Anmeldung für Anwendungen](../schnittstelle/anmeldung.md).
 
 ## E-Mail
 
@@ -116,8 +138,6 @@ Den SMTP-Zugang pflegen Sie am einfachsten im Admin in den Systemeinstellungen; 
 | `INSIGHT_DIGEST_FROM_EMAIL` | `DEFAULT_FROM_EMAIL` | Absender für Bürgerportal-Mails (Beschluss-Abos, Digest) |
 | `INSIGHT_ALERT_EMAILS` | leer | Kommagetrennte Empfänger für Betriebsalarme. Ersatzweise `INSIGHT_MODERATION_EMAILS`, sonst alle Superuser. |
 | `INSIGHT_MODERATION_EMAILS` | leer | Kommagetrennte Empfänger für Moderationshinweise der Ratsfragen |
-
-`docker-compose.yml` reicht von diesen nur `DEFAULT_FROM_EMAIL`, `EMAIL_MESSAGE_ID_DOMAIN`, `MAIL_QUEUE`, `MAIL_QUEUE_MAX_BYTES` und `INSIGHT_ALERT_EMAILS` durch. Für den SMTP-Zugang unter Docker Compose deshalb die Systemeinstellungen nutzen oder die `EMAIL_*`-Variablen in einer `docker-compose.override.yml` (siehe [Eigene Variablen unter Docker Compose](#eigene-variablen)) eintragen.
 
 ## Datenbank, Cache, Suche
 
@@ -168,8 +188,6 @@ Den SMTP-Zugang pflegen Sie am einfachsten im Admin in den Systemeinstellungen; 
 
 PgBouncer schalten Sie mit drei Zeilen gemeinsam ein: `COMPOSE_PROFILES=pgbouncer`, `MANDARI_DB_HOST=pgbouncer` und `MANDARI_DB_PGBOUNCER=true`, dazu meist ein größerer `MANDARI_DB_POOL_MAX`. Zeigt die Anwendung ohne den Schalter auf PgBouncer, scheitern Seiten mit großen Ergebnissen unter Last. Lohnend ist PgBouncer ab zwei Anwendungsprozessen; ohne ihn erhöhen Sie `POSTGRES_MAX_CONNECTIONS` je zusätzlichem Prozess um `DB_POOL_MAX`. Verbindungsrechnung, Prüfung und Rückweg beschreibt `DEPLOYMENT.md` im Repository („PgBouncer für die Webanwendung“, „Mehrere Anwendungsprozesse“).
 
-`DB_POOL`, `DB_POOL_MIN`, `DB_POOL_MAX_WAITING`, `DB_POOL_TIMEOUT`, `DB_POOL_MAX_LIFETIME`, `DB_CONN_MAX_AGE` und `ELASTICSEARCH_AUTO_INDEX` reicht `docker-compose.yml` nicht an die Anwendung weiter; abweichende Werte gehören unter Docker Compose in einer `docker-compose.override.yml` (siehe [Eigene Variablen unter Docker Compose](#eigene-variablen)), im Helm-Chart in `app.extraEnv`.
-
 ## Volltextsuche
 
 | Variable | Standard | Bedeutung |
@@ -181,8 +199,29 @@ PgBouncer schalten Sie mit drei Zeilen gemeinsam ein: `COMPOSE_PROFILES=pgbounce
 | `INSIGHT_SEARCH_PLACES` | `true` | Ortsband im Bürgerportal: erkannte Straße mit den neuesten Vorgängen im Umkreis und Karte, nur aus dem eigenen Straßenverzeichnis |
 | `INSIGHT_SEARCH_PLACES_MIN_SHARE` | `0.5` | nur für Kommunen mit mindestens diesem Anteil verorteter Vorgänge |
 | `INSIGHT_SEARCH_PLACES_RADIUS` | `500` | Umkreis in Metern |
+| `SEARCH_INDEX_ABBILDUNG` | `2` | Aufbau, den `setup_elasticsearch` auf einem leeren Cluster anlegt. `3` bringt Zeit, Stand, Gremium und Ort als Felder und zerlegt zusammengesetzte Wörter; einen bestehenden Index stellt `manage.py suchindex_umbau` um. |
+| `INSIGHT_SEARCH_ABSICHT` | `true` | Gremium und Art aus der Eingabe als abwählbare Filter, Jahr und Stadtteil als Gewichtung |
+| `INSIGHT_SEARCH_ABSICHT_ERWEITERT`, `INSIGHT_SEARCH_FACETTEN` | `false` | zusätzlich Personen und freie Zeiträume wie „seit 2024“ erkennen; Filter mit Zählern für Stand und Gremium. Beide erst mit der Abbildung `3` einschalten. |
+| `INSIGHT_SEARCH_ORTSBAND_FLAECHEN` | `false` | Ortsband auch für Stadtteile mit Fläche; wirkt nur mit der Abbildung `3` |
+| `INSIGHT_SEARCH_PER_IP_MINUTE` | `20` | Suchen je Adresse und Minute in veröffentlichten, verschlüsselt gespeicherten Beschlüssen und Fraktionsprotokollen; darüber sucht die Beschlusssuche nur nach der Nummer. `0` schaltet sie ab. |
+| `WORK_SUCHE` | `aus` | `aktiv`: gemeinsame Suche in Work über eigene Inhalte und Ratsdaten mit verschlüsseltem Index je Organisation. Braucht den Worker. |
+| `WORK_SUCHE_EINBETTUNG`, `WORK_SUCHE_SCHWELLE` | lokaler Dienst, `0.5` | Treffer nach Bedeutung in dieser Suche: `aus` schaltet sie ab; Mindestähnlichkeit eines Treffers |
+| `WORK_SUCHE_SPEICHER_MB`, `WORK_SUCHE_LEERLAUF_MINUTEN`, `WORK_SUCHE_OCR_SEITEN` | `512`, `30`, `50` | Speicher für geöffnete Indizes, Minuten bis zum Schließen und höchstens so viele Seiten je Datei in der Texterkennung |
 
-`docker-compose.yml` reicht alle außer `SEARCH_NAME_PART_MAX_DOCS` durch.
+## Suche nach Bedeutung (Vektorsuche) { #vektorsuche }
+
+Optional. Sie findet Vorgänge auch, wenn die gesuchten Wörter nicht vorkommen. Einschalten beschreibt `DEPLOYMENT.md` im Repository, „Vektorsuche“.
+
+| Variable | Standard | Bedeutung |
+|----------|----------|-----------|
+| `POSTGRES_IMAGE` | `postgres:16-alpine` | Image der Datenbank. Die Vektorsuche braucht pgvector: `ghcr.io/mandarioss/mandari-postgres:16-pgvector0.8.7`. |
+| `VEKTORSUCHE` | `aus` | `aktiv` teilt Vorgänge, Sitzungen und Dateien in Abschnitte und hält deren Einbettungen aktuell |
+| `SUCHE_HYBRID`, `SUCHE_HYBRID_GEWICHT` | `aus`, `1.0` | `aktiv` mischt Treffer nach Bedeutung unter die Treffer nach Wörtern und zeigt „Ähnliche Vorgänge“; Gewicht der Bedeutung in der Rangfolge |
+| `VEKTOR_LOKAL_URL` | leer | eigener Einbettungsdienst, mit dem Compose-Profil `vektor`: `http://einbettung:80/v1`. Suchanfragen gehen nur an ihn, nie an einen externen Dienst. |
+| `VEKTOR_DOKUMENTE`, `VEKTOR_ANBIETER_MODELL` | `lokal`, `BAAI/bge-m3` | Einbettungen der öffentlichen Dokumente: `lokal` oder `anbieter` (KI-Anbieter des Bürgerportals, Host in `KI_ERLAUBTE_HOSTS`) und das Modell dort |
+| `VEKTOR_MODELL`, `VEKTOR_DIMENSIONEN` | `bge-m3`, `1024` | Modell des Bestands und seine Dimensionen; ein Wechsel verlangt einen neuen Aufbau |
+| `VEKTOR_LOKAL_MODELL`, `VEKTOR_LOKAL_REVISION` | `BAAI/bge-m3`, fester Stand | Modell, das der eigene Dienst beim ersten Start lädt (2,3 GB) |
+| `EINBETTUNG_CPUS`, `EINBETTUNG_MEM_LIMIT`, `EINBETTUNG_MAX_BATCH_TOKENS` | `2`, `4g`, `2048` | Grenzen des Containers `einbettung` (nur Docker Compose) |
 
 ## Worker, Aufträge und Ereignisse { #worker-auftraege-und-ereignisse }
 
@@ -209,8 +248,10 @@ Die Dienste `worker`, `worker-heavy` und `worker-live` führen Aufträge, die Er
 | `WORKER_HEAVY_MEM_LIMIT` | `3g` | Speichergrenze des Dienstes `worker-heavy` (nur Docker Compose) |
 | `WORKER_HEAVY_OCR_MEMORY_LIMIT_MB` | `2048` | Adressraum je Tesseract-Prozess in `worker-heavy`, höchstens Speichergrenze minus 1 GB (nur Docker Compose) |
 | `WORKER_SERVICES` | `ingestor minutes-orchestrator worker worker-heavy worker-live` | Dienste, die `update.sh` während der Migrationen anhält |
+| `EVENTS_BEFEHLE_PARALLEL` | `2` | So viele Verwaltungsbefehle laufen je Worker-Prozess höchstens zugleich, jeder als eigener Prozess mit rund 220 MB |
+| `WORK_BENACHRICHTIGUNG_BUENDELN_MINUTEN` | `10` | Benachrichtigungen aus Work: Die erste E-Mail geht sofort, weitere der nächsten Minuten kommen gesammelt. Braucht `TASKS_BACKEND=journal`; `0` = jede einzeln. Ab Version 0.16. |
 
-`docker-compose.yml` reicht alle durch außer `EVENTS_VALIDATE_CONTRACTS`, `EVENTS_IDEMPOTENCY_RETENTION_DAYS` und `WORKER_PUSH_INTERVAL`; `WORKER_HEAVY_*` liest die Compose-Datei selbst, `WORKER_SERVICES` das Skript `update.sh`. Im Helm-Chart heißen die wichtigsten `events.producers`, `events.changesFeed`, `events.journalPurge` und `worker.*`, siehe [Betrieb in Kubernetes](kubernetes.md).
+`WORKER_HEAVY_*` liest die Compose-Datei selbst, `WORKER_SERVICES` das Skript `update.sh`. Im Helm-Chart heißen die wichtigsten `events.producers`, `events.changesFeed`, `events.journalPurge` und `worker.*`, siehe [Betrieb in Kubernetes](kubernetes.md).
 
 ## Datendrehscheibe: schrittweise Umstellungen
 
@@ -228,8 +269,8 @@ Diese Schalter stellen einzelne Aufgaben schrittweise auf Ereignisse und Abonnem
 | `RIS_SESSION_PROJECTOR_TENANTS` | Kennungen, kommagetrennt | nur diese Session-Mandanten; leer = alle |
 | `WORK_RIS_RELINK` | `aus`, `probe`, `aktiv` | Notizen, Positionen und Kommentare in Work folgen ihrem Tagesordnungspunkt bzw. ihrer Vorlage, wenn ein RIS seinen Stand neu veröffentlicht; `probe` meldet nur im Protokoll |
 | `WORK_RIS_RELINK_INTERVAL_MINUTES` | Zahl, Standard `15` | Abstand des Abgleichs in Minuten |
-
-`docker-compose.yml` reicht alle durch außer `URHEBER_SUBSCRIPTION`.
+| `SESSION_NOTIFICATION_SUBSCRIPTION`, `INSIGHT_NOTIFICATION_SUBSCRIPTION` | `aus`, `schatten`, `aktiv` | E-Mails aus Session (Vorlagen zur Freigabe) und aus dem Bürgerportal (Ratsfragen, Abos, Kontaktformular) über Ereignisse statt in der Anfrage |
+| `RIS_DECISION_TRACKING` | `session`, `bestand`; Standard `session` | Woher Work und das Bürgerportal den Stand der Umsetzung lesen: aus Session oder für jede Kommune aus dem RIS-Bestand, dort nur Veröffentlichtes |
 
 ## Texterkennung
 
@@ -251,8 +292,10 @@ Diese Schalter stellen einzelne Aufgaben schrittweise auf Ereignisse und Abonnem
 | `MISTRAL_API_KEY`, `MISTRAL_BASE_URL` | leer | Optionale externe Texterkennung für öffentliche RIS-Dateien. Wirkt nur mit Schlüssel **und** einer Basis-URL, deren Host in `KI_ERLAUBTE_HOSTS` steht. |
 | `MISTRAL_OCR_MODEL` | `pixtral-12b-2409` | Modell des externen Dienstes |
 | `MISTRAL_OCR_RATE_LIMIT` | `60` | Anfragen pro Minute an den externen Dienst |
+| `TEXT_EXTRACTION_BEREINIGEN` | `false` | Texte beim Einlesen bereinigen: falsche Zeichenkodierung, Ligaturen und Steuerzeichen; eine unlesbare Textebene geht an die Erkennung aus dem Bild |
+| `TEXT_NEUERKENNUNG_OFFEN`, `TEXT_NEUERKENNUNG_PRUEFEN` | `0`, `20000` | Kaputte Texte im Bestand neu erkennen: höchstens so viele zugleich ausstehend (`0` = der Zeitplan läuft nicht), höchstens so viele Dateien je Lauf geprüft |
 
-Die Erkennung liest zuerst die Textebene des PDFs, dann, falls eingerichtet, den externen Dienst, sonst und als Rückfall die lokale Texterkennung mit Tesseract. `docker-compose.yml` reicht `TEXT_EXTRACTION_RUNNER`, `TEXT_EXTRACTION_QUEUE_DEPTH`, `TEXT_LAYER_QUEUE_DEPTH`, `TEXT_LAYER_MEMORY_LIMIT_MB`, `TEXT_EXTRACTION_OCR_MIXED_PAGES`, `OCR_MEMORY_LIMIT_MB`, `MISTRAL_API_KEY` und `MISTRAL_BASE_URL` an Anwendung und Worker durch, die übrigen nicht. Umstellen auf `worker`: Ablauf „Dokumentkette einschalten“ in `DEPLOYMENT.md` im Repository.
+Die Erkennung liest zuerst die Textebene des PDFs, dann, falls eingerichtet, den externen Dienst, sonst und als Rückfall die lokale Texterkennung mit Tesseract. Umstellen auf `worker`: Ablauf „Dokumentkette einschalten“ in `DEPLOYMENT.md` im Repository.
 
 ## KI
 
@@ -264,8 +307,9 @@ Die Erkennung liest zuerst die Textebene des PDFs, dann, falls eingerichtet, den
 | `INSIGHT_MCP_ENABLED` | `false` | öffentlicher, nur lesender MCP-Server unter `/insight/mcp` |
 | `INSIGHT_MCP_PER_IP_MINUTE`, `INSIGHT_MCP_PER_IP_DAY`, `INSIGHT_MCP_PER_MINUTE` | `30`, `500`, `300` | Grenzen je Adresse und Minute, je Adresse und Tag (Werkzeugaufrufe) und insgesamt je Minute; `0` schaltet eine Grenze ab |
 | `INSIGHT_MCP_ALLOWED_ORIGINS` | leer | weitere Hosts, deren Browser-Clients zugreifen dürfen |
-
-`docker-compose.yml` reicht alle durch.
+| `INSIGHT_KI_ASSISTENT` | `true` | KI-Assistent im Bürgerportal ein oder aus, unabhängig von Zusammenfassungen und Verortung |
+| `INSIGHT_CHAT_MAX_CONCURRENT` | `8` | so viele Antworten des Assistenten laufen höchstens zugleich |
+| `KI_CREDITS_KAUFEN_URL` | leer | Seite, auf der Organisationen KI-Credits nachkaufen; leer = kein Knopf in Work |
 
 ## OParl-Aggregations-API
 
@@ -279,8 +323,9 @@ Die Erkennung liest zuerst die Textebene des PDFs, dann, falls eingerichtet, den
 | `OPARL_CHANGES_ENABLED` | `false` | Änderungsfeed und Snapshot je Kommune. Erst einschalten, wenn die Erzeuger laufen (`INGESTOR_EVENTS_ENABLED=true`, Worker), sonst täuschte ein leerer Feed vor, es habe sich nichts geändert. |
 | `OPARL_CHANGES_RETENTION_DAYS` | `90` | Gültigkeit eines Cursors in Tagen, mindestens 30 |
 | `OPARL_SNAPSHOT_PARALLEL` | `2` | gleichzeitig entstehende Snapshots; weitere Anfragen erhalten 503 mit `Retry-After` |
+| `OPARL_NONPUBLIC_ENABLED` | `false` | Nichtöffentliche Ausgabe je Session-Mandant für angemeldete Personen nach dem Profil Nichtöffentliches von kommParl; wirkt nur mit `OIDC_PROVIDER_ENABLED` |
 
-`docker-compose.yml` reicht nur `OPARL_CHANGES_ENABLED`, `OPARL_CHANGES_RETENTION_DAYS` und `OPARL_SNAPSHOT_PARALLEL` durch. Fehler des Änderungsfeeds beschreibt [Fehlertypen der Schnittstellen](../api/probleme.md).
+Fehler des Änderungsfeeds beschreibt [Fehlertypen der Schnittstellen](../api/probleme.md).
 
 ## Offene Daten und Suchmaschinen
 
@@ -293,8 +338,10 @@ Die Erkennung liest zuerst die Textebene des PDFs, dann, falls eingerichtet, den
 | `DCAT_CACHE_SECONDS` | `300` | fertige Kataloge im Cache; `0` = aus |
 | `INDEXNOW_KEY` | leer | Meldet neue, geänderte und entfernte Seiten des Bürgerportals über IndexNow an Suchmaschinen (nur öffentliche Adressen). 8 bis 128 Zeichen aus Buchstaben, Ziffern und `-`. Braucht den Worker und `INGESTOR_EVENTS_ENABLED=true`. |
 | `INDEXNOW_ENDPOINT` | `https://api.indexnow.org/indexnow` | Adresse der Meldungen |
+| `INSIGHT_OFFENE_DATEN_URL` | leer | Vollständige Adresse einer eigenen Übersicht der offenen Daten, etwa auf der Website; `/insight/offene-daten/` leitet dann dorthin |
+| `WEBMCP_ORIGIN_TRIAL_TOKEN` | leer | Token von Chrome für WebMCP: Die Suchformulare des Bürgerportals melden sich damit KI-Agenten im Browser |
 
-`docker-compose.yml` reicht nur `INDEXNOW_KEY` durch, an Anwendung, Worker und Website.
+`INDEXNOW_KEY` bekommt unter Docker Compose auch die Website.
 
 ## Dokument-Cache und Quellen-Schonung
 
@@ -307,7 +354,7 @@ Die Erkennung liest zuerst die Textebene des PDFs, dann, falls eingerichtet, den
 | `RIS_REQUEST_INTERVAL` | `1.0` | Abstand je Server in Sekunden für alle Abrufe der Anwendung (gemeinsamer Takt über Redis); `0` schaltet die Drossel ab, nur für Tests und Notfälle |
 | `INSIGHT_SOURCE_BACKOFF_FAILURES` | `3` | Ab so vielen fehlgeschlagenen Läufen des Abgleichs in Folge ruhen Dokument-Cache, Vorschau, Löschabgleich und Personenfotos für die Quelle |
 
-`OPARL_FILES_ROOT` setzt `docker-compose.yml` fest auf `/app/files`, `FILE_CACHE_MIN_FREE_GB` reicht es durch. `FILE_CACHE_MAX_MB`, `FILE_PROXY_TIMEOUT_SECONDS`, `RIS_REQUEST_INTERVAL` und `INSIGHT_SOURCE_BACKOFF_FAILURES` reicht es nicht durch; tragen Sie sie unter Docker Compose in einer `docker-compose.override.yml` ein (siehe [Eigene Variablen unter Docker Compose](#eigene-variablen)), im Helm-Chart in `app.extraEnv`. Ein Eintrag nur in der `.env` wirkt nicht.
+`OPARL_FILES_ROOT` setzt `docker-compose.yml` fest auf `/app/files`.
 
 Details unter [Dokument-Cache](dokument-cache.md).
 
@@ -336,7 +383,7 @@ Details unter [Dokument-Cache](dokument-cache.md).
 | `OBJ_CHECKSUMS` | `when_required` | Prüfsummen beim Hochladen: `when_required` (verträglich mit S3-kompatiblen Anbietern) oder `when_supported` |
 | `OBJ_ADDRESSING_STYLE`, `OBJ_TIMEOUT_SECONDS`, `OBJ_FETCH_TOTAL_SECONDS` | `auto`, `30`, `60` | Adressierung, Zeitgrenze je Anfrage und Gesamtdauer eines Abrufs aus dem Objektspeicher |
 
-`docker-compose.yml` reicht `FILE_STORE_LAYOUT`, `FILE_STORE_SHARED`, `INGESTOR_STORES_FILES`, `FILE_CACHE_MAX_TOTAL_GB`, `FILE_CACHE_EVICT_TARGET_PERCENT`, `FILE_ACCEL_REDIRECT`, `INSIGHT_FETCH_ALLOW_PRIVATE_NETWORKS` sowie `OBJ_ENABLED`, `OBJ_ENDPOINT`, `OBJ_BUCKET`, `OBJ_KEY`, `OBJ_SECRET`, `OBJ_REGION`, `OBJ_CACHE_MAX_GB`, `OBJ_EVICT_MAX_MISSING` und `OBJ_CHECKSUMS` durch, die übrigen nicht. Die Zugangsdaten des Objektspeichers können auch in einer eigenen Umgebungsdatei liegen: `docker compose --env-file .env --env-file <datei> up -d`.
+Die Zugangsdaten des Objektspeichers können auch in einer eigenen Umgebungsdatei liegen: `docker compose --env-file .env --env-file <datei> up -d`.
 
 ## Quellenüberwachung
 
@@ -364,8 +411,11 @@ Details unter [Betriebsmonitor](monitoring.md).
 | `REPORTS_ROOT` | `<MEDIA_ROOT>/berichte` | Ablage der Berichte, etwa des Verfügbarkeitsberichts; nie über `/media/` abrufbar |
 | `LOG_FORMAT`, `LOG_LEVEL`, `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAME` | | siehe [Logging und Tracing](logging-tracing.md) |
 | `DJANGO_LOG_LEVEL` | `INFO` | Protokollstufe der Meldungen von Django selbst; `LOG_LEVEL` gilt für die Anwendung |
+| `INSIGHT_DATENABGLEICH_MAIL_HOUR` | `7` | Stunde (Ortszeit), zu der die Meldung über Datenlücken bei den Quellen hinausgeht |
+| `SERVICE_LEVEL_TLS_HYBRID` | `true` | Prüfen, ob die eigenen Domains den Schlüsselaustausch X25519MLKEM768 anbieten (Post-Quanten-Kryptografie). Aus, wenn der vorgelagerte Proxy ihn nicht kann. Ab Version 0.16. |
+| `DB_MIGRATE_LOCK_TIMEOUT` | leer (`deploy.sh`: `10s`) | Wartezeit einer Migration auf ihre Sperre; danach bricht sie ab und rollt zurück, statt alle weiteren Abfragen aufzuhalten |
 
-Die Alarme gehen an `INSIGHT_ALERT_EMAILS`. `docker-compose.yml` reicht nur `METRICS_URL` und `GATUS_URL` durch.
+Die Alarme gehen an `INSIGHT_ALERT_EMAILS`.
 
 ## Bürgerportal
 
@@ -380,8 +430,11 @@ Die Alarme gehen an `INSIGHT_ALERT_EMAILS`. `docker-compose.yml` reicht nur `MET
 | `GEOREF_TEXT_MAX_CHARS` | `8000` | Kürzung des Textes für die Verortung über KI und Photon |
 | `PHOTON_API_URL`, `GEOCODING_RATE_LIMIT` | `https://photon.komoot.io/api/`, `5` | Geocoding-Dienst und Anfragen je Sekunde, etwa für die Nachbarschaftssuche |
 | `MAP_MARKERS_CACHE_SECONDS` | `600` | Cache der Kartenmarker |
-
-`docker-compose.yml` reicht nur `INSIGHT_SUBSCRIPTIONS_ENABLED` und `INSIGHT_QUESTIONS_ENABLED` durch.
+| `INSIGHT_VORGANG_MAILS_ENABLED` | `false` | E-Mail bei Neuem zu einem Vorgang: Formular auf der Seite des Vorgangs, Versand morgens. Abmelden bleibt immer möglich. Ab Version 0.16. |
+| `INSIGHT_PHOTON_PER_IP_MINUTE`, `INSIGHT_PHOTON_PER_MINUTE` | `25`, `40` | Adresssuche ohne eigenes Straßenverzeichnis: Abrufe beim Geocoding-Dienst je Adresse und insgesamt je Minute |
+| `PORTAL_DOMAINS`, `PORTAL_DOMAIN_ZIEL` | aus, Host aus `SITE_URL` | Eigene Domains der Kommunenportale: `PORTAL_DOMAINS=https://` nimmt sie an und holt ihre Zertifikate (nur Docker Compose); das Ziel ist der Name, auf den ihr DNS zeigen muss. Ab Version 0.16. |
+| `PORTAL_UPSTREAMS` | `mandari:8000` | Dienste hinter den Adressen des Bürgerportals, der erste erreichbare gewinnt (nur Docker Compose). Mit eigener Prozessrolle: `web-public:8000 mandari:8000`. |
+| `WEB_PUBLIC_PROCESSES`, `WEB_PUBLIC_DB_POOL_MAX`, `WEB_PUBLIC_MEM_LIMIT` | `1`, `10`, `1g` | Prozesse, Datenbankverbindungen und Speichergrenze des Dienstes `web-public`, der das Bürgerportal getrennt von Work und Session ausliefert (nur Docker Compose) |
 
 ## Session, Work und Protokollierung
 
@@ -395,8 +448,15 @@ Die Alarme gehen an `INSIGHT_ALERT_EMAILS`. `docker-compose.yml` reicht nur `MET
 | `SECURITY_AUDIT_ARCHIVE_RETENTION_DAYS` | `0` | Aufbewahrung der Archivpakete des Sicherheitsprotokolls in Tagen ab Ablage; `0` = keine Löschung |
 | `LOGIN_ATTEMPT_RETENTION_DAYS` | `30` | Aufbewahrung der Anmeldeversuche, mit denen die Anmeldung gedrosselt wird, in Tagen; `0` = keine Löschung. Es löscht der tägliche Zeitplan `befehl:purge_login_attempts`. |
 | `FACTION_SCHEDULE_INTERVAL_MINUTES`, `FACTION_SCHEDULE_HORIZON_DAYS` | `60`, `90` | Work: Fraktionssitzungen aus Sitzungsreihen; Abstand des Laufs in Minuten und Zeitraum in Tagen, für den Sitzungen im Voraus entstehen |
-
-`docker-compose.yml` reicht keine davon durch.
+| `AUDIT_ARCHIVE_ORPHAN_DAYS` | `90` | Schonfrist in Tagen für Archivpakete gelöschter Session-Mandanten |
+| `WEB_PUSH` | `true` | Push-Mitteilungen auf Geräten der Person anbieten. Sie gehen Ende-zu-Ende verschlüsselt über die Pushdienste der Browserhersteller. Ab Version 0.16. |
+| `WEB_PUSH_DIENSTE` | leer | weitere erlaubte Pushdienste (Hosts, kommagetrennt). Ab Version 0.16. |
+| `WORK_SUPPORT_HELPDESK` | `aus` | `aktiv`: Das Ticketsystem des Betreibers holt Support-Tickets aus Work über die Provisioning-API v2 ab. `aus`: Tickets bleiben in mandari. |
+| `WORK_ANFRAGEN_ADRESSE` | leer | Postfach, an das Mitglieder Bürger- und Presseanfragen weiterleiten; je Organisation gilt `<Name>+<Kennung>@<Domain>`. Work holt die Nachrichten alle fünf Minuten ab und löscht sie danach dort. |
+| `WORK_ANFRAGEN_IMAP_HOST`, `WORK_ANFRAGEN_IMAP_PORT`, `WORK_ANFRAGEN_IMAP_BENUTZER`, `WORK_ANFRAGEN_IMAP_PASSWORT`, `WORK_ANFRAGEN_IMAP_ORDNER` | leer, `993`, leer, leer, `INBOX` | Zugang zu diesem Postfach, nur über TLS |
+| `WORK_ANFRAGEN_PRUEFER` | leer | Kennung des eigenen Mailservers im Kopf `Authentication-Results`. Work nimmt nur Nachrichten an, deren Absender er bestätigt hat; ohne Kennung gibt es keinen Eingang. |
+| `PROTOKOLLDIENST_ERLAUBTE_HOSTS`, `PROTOKOLLDIENST_HTTP_ERLAUBT` | leer, `false` | Hosts, die Mandanten als Protokolldienst eintragen dürfen. Leer = jeder öffentliche Host über https; gesetzt nur diese, auch im eigenen Netz. `http` nur mit der zweiten Variable. |
+| `ADAPTER_ERLAUBTE_HOSTS`, `ADAPTER_HTTP_ERLAUBT` | leer, `false` | dasselbe für die Übergabe an Finanzverfahren und DMS |
 
 ## Live-Übertragungen
 
@@ -407,7 +467,7 @@ Die Alarme gehen an `INSIGHT_ALERT_EMAILS`. `docker-compose.yml` reicht nur `MET
 | `LIVE_TESSERACT_CMD`, `LIVE_TESSDATA_DIR` | `tesseract`, leer | Programm und Sprachdaten der Texterkennung |
 | `LIVE_OCR_MEMORY_LIMIT_MB`, `LIVE_OCR_TIMEOUT_SECONDS` | `256`, `20` | Speicher- und Zeitgrenze je Erkennung |
 
-`docker-compose.yml` reicht `LIVE_UEBERTRAGUNG_AKTIV` und `LIVE_PROTOKOLL_TAGE` durch, im Helm-Chart heißt der Schalter `liveStreams.enabled`.
+Im Helm-Chart heißt der Schalter `liveStreams.enabled`.
 
 ## Ingestor
 
@@ -426,8 +486,11 @@ Die Alarme gehen an `INSIGHT_ALERT_EMAILS`. `docker-compose.yml` reicht nur `MET
 | `INGESTOR_MODIFIED_SINCE_MARGIN_MINUTES` | `120` | Sicherheitsabstand des Änderungsfensters in Minuten: Ein Änderungsabgleich fragt ab dem Beginn des letzten vollständig erfolgreichen Abgleichs abzüglich dieses Abstands; je Quelle abweichend über `sync_config` |
 | `OPARL_REQUEST_TIMEOUT`, `OPARL_MAX_RETRIES` | `60`, `3` | Zeitgrenze einer Anfrage in Sekunden und Wiederholungen bei Fehlern. Die gleichnamigen Einstellungen der Anwendung (Standard `300` und `5`) werden dort derzeit nicht verwendet. |
 | `INGESTOR_TEXT_LAYER_MEMORY_LIMIT_MB`, `INGESTOR_TEXT_LAYER_TIMEOUT`, `INGESTOR_TEXT_LAYER_CONCURRENCY` | `384`, `120`, `2` | Nur Docker Compose, im Ingestor `TEXT_LAYER_MEMORY_LIMIT_MB`, `TEXT_LAYER_TIMEOUT` und `TEXT_LAYER_CONCURRENCY`: Die Textebene eines PDFs liest ein eigener Prozess mit Grenze des Adressraums in MB (`0` = ohne) und Zeitgrenze in Sekunden, höchstens so viele zugleich. Anzahl mal Grenze plus rund 200 MB unter `INGESTOR_MEM_LIMIT` halten. |
+| `INGESTOR_SYNC_RUN_DEADLINE_MINUTES`, `INGESTOR_SYNC_FULL_DEADLINE_MINUTES` | `180`, `1440` | Gesamtfrist eines Änderungs- bzw. Vollabgleichs in Minuten; danach endet er und zählt als Fehlversuch. `0` = keine Frist. |
+| `INGESTOR_DATENABGLEICH` | `true` | täglich die Zahl der Objekte jeder Quelle mit dem eigenen Bestand vergleichen und Lücken melden |
+| `INGESTOR_MODULES` | leer | zusätzliche Module mit eigenem Abholweg je Quelle. Ab Version 0.16. |
 
-`INGESTOR_INTERVAL`, `INGESTOR_FULL_SYNC_HOUR`, `INGESTOR_CONCURRENT`, `INGESTOR_SYNC_POOL_SIZE`, `INGESTOR_MEM_LIMIT` und `INGESTOR_TEXT_LAYER_*` liest `docker-compose.yml` aus der `.env`; im Helm-Chart heißen die ersten drei `ingestor.syncInterval`, `ingestor.fullSyncHour` und `ingestor.concurrent`, `INGESTOR_SYNC_POOL_SIZE` gehört dort in `ingestor.extraEnv`. Die übrigen Variablen der Tabelle reicht es nicht durch: Tragen Sie sie unter Docker Compose in einer `docker-compose.override.yml` beim Dienst `ingestor` ein (siehe [Eigene Variablen unter Docker Compose](#eigene-variablen)), im Helm-Chart in `ingestor.extraEnv`; ein Eintrag nur in der `.env` wirkt nicht. Abgeglichen wird nur im Ingestor: Die Sync-Aktionen im Admin gehen an den laufenden Ingestor, ohne ihn meldet der Admin einen Fehler. `INGESTOR_USER_AGENT`, `INGESTOR_REQUEST_INTERVAL` und `INGESTOR_HOST_MAX_CONCURRENT` gehören deshalb nur in die Umgebung des Ingestors. Die Abrufe der Anwendung selbst (Dokument-Cache, Vorschau, Löschabgleich, Personenfotos) melden sich mit der festen Kennung `mandari-ingestor (+https://mandari.de/ingestor/; support@mandari.de)`; ihren Abstand je Server stellt `RIS_REQUEST_INTERVAL` ein.
+Unter Docker Compose genügt für alle Variablen dieser Tabelle ein Eintrag in der `.env`. Im Helm-Chart heißen die ersten drei `ingestor.syncInterval`, `ingestor.fullSyncHour` und `ingestor.concurrent`, die übrigen gehören dort in `ingestor.extraEnv`. Abgeglichen wird nur im Ingestor: Die Sync-Aktionen im Admin gehen an den laufenden Ingestor, ohne ihn meldet der Admin einen Fehler. `INGESTOR_USER_AGENT`, `INGESTOR_REQUEST_INTERVAL` und `INGESTOR_HOST_MAX_CONCURRENT` gehören deshalb nur in die Umgebung des Ingestors. Die Abrufe der Anwendung selbst (Dokument-Cache, Vorschau, Löschabgleich, Personenfotos) melden sich mit der festen Kennung `mandari-ingestor (+https://mandari.de/ingestor/; support@mandari.de)`; ihren Abstand je Server stellt `RIS_REQUEST_INTERVAL` ein.
 
 Weitere Feineinstellungen des Ingestors, etwa Parallelität, Wiederholungen und Schutzschalter, stehen mit ihren Standardwerten in `ingestor/src/config.py` im Repository. Ihre Namen sind die Feldnamen in Großbuchstaben.
 
