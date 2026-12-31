@@ -15,6 +15,7 @@ Größere Änderungen an Struktur und Inhalt, neueste zuerst. Einzelne Korrektur
 
 ## Dezember 2026
 
+- Korrigiert (31.12.2026): [Regelmäßige Aufgaben](betrieb/cron.md) nennt wieder jeden Zeitplan des Workers, 36 kamen dazu, darunter die von Version 0.16; ein Skript gleicht die Seite mit dem Code ab. Personenfotos ruft mandari seit Version 0.13.4 nicht mehr nach Plan ab und zeigt sie nicht mehr; [Ratsfragen](insight/ratsfragen.md) und [Ingestor und Opt-out](datenschutz/ingestor.md) sind entsprechend berichtigt.
 - Ergänzt (31.12.2026): [Was ist neu in Work](work/was-ist-neu.md#v0-15) nennt die Neuerungen der Versionen 0.14.3 bis 0.15.8, 38 Einträge fehlten. Ein Skript im Repository der Dokumentation gleicht die Seite mit den Neuigkeiten in der Anwendung ab.
 - Korrigiert (31.12.2026): Die [Konfiguration](betrieb/konfiguration.md) nennt wieder jede Umgebungsvariable der Anwendung, 102 kamen dazu, darunter die [Suche nach Bedeutung](betrieb/konfiguration.md#vektorsuche), die Suche in Work, der PDF-Dienst und die Neuerungen von Version 0.16. Seit Version 0.13 lesen Anwendung und Worker die ganze `.env`; eine `docker-compose.override.yml` ist dafür nicht mehr nötig. [Self-Hosting](betrieb/index.md) ist entsprechend angepasst.
 - Neu (30.12.2026): [Format des Gesamtexports](exportformat.md) beschreibt das Paket, mit dem Organisationen in Work und Verwaltungen in Session ab Version 0.16 ihren ganzen Datenbestand mitnehmen ([mandari#1795](https://github.com/mandariOSS/mandari/issues/1795)).

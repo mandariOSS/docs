@@ -21,10 +21,6 @@ Unbeantwortete Fragen werden nach 14 Tagen und danach alle 14 Tage per E-Mail in
 
 Gefragt werden können Personen mit aktiver Mitgliedschaft in einem Hauptorgan (Rat, Stadtrat, Kreistag, Regionalrat und vergleichbare Gremien) oder in einer Fraktion. Verwaltungs- und Protokollrollen sind ausgenommen. Die Erkennung funktioniert unabhängig von den Rollenbezeichnungen des jeweiligen Ratsinformationssystems.
 
-## Personenfotos
-
-Fotos von Mandatsträgerinnen und Mandatsträgern werden aus dem Ratsinformationssystem geladen und lokal zwischengespeichert (maximal 400 Pixel, JPEG). So gibt es keine kaputten Bilder bei Umzügen oder Bot-Schutz des Quellsystems, und wer kein Foto hat, bekommt einen klaren Initialen-Platzhalter.
-
 ## Für Betreiber
 
 | Variable | Bedeutung |
@@ -34,6 +30,4 @@ Fotos von Mandatsträgerinnen und Mandatsträgern werden aus dem Ratsinformation
 
 Die Moderation findet im Admin unter *Insight → Öffentliche Fragen* statt.
 
-**Personenfotos je Kommune** konfigurierst du im Admin unter *Kommunen → Personenfotos*: ein URL-Muster mit `{id}` und ein regulärer Ausdruck mit einer Gruppe, der die Kennung aus der OParl-ID der Person extrahiert. Für bekannte Systeme greifen Voreinstellungen automatisch. Manuell hochgeladene Fotos werden nie überschrieben.
-
-Die zugehörigen regelmäßigen Aufgaben (Erinnerungen, Foto-Aktualisierung) stehen unter [Regelmäßige Aufgaben](../betrieb/cron.md).
+Die Erinnerungen an offene Fragen verschickt ein Zeitplan, siehe [Regelmäßige Aufgaben](../betrieb/cron.md).
