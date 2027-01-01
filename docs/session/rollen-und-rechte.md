@@ -33,6 +33,7 @@ Eine zugewiesene Rolle lässt sich nicht löschen; ändern Sie zuerst die Zuweis
 | Tagesordnung pflegen | Sitzungen sehen, Tagesordnung bearbeiten | Sitzung ändern, laden |
 | Anträge verteilen | Anträge sehen, zuweisen | beantworten, Eingang bearbeiten |
 | Sitzungsgeld prüfen, nicht anordnen | Sitzungsgeld erfassen, prüfen | anordnen, exportieren, Sätze ändern |
+| Sätze pflegen | Sätze und Zahlungsempfänger verwalten | Positionen mit Namen und Beträgen sehen |
 | Konten pflegen, ohne Rechte zu vergeben | Konten und Einladungen verwalten | Rollen zuweisen, auch nicht mit der Einladung |
 | Schnittstellen betreuen | Schnittstellen und API-Schlüssel verwalten | übrige Einstellungen ändern |
 

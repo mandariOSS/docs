@@ -54,7 +54,7 @@ Kilometer, ausgefallene Arbeitszeit und Belege reicht die Person unter „Meine 
 
 Solange niemand entschieden hat, zieht die Person die Angabe selbst zurück. Sie wird dann mit dem Beleg gelöscht.
 
-Die Verwaltung bearbeitet die Angaben unter Sitzungsgelder › **Eingereichte Angaben** (Recht „Sitzungsgeld verwalten“). Zu jeder stehen dort der Betrag nach der Regel und, was auffällt, etwa mehr Stunden, als die Anwesenheit ergibt.
+Die Verwaltung bearbeitet die Angaben unter Sitzungsgelder › **Eingereichte Angaben** (Recht „Sitzungsgeld und Pauschalen erfassen“). Zu jeder stehen dort der Betrag nach der Regel und, was auffällt, etwa mehr Stunden, als die Anwesenheit ergibt.
 
 - **Übernehmen** legt den ausstehenden Posten an oder ändert den offenen Posten derselben Sitzung. Menge, Betrag und beim Verdienstausfall die Art lassen sich vorher ändern. Genehmigen muss eine andere Person (Vier-Augen-Prinzip).
 - **Mehrere Belege** derselben Art zu einer Sitzung ergeben einen Posten: Ein weiterer Beleg kommt zum Betrag dazu, höchstens bis zum Höchstbetrag der Regel. Ist der Posten schon genehmigt, reicht die Person den Beleg unter „Anderer Tag“ mit demselben Datum ein.
