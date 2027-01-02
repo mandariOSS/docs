@@ -63,10 +63,10 @@ So arbeiten die Zeitpläne:
 | `insight_core.schedules.texte_pruefen` | täglich 02:20 | fehlerhaft erkannte Texte finden und neu erkennen lassen; nur mit `TEXT_EXTRACTION_RUNNER=worker` und `TEXT_NEUERKENNUNG_OFFEN` über 0 |
 | `insight_core.schedules.sitemap_aufteilen` | alle 30 Minuten | Sitemaps vorberechnen |
 | `insight_core.schedules.oeffentliche_zahlen_fortschreiben` | alle 10 Minuten | Zahlen für `/api/stats/` vorberechnen |
-| `insight_core.schedules.themen_zuordnen` | stündlich | Vorgänge den Themenseiten im Bürgerportal zuordnen. Ab Version 0.16. |
+| `insight_core.schedules.themen_zuordnen` | stündlich | Vorgänge den [Themenseiten](../insight/themen-und-stadtteile.md) im Bürgerportal zuordnen. Ab Version 0.16. |
 | `insight_core.schedules.stadtteile_zuordnen` | stündlich | Vorgänge den Seiten je Stadtteil zuordnen. Ab Version 0.16. |
-| `insight_core.schedules.fragestunden_zaehlen` | alle 6 Stunden | Gremien mit üblicher Einwohnerfragestunde zählen, für die Seite „Mitreden“. Ab Version 0.16. |
-| `insight_core.schedules.anfragen_zaehlen` | alle 6 Stunden | Zahlen für „Anfragen in Zahlen“ ableiten. Ab Version 0.16. |
+| `insight_core.schedules.fragestunden_zaehlen` | alle 6 Stunden | Gremien mit üblicher Einwohnerfragestunde zählen, für die Seite [„Mitreden“](../insight/mitreden.md). Ab Version 0.16. |
+| `insight_core.schedules.anfragen_zaehlen` | alle 6 Stunden | Zahlen für [„Anfragen in Zahlen“](../insight/antraege-und-anfragen.md#zahlen) ableiten. Ab Version 0.16. |
 | `insight_core.schedules.vorgang_abos_versenden` | täglich 07:15 | E-Mail bei Neuem zu einem Vorgang; nur mit `INSIGHT_VORGANG_MAILS_ENABLED=true`. Ab Version 0.16. |
 | `insight_core.schedules.snapshots_pflegen` | stündlich | abgelaufene Snapshot-Dateien der [OParl-Aggregations-API](../insight/oparl-api.md) löschen, offene Anforderungen einreihen. Ab Version 0.16. |
 | `insight_core.schedules.portal_domains_pruefen` | alle 5 Minuten | eigene Domains von Kommunenportalen auf DNS, Zertifikat und Erreichbarkeit prüfen. Ab Version 0.16. |
@@ -81,7 +81,7 @@ So arbeiten die Zeitpläne:
 | `apps.work.schedules.fraktionssitzungen_erzeugen` | alle 60 Minuten (`FACTION_SCHEDULE_INTERVAL_MINUTES`) | Fraktionssitzungen aus Sitzungsreihen anlegen |
 | `apps.work.schedules.ris_verknuepfungen_abgleichen` | alle 15 Minuten (`WORK_RIS_RELINK_INTERVAL_MINUTES`) | Work-Daten nach einer Neuveröffentlichung im RIS umhängen; tut nichts, solange `WORK_RIS_RELINK=aus` |
 | `apps.work.schedules.fraktionsprotokolle_versenden` | alle 15 Minuten | automatischer Protokollversand, wenn die Organisation ihn eingeschaltet hat |
-| `apps.work.schedules.benachrichtigungen_buendeln` | jede Minute | fällige Benachrichtigungen je Person zu einer E-Mail zusammenfassen. Ab Version 0.16. |
+| `apps.work.schedules.benachrichtigungen_buendeln` | jede Minute | fällige [Benachrichtigungen](../work/benachrichtigungen.md) je Person zu einer E-Mail zusammenfassen. Ab Version 0.16. |
 | `apps.work.schedules.push_geraete_aufraeumen` | täglich | Geräte für Push-Mitteilungen löschen, deren Anmeldung beendet ist. Ab Version 0.16. |
 | `apps.work.schedules.terminumfragen_erinnern` | stündlich | vor der Antwortfrist einer Terminumfrage erinnern |
 | `apps.work.schedules.papierkorb_leeren` | stündlich | Dokumente nach der Frist des Papierkorbs endgültig löschen |

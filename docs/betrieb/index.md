@@ -35,6 +35,7 @@ mandari ist Open Source und vollständig selbst betreibbar: volle Datenhoheit au
 | `ingestor` | Abgleich der OParl- und Scraper-Quellen; erkennt im Standard auch den Text der Dokumente (`TEXT_EXTRACTION_RUNNER=ingestor`) |
 | `postgres` | Datenbank (PostgreSQL 16) |
 | `pgbouncer` | optional (Profil `pgbouncer`): Verbindungs-Pooler im Transaktionsmodus nur für die Anwendung, ohne Port nach außen; Einschalten unter [Konfiguration](konfiguration.md#datenbank-cache-suche) |
+| `gotenberg` | optional (Profil `pdf`): PDF aus Dokumenten, Word-Vorlagen und Office-Anlagen, siehe [PDF-Dienst](#pdf-dienst) |
 | `elasticsearch` | Volltextsuche (Elasticsearch 8) |
 | `redis` | Cache, Sitzungen, Sperren und Echtzeitfunktionen (Redis 7) |
 
@@ -108,6 +109,25 @@ Mehrere Installationen auf einem Server brauchen unterschiedliche Projektnamen, 
 5. **Sicherung einrichten:** Passphrase für die Konfiguration in der Sicherung anlegen und `./backup.sh --verify` ausführen, siehe [Updates und Backups](updates-backups.md#sicherung-mit-backupsh).
 6. **Betriebsmonitor** unter `/admin/monitoring/` prüfen, siehe [Betriebsmonitor](monitoring.md). Die [regelmäßigen Aufgaben](cron.md) laufen von selbst im Worker.
 7. Optional eine **Demo-Umgebung** anlegen, um alle drei Portale mit Beispieldaten zu sehen, siehe [Demo-Umgebung](demo-umgebung.md).
+
+## PDF-Dienst (optional) { #pdf-dienst }
+
+Mit dem Compose-Profil `pdf` startet Gotenberg mit Chromium und LibreOffice. In der `.env`:
+
+```bash
+COMPOSE_PROFILES=pdf
+GOTENBERG_URL=http://gotenberg:3000
+```
+
+Damit entstehen:
+
+- PDFs der Work-Dokumente aus demselben Satz wie die Seitenansicht des Editors,
+- ab Version 0.16 Einladungen, Niederschriften und Beschlussauszüge als PDF aus der [Word-Vorlage der Verwaltung](../session/hausvorlagen.md),
+- ab Version 0.16 die Ansicht der [Office-Anlagen](../session/office-anlagen.md) im Browser und ihre Seiten in der Sitzungsmappe.
+
+Ohne den Dienst nimmt mandari sein eigenes PDF-Layout. Office-Anlagen lassen sich dann nur herunterladen, und die Sitzungsmappe verweist auf das ZIP-Paket. Läuft schon ein anderes Profil, etwa `pgbouncer`, stehen beide mit Komma in `COMPOSE_PROFILES`.
+
+Der Dienst lädt nichts von außen und bewahrt keine Dateien auf. Chromium und LibreOffice brauchen zusammen rund 250 MB Arbeitsspeicher, die Grenze setzt `GOTENBERG_MEM_LIMIT` (Standard 1 GB). In Kubernetes schaltet `gotenberg.enabled` ihn ein. Läuft die Anwendung auf mehreren Servern, beschreibt [DEPLOYMENT.md](https://github.com/mandariOSS/mandari/blob/main/DEPLOYMENT.md) den Weg über das private Netz.
 
 ## Provisioning-API
 

@@ -23,7 +23,7 @@ Die Container-Images liegen in der GitHub Container Registry. Ein einziges `IMAG
 | `main-<commit>` | unveränderlicher Stand eines Commits auf `main`; dasselbe Image trägt auch das ältere Tag `<commit>` ohne Präfix |
 | `dev`, `dev-<commit>` | Entwicklungsstand, instabil und nicht für den Produktivbetrieb |
 
-Für den Betrieb empfehlen wir eine Release-Version, damit jedes Update eine bewusste Entscheidung ist, und zwar die jüngste: Unterstützt wird nur die jüngste Version, Pflegeversionen gibt es nicht. Neue Versionen erscheinen alle zwei Wochen und lassen sich ohne Handarbeit einspielen. Versionierung, Release-Rhythmus und Supportzeiträume regelt die [Release- und Support-Politik](../entwicklung/release-politik.md).
+Für den Betrieb empfehlen wir eine Release-Version, damit jedes Update eine bewusste Entscheidung ist, und zwar die jüngste: Unterstützt wird nur die jüngste Version, Pflegeversionen gibt es nicht. Neue Versionen erscheinen etwa alle zwei Wochen und lassen sich ohne Handarbeit einspielen. Versionierung, Release-Rhythmus und Supportzeiträume regelt die [Release- und Support-Politik](../entwicklung/release-politik.md).
 
 ## Aktualisieren mit update.sh
 

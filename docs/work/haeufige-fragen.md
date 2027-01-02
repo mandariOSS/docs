@@ -53,6 +53,14 @@ Unter *Profil → Kalender abonnieren* erzeugen Sie eine persönliche Adresse (i
 
 Über die öffentliche Fraktions-API. Die Anleitung steht unter [Termine auf der eigenen Webseite](termine-einbinden.md).
 
+### Ich bekomme zu viele E-Mails. { #zu-viele-mails }
+
+Unter *Profil → Benachrichtigungen* stellen Sie auf eine Zusammenfassung am Tag oder in der Woche um, legen eine Ruhezeit fest oder wählen einzelne Arten ab. Am schnellsten geht es über den Link zum Abbestellen in der E-Mail selbst. Mehr unter [Benachrichtigungen einstellen](benachrichtigungen.md).
+
+### Woher kommen die Vorschläge in unserer Fraktionssitzung? { #vorschlaege }
+
+Work schlägt Vorlagen vor, die Ihre Gremien demnächst beraten. Sie nehmen sie auf oder lehnen sie ab. Abschalten lässt sich das unter *Einstellungen → Fraktionssitzungen*. Siehe [Vorlagen in der Fraktionssitzung](fraktionssitzungen.md).
+
 ### Wo sehe ich, was sich in Work geändert hat? { #neuigkeiten }
 
 Unter [Was ist neu in Work](was-ist-neu.md), neueste Änderungen zuerst.
@@ -66,6 +74,10 @@ Ja. Work passt sich an Smartphone und Tablet an und lässt sich wie eine App auf
 ### Welche Browser werden unterstützt? { #browser }
 
 Work ist für aktuelle Versionen von Firefox, Chrome, Edge und Safari gebaut. In veralteten Browsern können einzelne Funktionen fehlen, etwa die Anmeldung mit Sicherheitsschlüssel. Halten Sie Ihren Browser schon aus Sicherheitsgründen aktuell.
+
+### Wie bekomme ich Mitteilungen auf mein Handy? { #push }
+
+Das geht, wenn Ihre Installation Push-Mitteilungen anbietet. Schalten Sie sie dann auf dem Handy unter *Profil → Benachrichtigungen* ein, auf iPhone und iPad vorher Work zum Home-Bildschirm hinzufügen. Schritt für Schritt: [Push-Mitteilungen](benachrichtigungen.md#push).
 
 ## Support
 

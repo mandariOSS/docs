@@ -7,6 +7,12 @@ description: Was sich an der mandari-Dokumentation wann geändert hat.
 
 Größere Änderungen an Struktur und Inhalt, neueste zuerst. Einzelne Korrekturen finden Sie in der [Commit-Historie](https://github.com/mandariOSS/docs/commits/main).
 
+## Januar 2027
+
+- Neu (06.01.2027): Acht Seiten zu [Session](session/index.md) für Version 0.16: [Rollen und Rechte](session/rollen-und-rechte.md), [Anträge und Anfragen bearbeiten](session/geschaeftsgang.md), [Mandatskonten](session/mandatskonten.md), [Mandatsrechte](session/mandatsrechte.md), [Vertrauliche Unterlagen](session/vertraulich.md), [Eigene Word-Vorlagen](session/hausvorlagen.md), [Office-Anlagen](session/office-anlagen.md) und [Sitzungsdienst auf Smartphone und Tablet](session/geraete.md). [Self-Hosting](betrieb/index.md#pdf-dienst) beschreibt den optionalen PDF-Dienst.
+- Neu (06.01.2027): [Was ist neu in Work](work/was-ist-neu.md#v0-16) mit den Neuerungen von Version 0.16, dazu zwei neue Seiten zu [Work](work/index.md): [Benachrichtigungen einstellen](work/benachrichtigungen.md) und [Vorlagen in der Fraktionssitzung](work/fraktionssitzungen.md). [Sitzungen vorbereiten](work/sitzungen-vorbereiten.md#beratungsverlauf) beschreibt den Beratungsverlauf, [Konto und Sicherheit](work/konto-und-sicherheit.md#sicherheitsschluessel) die Anmeldung mit Passkey, die Bestätigung vor heiklen Schritten und die E-Mail bei neuem Gerät, [Anträge digital einreichen](work/antraege-einreichen.md#bearbeitung) den Stand bei der Verwaltung, [Datenschutz und Sicherheit](datenschutz/index.md#push) die Pushdienste.
+- Neu (06.01.2027): Drei Seiten zum [Bürgerportal](insight/index.md): [Themen und Stadtteile](insight/themen-und-stadtteile.md), [Anträge und Anfragen](insight/antraege-und-anfragen.md) und [Mitreden](insight/mitreden.md).
+
 ## Dezember 2026
 
 - Korrigiert (31.12.2026): [Regelmäßige Aufgaben](betrieb/cron.md) nennt wieder jeden Zeitplan des Workers, 36 kamen dazu, darunter die von Version 0.16; ein Skript gleicht die Seite mit dem Code ab. Personenfotos ruft mandari seit Version 0.13.4 nicht mehr nach Plan ab und zeigt sie nicht mehr; [Ratsfragen](insight/ratsfragen.md) und [Ingestor und Opt-out](datenschutz/ingestor.md) sind entsprechend berichtigt.

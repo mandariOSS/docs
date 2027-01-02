@@ -452,7 +452,7 @@ Die Alarme gehen an `INSIGHT_ALERT_EMAILS`.
 | `LOGIN_ATTEMPT_RETENTION_DAYS` | `30` | Aufbewahrung der Anmeldeversuche, mit denen die Anmeldung gedrosselt wird, in Tagen; `0` = keine Löschung. Es löscht der tägliche Zeitplan `befehl:purge_login_attempts`. |
 | `FACTION_SCHEDULE_INTERVAL_MINUTES`, `FACTION_SCHEDULE_HORIZON_DAYS` | `60`, `90` | Work: Fraktionssitzungen aus Sitzungsreihen; Abstand des Laufs in Minuten und Zeitraum in Tagen, für den Sitzungen im Voraus entstehen |
 | `AUDIT_ARCHIVE_ORPHAN_DAYS` | `90` | Schonfrist in Tagen für Archivpakete gelöschter Session-Mandanten |
-| `WEB_PUSH` | `true` | Push-Mitteilungen auf Geräten der Person anbieten. Sie gehen Ende-zu-Ende verschlüsselt über die Pushdienste der Browserhersteller. Ab Version 0.16. |
+| `WEB_PUSH` | `false` | Push-Mitteilungen auf Geräten der Person anbieten, ab Werk aus. Sie gehen Ende-zu-Ende verschlüsselt über die Pushdienste der Browserhersteller; Ihre [Datenschutzerklärung](../datenschutz/index.md#push) muss diese vor dem Einschalten nennen. `false` blendet Push aus und verschickt nichts mehr. Ab Version 0.16. |
 | `WEB_PUSH_DIENSTE` | leer | weitere erlaubte Pushdienste (Hosts, kommagetrennt). Ab Version 0.16. |
 | `WORK_SUPPORT_HELPDESK` | `aus` | `aktiv`: Das Ticketsystem des Betreibers holt Support-Tickets aus Work über die Provisioning-API v2 ab. `aus`: Tickets bleiben in mandari. |
 | `WORK_ANFRAGEN_ADRESSE` | leer | Postfach, an das Mitglieder Bürger- und Presseanfragen weiterleiten; je Organisation gilt `<Name>+<Kennung>@<Domain>`. Work holt die Nachrichten alle fünf Minuten ab und löscht sie danach dort. |

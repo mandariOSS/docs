@@ -1,6 +1,6 @@
 ---
 title: Sitzungen vorbereiten
-description: Rats- und Ausschusssitzungen in mandari Work gemeinsam vorbereiten, mit Position je Tagesordnungspunkt, privaten Notizen, Redebeiträgen, Diskussion und Dokumenten.
+description: Rats- und Ausschusssitzungen in mandari Work gemeinsam vorbereiten, mit Position je Tagesordnungspunkt, privaten Notizen, Redebeiträgen, Diskussion, Dokumenten und dem Beratungsverlauf der Vorlage.
 ---
 
 # Sitzungen vorbereiten
@@ -34,7 +34,9 @@ Die gemeinsame Haltung Ihrer Organisation zum Tagesordnungspunkt:
 | Mit Änderungsantrag | Zustimmung nur mit eigenem Änderungsantrag |
 | Kenntnisnahme | reine Information, keine Abstimmung |
 
-Eine kurze Begründung erklärt die Position für alle Mitglieder. Ist die Position abgestimmt, markieren Sie sie als endgültig. Nach der Sitzung halten Sie das Ergebnis der Beratung fest, etwa „Wie unsere Position“, „Angenommen“ oder „Vertagt“.
+Eine kurze Begründung erklärt die Position für alle Mitglieder. Ist die Position abgestimmt, markieren Sie sie als endgültig. Nach der Sitzung halten Sie das Ergebnis der Beratung fest, etwa „Wie unsere Position“, „Angenommen“ oder „Vertagt“. Veröffentlicht die Kommune das Ergebnis, trägt Work es ab Version 0.16 selbst ein; Ihre eigenen Einträge bleiben. Hat das Gremium anders entschieden als Ihre Fraktion, steht ein Hinweis darüber.
+
+Hat ein anderes Gremium die Vorlage schon beraten, schlägt Work die Position von dort vor. **Übernehmen** trägt sie ein, **Verwerfen** blendet den Vorschlag aus.
 
 ### Private Notizen { #private-notizen }
 
@@ -44,6 +46,8 @@ Nur für Sie sichtbar: Argumente, offene Fragen, Erinnerungen. Niemand sonst in 
 
 Bereiten Sie hier vor, was Sie in der Sitzung sagen möchten. Der Beitrag ist zunächst privat. Sie können ihn mit der Organisation teilen, damit andere ihn gegenlesen können.
 
+Unter **Es redet** halten Sie fest, wer in der Sitzung spricht. Diese Person bekommt ab Version 0.16 die Aufgabe „Rede vorbereiten“, fällig am Tag vor der Sitzung.
+
 ### Diskussion { #diskussion }
 
 Der Austausch der Organisation zum Tagesordnungspunkt. Gehört eine Vorlage dazu, hängen die Kommentare an der Vorlage selbst. Sie begleiten die Vorlage dann durch alle Gremien, in denen sie beraten wird: Was im Ausschuss diskutiert wurde, steht bei der Ratssitzung wieder bereit.
@@ -51,6 +55,19 @@ Der Austausch der Organisation zum Tagesordnungspunkt. Gehört eine Vorlage dazu
 ### Dokumente { #dokumente }
 
 Ergänzende Unterlagen zum Tagesordnungspunkt: Links, hochgeladene Dateien oder Verweise auf Dokumente aus dem Ratsinformationssystem.
+
+## Der Beratungsverlauf einer Vorlage { #beratungsverlauf }
+
+Der Reiter **Beratungsverlauf** zeigt den ganzen Weg der Vorlage, in zeitlicher Reihenfolge:
+
+- wer sie eingebracht hat, auch Ihr eigenes Dokument, wenn sie daraus entstand
+- jede Beratung mit Gremium, Tagesordnungspunkt und Ergebnis, dazu Ihre Position und wer geredet hat
+- neue Fassungen, damit Sie sehen, dass sich eine frühere Position auf den alten Text bezieht
+- die Fraktionssitzungen mit Beschluss und Notizen, soweit Sie sie sehen dürfen
+- Berichte der Verwaltung und verbundene Vorlagen
+- was als Nächstes ansteht
+
+Ein Punkt am Reiter meldet, was seit Ihrem letzten Besuch dazugekommen ist. Denselben Verlauf finden Sie in der Ratsinformation auf der Seite des Vorgangs und in der Fraktionssitzung am Tagesordnungspunkt. Wie eine Vorlage in die Fraktionssitzung kommt und der Beschluss zurück, beschreibt [Vorlagen in der Fraktionssitzung](fraktionssitzungen.md).
 
 ## Warum sehe ich eine Sitzung nicht? { #sitzung-fehlt }
 
@@ -64,5 +81,5 @@ Fehlt eine veröffentlichte Sitzung dauerhaft, schreiben Sie ein Ticket im Berei
 ## Tipps { #tipps }
 
 - Beginnen Sie früh: Tagesordnungen und Vorlagen stehen meist eine Woche vor der Sitzung im Ratsinformationssystem.
-- Legen Sie Positionen gemeinsam fest, zum Beispiel in einer [Fraktionssitzung](index.md), und markieren Sie sie dann als endgültig.
+- Legen Sie Positionen gemeinsam fest, zum Beispiel in einer [Fraktionssitzung](fraktionssitzungen.md), und markieren Sie sie dann als endgültig.
 - Wer eine Vorlage verfolgen möchte, findet ihre Beratungsfolge und späteren [Beschlüsse](beschluesse.md) unter *Ratsinformation*.

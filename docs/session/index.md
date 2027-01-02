@@ -19,6 +19,9 @@ Jede Kommune ist ein eigener **Mandant** mit eigenen Nutzerinnen und Nutzern, Ro
 | **Anträge** | Eingang von Fraktionsanträgen, auch [digital aus mandari Work](../work/antraege-einreichen.md), Prüfung, Umwandlung in Vorlagen |
 | **Abstimmungen** | Ergebnisse je Tagesordnungspunkt: offen, geheim, summiert oder namentlich |
 | **Protokolle** | Öffentlicher und nicht-öffentlicher Teil getrennt, Genehmigungsworkflow |
+| **Geschäftsgang** | Federführung, Stellungnahmen der Ämter, Antwortfristen und Rückmeldung an die Fraktion, siehe [Anträge und Anfragen bearbeiten](geschaeftsgang.md) |
+| **Mandatstragende** | Eigene Konten mit Leserechten aus der Besetzung und der eigenen Entschädigung, siehe [Mandatskonten](mandatskonten.md) und [Mandatsrechte](mandatsrechte.md) |
+| **Eigenes Layout** | Einladung, Niederschrift und Beschlussauszug aus der Word-Vorlage der Verwaltung, siehe [Eigene Word-Vorlagen](hausvorlagen.md) |
 | **Beschlusskontrolle** | Beschlussregister mit Zuständigkeit, Frist und Umsetzungsstand, siehe [Beschlusskontrolle](beschlusskontrolle.md) |
 | **Sitzungsgelder** | Abrechnung mit Vier-Augen-Genehmigung, SEPA-Export, Bankdaten zugriffsbeschränkt |
 | **Fristen-Erinnerungen** | Automatische E-Mails bei ablaufenden Fristen, siehe [Fristen-Erinnerungen](fristen-erinnerungen.md) |
@@ -30,11 +33,11 @@ Jede Kommune ist ein eigener **Mandant** mit eigenen Nutzerinnen und Nutzern, Ro
 
 ## Öffentlich und nicht-öffentlich
 
-Session trennt konsequent zwischen öffentlichen und nicht-öffentlichen Inhalten. Jede Sitzung, jeder Tagesordnungspunkt, jede Vorlage und jede Anlage hat eine eigene Kennzeichnung. Alles, was das System nach außen gibt, ob über die OParl-Schnittstelle, ins Bürgerportal oder an Fraktionen in Work, filtert serverseitig auf öffentliche Inhalte. Wird ein Objekt nachträglich auf nicht-öffentlich gesetzt, verschwindet es auch aus allen bereits gespiegelten Ansichten (siehe Tombstones in der [OParl-API](oparl-api.md#geloschte-und-entoffentlichte-objekte-tombstones)).
+Session trennt konsequent zwischen öffentlichen und nicht-öffentlichen Inhalten. Jede Sitzung, jeder Tagesordnungspunkt, jede Vorlage und jede Anlage hat eine eigene Kennzeichnung. Ab Version 0.16 gibt es dazu die Stufe [vertraulich](vertraulich.md) für einen benannten Kreis. Alles, was das System nach außen gibt, ob über die OParl-Schnittstelle, ins Bürgerportal oder an Fraktionen in Work, filtert serverseitig auf öffentliche Inhalte. Wird ein Objekt nachträglich auf nicht-öffentlich gesetzt, verschwindet es auch aus allen bereits gespiegelten Ansichten (siehe Tombstones in der [OParl-API](oparl-api.md#geloschte-und-entoffentlichte-objekte-tombstones)).
 
 ## Rollen und Berechtigungen
 
-Jeder Mandant hat eigene Rollen mit abgestuften Rechten, etwa für Sitzungsverwaltung, Vorlagen, nicht-öffentliche Inhalte, Nutzerverwaltung, Einstellungen und Sitzungsgelder. Bankdaten sind zusätzlich auf die Sitzungsgeld-Berechtigung beschränkt. Konten entstehen per Einladung oder, wenn die Kommune ihren [Anmeldedienst (Single Sign-on)](anmeldedienst.md) eingerichtet hat, beim ersten Login über das Konto der Verwaltung; die Rollen kommen dann aus den Gruppen des Identitätsdienstes.
+Jeder Mandant hat eigene [Rollen mit abgestuften Rechten](rollen-und-rechte.md), etwa für Sitzungsverwaltung, Vorlagen, nicht-öffentliche Inhalte, Nutzerverwaltung, Einstellungen und Sitzungsgelder. Bankdaten sind zusätzlich auf die Sitzungsgeld-Berechtigung beschränkt. Konten entstehen per Einladung oder, wenn die Kommune ihren [Anmeldedienst (Single Sign-on)](anmeldedienst.md) eingerichtet hat, beim ersten Login über das Konto der Verwaltung; die Rollen kommen dann aus den Gruppen des Identitätsdienstes.
 
 ## Anleitungen
 
@@ -44,6 +47,14 @@ Jeder Mandant hat eigene Rollen mit abgestuften Rechten, etwa für Sitzungsverwa
 - [Fristen-Erinnerungen](fristen-erinnerungen.md): Typen, Vorlaufzeiten, Betrieb
 - [Einreichungs-Zugänge für Fraktionen](einreichungs-zugaenge.md): Tokens für die digitale Antragseinreichung
 - [Anmeldedienst (Single Sign-on)](anmeldedienst.md): Anmeldung mit dem Konto der Verwaltung über OpenID Connect oder SAML 2.0
+- [Anträge und Anfragen bearbeiten](geschaeftsgang.md): vom Eingang bis zur Antwort, mit Ämtern, Fristen und Kennzahlen
+- [Rollen und Rechte](rollen-und-rechte.md): Rollen aus einzelnen Rechten, begrenzt auf Amt, Gremium oder Körperschaft
+- [Mandatskonten](mandatskonten.md): Mandatstragende einladen, verknüpfen, „Meine Entschädigung“
+- [Mandatsrechte](mandatsrechte.md): wer kraft Mandats Nichtöffentliches liest, Vertretungsfall, Einsicht ohne Mandat
+- [Vertrauliche Unterlagen](vertraulich.md): Stufe für einen benannten Kreis
+- [Eigene Word-Vorlagen](hausvorlagen.md): Einladung, Niederschrift und Beschlussauszug im eigenen Layout, Unterschriftenliste
+- [Office-Anlagen](office-anlagen.md): Word, Excel und PowerPoint ansehen, drucken, durchsuchen
+- [Sitzungsdienst auf Smartphone und Tablet](geraete.md): Bildschirmgrößen und Bedienung mit dem Finger
 
 ## Für Datenschutzbeauftragte
 
