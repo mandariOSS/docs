@@ -8,7 +8,7 @@ description: Wie mandari versioniert wird, wie oft Releases erscheinen, welche V
 Kommunen planen Fachverfahren über Jahre. Diese Seite legt fest, wie mandari versioniert wird, wie oft Releases erscheinen, welche Versionen wie lange Korrekturen erhalten, in welcher Frist Sicherheitslücken geschlossen werden und wie lange Schnittstellen stabil bleiben. Sie ist die verbindliche Grundlage für Betreiber, Selbstbetreiber und Vergabestellen.
 
 !!! info "Stand"
-    Fassung vom 26.11.2026: keine Pflegeversionen und kein LTS, unterstützt wird nur die jüngste MINOR; eine MAJOR-Version kündigen wir mindestens drei Monate vorher an. Die vorige Fassung vom 11.11.2026 galt ab Version 0.13.0 (Release alle zwei Wochen). Die erste Fassung wurde am 17.09.2026 beschlossen und galt ab 0.10.0. Änderungen vermerken wir unten mit Datum. Die Fassung im Repository steht in `docs/RELEASE_POLITIK.md`.
+    Fassung vom 02.01.2027: Eine MINOR erscheint, sobald ihr Meilenstein fertig ist, etwa alle zwei Wochen statt an festen Terminen. Fassung vom 26.11.2026: keine Pflegeversionen und kein LTS, unterstützt wird nur die jüngste MINOR; eine MAJOR-Version kündigen wir mindestens drei Monate vorher an. Die Fassung vom 11.11.2026 galt ab Version 0.13.0 (Release alle zwei Wochen). Die erste Fassung wurde am 17.09.2026 beschlossen und galt ab 0.10.0. Änderungen vermerken wir unten mit Datum. Die Fassung im Repository steht in `docs/RELEASE_POLITIK.md`.
 
 ## Versionierung
 
@@ -28,13 +28,15 @@ Die Container-Images tragen die Version als Tag, zum Beispiel `v0.16.0`. Dazu gi
 
 | Art | Rhythmus | Inhalt |
 |-----|----------|--------|
-| **MINOR** | alle **zwei Wochen**, dienstags | was am Donnerstag davor fertig war und seitdem in unserem Betrieb läuft |
+| **MINOR** | sobald der Meilenstein fertig ist, **etwa alle zwei Wochen** | was fertig ist und mindestens einen Werktag in unserem Betrieb läuft |
 | **PATCH** | bei Bedarf, innerhalb der Fristen unten | nur Korrekturen, keine neuen Funktionen |
 | **MAJOR** | angekündigt mindestens **drei Monate** vorher | mit Migrationsleitfaden |
 
-Jedes Release läuft vorher in dem von uns betriebenen Hosting; ein Release ist damit nie der erste Kontakt mit echtem Betrieb. Muss nach dem Donnerstag ein Fehler behoben werden, der das Release verhindert, erscheint der korrigierte Stand, wenn er bis Dienstag mindestens einen Werktag bei uns läuft; er enthält dann auch, was seitdem fertig wurde. Sonst entfällt das Release, und das nächste erscheint planmäßig. Fällt ein Termin zwischen den 24.12. und den 01.01. oder auf einen bundesweiten Feiertag, entfällt das Release. Die Termine stehen an den [Meilensteinen auf GitHub](https://github.com/mandariOSS/mandari/milestones).
+Jedes Release läuft vorher in dem von uns betriebenen Hosting; ein Release ist damit nie der erste Kontakt mit echtem Betrieb. Muss in dieser Zeit ein Fehler behoben werden, der das Release verhindert, erscheint der korrigierte Stand, sobald auch er mindestens einen Werktag bei uns läuft; er enthält dann auch, was seitdem fertig wurde.
 
-Zwei Wochen bringen Korrekturen und neue Funktionen schnell zu allen Installationen, und jedes Release bleibt klein. Jede MINOR lässt sich ohne Handarbeit einspielen, außer bei einer vor 1.0 angekündigten brechenden Änderung (mit Migrationsanleitung) und bei einer MAJOR-Version (mit Migrationsleitfaden). Deshalb pflegen wir nur die jüngste.
+Einen festen Wochentag gibt es nicht. Ist ein Meilenstein früher fertig, erscheint er früher; fehlt noch wenig, erscheint er einige Tage später. Was deutlich länger dauert, kommt mit der nächsten Version. An Wochenenden, bundesweiten Feiertagen und zwischen dem 24.12. und dem 01.01. erscheint keine MINOR. Den angepeilten Tag nennt der [Meilenstein auf GitHub](https://github.com/mandariOSS/mandari/milestones).
+
+Dieser Rhythmus bringt Korrekturen und neue Funktionen schnell zu allen Installationen, und jedes Release bleibt klein. Jede MINOR lässt sich ohne Handarbeit einspielen, außer bei einer vor 1.0 angekündigten brechenden Änderung (mit Migrationsanleitung) und bei einer MAJOR-Version (mit Migrationsleitfaden). Deshalb pflegen wir nur die jüngste.
 
 ## Supportzeitraum
 
@@ -95,7 +97,7 @@ Der [Changelog](https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md) fo
 
 | Punkt | Regel |
 |-------|-------|
-| Rhythmus MINOR | alle zwei Wochen, dienstags |
+| Rhythmus MINOR | sobald der Meilenstein fertig ist, etwa alle zwei Wochen; vorher mindestens ein Werktag in unserem Betrieb |
 | Unterstützt | nur die jüngste MINOR: Sicherheitskorrekturen und kritische Fehler als PATCH oder mit der nächsten MINOR |
 | ältere MINOR | keine Korrekturen mehr; Aktualisierung ohne Handarbeit (Ausnahmen: angekündigte brechende Änderungen, MAJOR) |
 | Pflegeversionen, LTS | keine, auch nicht ab 1.0 |
@@ -111,6 +113,7 @@ Der [Changelog](https://github.com/mandariOSS/mandari/blob/main/CHANGELOG.md) fo
 
 | Datum | Änderung |
 |-------|----------|
+| 02.01.2027 | MINOR erscheint, sobald der Meilenstein fertig ist, etwa alle zwei Wochen, statt fest alle zwei Wochen dienstags |
 | 26.11.2026 | keine Pflegeversionen und kein LTS mehr, unterstützt wird nur die jüngste MINOR; 0.11 und 0.12 erhalten Korrekturen nur noch bis 31.01.2027 statt bis 03.05.2027 bzw. 17.05.2027; niedrige Sicherheitsbefunde mit der nächsten MINOR; MAJOR mindestens drei statt sechs Monate vorher angekündigt |
 | 11.11.2026 | Release alle zwei Wochen statt alle zwei Monate; Pflegeversionen je Quartal statt Pflege jeder vorherigen MINOR; Frist für niedrige Befunde an die Pflegeversion gebunden; Übergang für 0.11 und 0.12 |
 | 17.09.2026 | erste Fassung, gültig ab 0.10.0 |
