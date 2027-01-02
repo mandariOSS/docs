@@ -1,6 +1,6 @@
 ---
 title: Benachrichtigungen einstellen
-description: Worüber mandari Work Sie informiert und auf welchem Weg – in Work, per E-Mail gebündelt oder als Push-Mitteilung auf Handy und Rechner, mit Ruhezeit und Abbestellen ohne Anmeldung.
+description: Worüber mandari Work Sie informiert und auf welchem Weg – in Work, per E-Mail gebündelt oder, wenn der Betreiber es anbietet, als Push-Mitteilung, mit Ruhezeit und Abbestellen ohne Anmeldung.
 ---
 
 # Benachrichtigungen einstellen
