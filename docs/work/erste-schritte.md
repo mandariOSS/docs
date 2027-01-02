@@ -80,7 +80,7 @@ Work passt sich an Smartphone, Tablet und Desktop an. Sie öffnen es im Browser 
 
 Die installierte Web-App speichert keine Inhalte aus Ihrem Arbeitsbereich auf dem Gerät. Ohne Verbindung zeigt sie nur einen Hinweis, dass Sie offline sind.
 
-Mitteilungen auf dem Gerät schalten Sie im Profil ein: [Push-Mitteilungen auf Handy und Rechner](benachrichtigungen.md#push).
+Bietet Ihre Installation Mitteilungen auf dem Gerät an, schalten Sie sie im Profil ein: [Push-Mitteilungen auf Handy und Rechner](benachrichtigungen.md#push).
 
 ## Hilfe bekommen { #hilfe }
 

@@ -51,7 +51,7 @@ Das Kästchen eines Bereichs gilt für alles darin. Ein Klick auf den Bereich ze
 
 ## Push-Mitteilungen auf Handy und Rechner { #push }
 
-Push schalten Sie auf jedem Gerät selbst ein. Bis dahin kommt dort nichts an.
+Push gibt es nur, wenn der Betreiber Ihrer Installation es anbietet. Dann schalten Sie es auf jedem Gerät selbst ein. Bis dahin kommt dort nichts an.
 
 1. Öffnen Sie Work auf dem Gerät, das Mitteilungen bekommen soll.
 2. Gehen Sie zu *Profil → Benachrichtigungen* und wählen Sie unter **Push auf diesem Gerät** die Schaltfläche **Einschalten**.
@@ -91,7 +91,7 @@ Eine Mitteilung nennt nur ihre Art und Ihre Organisation. Titel und Text erschei
 Den Weg gibt der Hersteller Ihres Browsers vor: Google, Mozilla, Apple oder Microsoft. mandari verschlüsselt den Inhalt für genau dieses Gerät. Der Dienst erfährt, dass und wann eine Mitteilung kommt, aber nicht, was darin steht. Mehr unter [Datenschutz](../datenschutz/index.md#push).
 
 !!! note "Push fehlt bei Ihnen?"
-    Der Betreiber einer Installation kann Push-Mitteilungen ausschalten. Dann fehlen der Abschnitt **Push auf diesem Gerät** und die Spalte **Push**. Alles andere auf dieser Seite gilt trotzdem.
+    Push-Mitteilungen sind ab Werk aus, der Betreiber einer Installation schaltet das Angebot ein. Ohne sein Angebot fehlen der Abschnitt **Push auf diesem Gerät** und die Spalte **Push**. Alles andere auf dieser Seite gilt trotzdem.
 
 ## E-Mails abbestellen { #abbestellen }
 

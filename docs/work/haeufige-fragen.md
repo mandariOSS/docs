@@ -77,7 +77,7 @@ Work ist für aktuelle Versionen von Firefox, Chrome, Edge und Safari gebaut. In
 
 ### Wie bekomme ich Mitteilungen auf mein Handy? { #push }
 
-Schalten Sie sie auf dem Handy unter *Profil → Benachrichtigungen* ein, auf iPhone und iPad vorher Work zum Home-Bildschirm hinzufügen. Schritt für Schritt: [Push-Mitteilungen](benachrichtigungen.md#push).
+Das geht, wenn Ihre Installation Push-Mitteilungen anbietet. Schalten Sie sie dann auf dem Handy unter *Profil → Benachrichtigungen* ein, auf iPhone und iPad vorher Work zum Home-Bildschirm hinzufügen. Schritt für Schritt: [Push-Mitteilungen](benachrichtigungen.md#push).
 
 ## Support
 
